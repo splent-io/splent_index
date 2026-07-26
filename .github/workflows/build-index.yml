@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install splent CLI
-        run: pip install splent_cli python-dotenv pyyaml
+        run: pip install splent_cli python-dotenv pyyaml flask
       - name: Fetch SPL catalog
         run: git clone --depth 1 https://github.com/splent-io/splent_catalog splent_catalog
       - name: Build index from feature contracts
