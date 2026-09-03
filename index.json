@@ -1,0 +1,4403 @@
+{
+  "schema": 1,
+  "generated_at": "2026-09-03T10:14:18+00:00",
+  "generator": "splent_cli/1.19.0",
+  "sources": {
+    "orgs": [
+      "splent-io"
+    ],
+    "repos": [],
+    "workspace": false
+  },
+  "features": [
+    {
+      "id": "splent-io/splent_feature_about",
+      "org": "splent-io",
+      "repo": "splent_feature_about",
+      "short": "about",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
+      "description": "About the organisation page with ordered rich-text sections and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/about",
+          "/admin/about",
+          "/admin/about/<int:section_id>/delete",
+          "/admin/about/<int:section_id>/edit",
+          "/admin/about/<int:section_id>/move",
+          "/admin/about/new"
+        ],
+        "blueprints": [],
+        "models": [
+          "AboutSection"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "AboutService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "ABOUT_NAV_LABEL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "AboutService"
+        ],
+        "templates": [
+          "about/admin/form.html",
+          "about/admin/list.html",
+          "about/index.html"
+        ],
+        "models": [
+          "AboutSection"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.19.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.2",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_about",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_admin",
+      "org": "splent-io",
+      "repo": "splent_feature_admin",
+      "short": "admin",
+      "version": "v1.4.0",
+      "project_version": "1.4.0",
+      "description": "Auto-generated CRUD admin panel for all product models",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin",
+          "/admin/<model_name>",
+          "/admin/<model_name>/<int:id>",
+          "/admin/<model_name>/<int:id>/delete",
+          "/admin/<model_name>/create"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start"
+        ],
+        "services": [
+          "AdminService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "AdminService"
+        ],
+        "templates": [
+          "admin/dashboard.html",
+          "admin/delete.html",
+          "admin/form.html",
+          "admin/list.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.4.5",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.4.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_admin",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_apikeys",
+      "org": "splent-io",
+      "repo": "splent_feature_apikeys",
+      "short": "apikeys",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Developer API tokens: mint, verify, revoke, and a Bearer decorator for the product's own API",
+      "archetype": "full",
+      "category": "security",
+      "tags": [
+        "api",
+        "tokens",
+        "authentication",
+        "developer"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/v1/auth/tokens",
+          "/api/v1/auth/tokens/current",
+          "/api/v1/auth/whoami",
+          "/developer/tokens",
+          "/developer/tokens/<int:token_id>/revoke",
+          "/developer/tokens/new"
+        ],
+        "blueprints": [],
+        "models": [
+          "ApiToken"
+        ],
+        "commands": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "ApiTokenService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "env_vars": [
+          "APIKEYS_DEFAULT_TTL_DAYS",
+          "APIKEYS_LOGIN_WINDOW_SECONDS",
+          "APIKEYS_MAX_ACCOUNT_ATTEMPTS",
+          "APIKEYS_MAX_BODY_BYTES",
+          "APIKEYS_MAX_LOGIN_ATTEMPTS",
+          "APIKEYS_THROTTLE_MAX_KEYS"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ApiTokenService"
+        ],
+        "templates": [
+          "apikeys/created.html",
+          "apikeys/index.html",
+          "apikeys/new.html",
+          "hooks/sidebar_tokens.html"
+        ],
+        "models": [
+          "ApiToken"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "spl_registry"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_apikeys",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_archive",
+      "org": "splent-io",
+      "repo": "splent_feature_archive",
+      "short": "archive",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
+      "description": "archive feature",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/<ARCHIVE_PATH>/",
+          "/<ARCHIVE_PATH>/<path:relative_path>"
+        ],
+        "routes_manual": [
+          "/<ARCHIVE_PATH>/",
+          "/<ARCHIVE_PATH>/<path:relative_path>"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.nav"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "ARCHIVE_DIR",
+          "ARCHIVE_NAV",
+          "ARCHIVE_PATH"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "archive/index.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.nav"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.15.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_archive",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_auth",
+      "org": "splent-io",
+      "repo": "splent_feature_auth",
+      "short": "auth",
+      "version": "v1.12.0",
+      "project_version": "1.12.0",
+      "description": "Authentication with registration, login, logout and session management",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/login",
+          "/logout"
+        ],
+        "blueprints": [],
+        "models": [
+          "User"
+        ],
+        "commands": [
+          "create-user",
+          "list-users",
+          "set-password",
+          "set-role"
+        ],
+        "hooks": [
+          "layout.anonymous_sidebar",
+          "layout.authenticated_sidebar",
+          "layout.footer",
+          "layout.nav.end",
+          "layout.navbar.anonymous",
+          "layout.navbar.authenticated",
+          "layout.scripts"
+        ],
+        "services": [
+          "AuthenticationService"
+        ],
+        "signals": [
+          "user-registered"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "AUTH_FOOTER_LOGIN",
+          "AUTH_LOGIN_LAYOUT",
+          "AUTH_MIGRATION_LEGACY_ROLE",
+          "AUTH_NAV_LOGIN"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "AuthenticationService"
+        ],
+        "templates": [
+          "auth/login_form.html",
+          "hooks/anonymous_sidebar_items.html",
+          "hooks/authenticated_sidebar_items.html",
+          "hooks/footer_login.html",
+          "hooks/navbar_anonymous.html",
+          "hooks/navbar_authenticated.html",
+          "hooks/public_nav.html"
+        ],
+        "models": [
+          "User"
+        ],
+        "hooks": [
+          "auth.login.form_footer",
+          "layout.anonymous_sidebar",
+          "layout.authenticated_sidebar",
+          "layout.footer",
+          "layout.nav.end",
+          "layout.navbar.anonymous",
+          "layout.navbar.authenticated",
+          "layout.scripts"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": null,
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "email_validator",
+        "splent_framework>=1.8.0"
+      ],
+      "source": "github",
+      "used_by": [
+        "admin",
+        "apikeys",
+        "courses",
+        "media",
+        "post",
+        "signup",
+        "spl_registry"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "1.12.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_auth",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_careers",
+      "org": "splent-io",
+      "repo": "splent_feature_careers",
+      "short": "careers",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Job applications with stored candidates (public form + admin inbox)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/careers",
+          "/admin/careers/<int:application_id>/cv",
+          "/admin/careers/<int:application_id>/delete",
+          "/admin/careers/<int:application_id>/read",
+          "/careers"
+        ],
+        "blueprints": [],
+        "models": [
+          "CareersApplication"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "CareersService"
+        ],
+        "signals": [
+          "careers-created",
+          "careers-submitting"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "mail"
+        ],
+        "env_vars": [
+          "CAREERS_INTRO",
+          "CAREERS_RECIPIENT",
+          "CAREERS_SUCCESS_MESSAGE"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "CareersService"
+        ],
+        "templates": [
+          "careers/admin/list.html",
+          "careers/index.html"
+        ],
+        "models": [
+          "CareersApplication"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.19.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_careers",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_cloudflare",
+      "org": "splent-io",
+      "repo": "splent_feature_cloudflare",
+      "short": "cloudflare",
+      "version": "v0.1.5",
+      "project_version": "0.1.5",
+      "description": "Cloudflare Turnstile captcha protection for comment and contact forms",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/captcha"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "CaptchaService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "settings"
+        ],
+        "env_vars": [
+          "TURNSTILE_SECRET_KEY",
+          "TURNSTILE_SITE_KEY"
+        ],
+        "signals": [
+          "careers-submitting",
+          "comment-submitting",
+          "contact-submitting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "CaptchaService"
+        ],
+        "templates": [
+          "cloudflare/admin/settings.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.5",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_cloudflare",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_comments",
+      "org": "splent-io",
+      "repo": "splent_feature_comments",
+      "short": "comments",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Visitor comments on posts with moderation (public form + admin approval)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/comments",
+          "/admin/comments/<int:comment_id>/approve",
+          "/admin/comments/<int:comment_id>/delete",
+          "/comments/<int:post_id>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Comment"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "post.comments"
+        ],
+        "services": [
+          "CommentsService"
+        ],
+        "signals": [
+          "comment-created",
+          "comment-submitting"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "post"
+        ],
+        "features_manual": [
+          "post"
+        ],
+        "env_vars": [
+          "COMMENTS_AUTO_APPROVE"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "CommentsService"
+        ],
+        "templates": [
+          "comments/admin/list.html",
+          "comments/index.html",
+          "comments/thread.html"
+        ],
+        "models": [
+          "Comment"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "post.comments"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_comments",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_configurator",
+      "org": "splent-io",
+      "repo": "splent_feature_configurator",
+      "short": "configurator",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "UVL configurator for the SPLENT marketplace. Pick an SPL, select features with live variability validation, and get the exact splent commands to build the product",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/configurator",
+          "/configurator/<spl_name>",
+          "/configurator/<spl_name>/validate"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "ConfiguratorService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "marketplace"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ConfiguratorService"
+        ],
+        "templates": [
+          "configurator/configure.html",
+          "configurator/index.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_configurator",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_contact",
+      "org": "splent-io",
+      "repo": "splent_feature_contact",
+      "short": "contact",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
+      "description": "Contact form with stored messages (public form + admin inbox)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/contact",
+          "/admin/contact/<int:message_id>/delete",
+          "/admin/contact/<int:message_id>/read",
+          "/contact"
+        ],
+        "blueprints": [],
+        "models": [
+          "ContactMessage"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "ContactService"
+        ],
+        "signals": [
+          "contact-created",
+          "contact-submitting"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "mail"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ContactService"
+        ],
+        "templates": [
+          "contact/admin/list.html",
+          "contact/index.html"
+        ],
+        "models": [
+          "ContactMessage"
+        ],
+        "hooks": [
+          "contact.map",
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_contact",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_courses",
+      "org": "splent-io",
+      "repo": "splent_feature_courses",
+      "short": "courses",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
+      "description": "courses feature",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/",
+          "/<COURSES_PATH>",
+          "/<COURSES_PATH>/<course_slug>",
+          "/<COURSES_PATH>/<course_slug>/<COURSES_CATEGORY_SEGMENT>/<category_slug>",
+          "/<COURSES_PATH>/<course_slug>/<COURSES_PAGE_SEGMENT>/<page_slug>",
+          "/<COURSES_PATH>/search",
+          "/admin/courses",
+          "/admin/courses/<int:course_id>/categories/new",
+          "/admin/courses/<int:course_id>/copy",
+          "/admin/courses/<int:course_id>/delete",
+          "/admin/courses/<int:course_id>/edit",
+          "/admin/courses/<int:course_id>/pages/new",
+          "/admin/courses/activity",
+          "/admin/courses/attachments/<int:attachment_id>/detach",
+          "/admin/courses/categories/<int:category_id>/delete",
+          "/admin/courses/categories/<int:category_id>/edit",
+          "/admin/courses/files",
+          "/admin/courses/new",
+          "/admin/courses/pages",
+          "/admin/courses/pages/<int:page_id>/attach",
+          "/admin/courses/pages/<int:page_id>/delete",
+          "/admin/courses/pages/<int:page_id>/edit",
+          "/admin/courses/pages/<int:page_id>/history",
+          "/admin/courses/pages/<int:page_id>/history/<int:revision_id>",
+          "/admin/courses/pages/<int:page_id>/history/<int:revision_id>/restore",
+          "/admin/courses/pages/new",
+          "/admin/courses/preview"
+        ],
+        "routes_manual": [
+          "/",
+          "/<COURSES_PATH>",
+          "/<COURSES_PATH>/<course_slug>",
+          "/<COURSES_PATH>/<course_slug>/<COURSES_CATEGORY_SEGMENT>/<category_slug>",
+          "/<COURSES_PATH>/<course_slug>/<COURSES_PAGE_SEGMENT>/<page_slug>",
+          "/<COURSES_PATH>/search"
+        ],
+        "blueprints": [],
+        "models": [
+          "Category",
+          "Course",
+          "Page",
+          "PageAttachment",
+          "PageRevision"
+        ],
+        "commands": [
+          "copy-course",
+          "hide",
+          "import-bookstack",
+          "new-course",
+          "publish",
+          "repair-links",
+          "status",
+          "verify-bookstack"
+        ],
+        "hooks": [
+          "admin.bar.context",
+          "layout.authenticated_sidebar",
+          "layout.head.css",
+          "layout.scripts"
+        ],
+        "services": [
+          "CoursesService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "media"
+        ],
+        "features_optional": [
+          "settings"
+        ],
+        "env_vars": [
+          "COURSES_CATEGORY_SEGMENT",
+          "COURSES_DEFAULT_CATEGORIES",
+          "COURSES_DESCRIPTION_TEMPLATE",
+          "COURSES_NAME_PREFIX",
+          "COURSES_PAGE_SEGMENT",
+          "COURSES_PATH",
+          "COURSES_TIMEZONE"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "CoursesService"
+        ],
+        "templates": [
+          "courses/admin/activity.html",
+          "courses/admin/category_form.html",
+          "courses/admin/course_form.html",
+          "courses/admin/courses.html",
+          "courses/admin/files.html",
+          "courses/admin/page_form.html",
+          "courses/admin/page_history.html",
+          "courses/admin/page_revision.html",
+          "courses/admin/pages.html",
+          "courses/category.html",
+          "courses/course.html",
+          "courses/hooks/admin_sidebar.html",
+          "courses/index.html",
+          "courses/page.html"
+        ],
+        "models": [
+          "Category",
+          "Course",
+          "Page",
+          "PageAttachment",
+          "PageRevision"
+        ],
+        "hooks": [
+          "admin.bar.context",
+          "layout.authenticated_sidebar",
+          "layout.head.css",
+          "layout.scripts"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.15.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.9.0",
+        "markdown-it-py[linkify]>=3.0",
+        "mdit-py-plugins>=0.4",
+        "nh3>=0.2",
+        "markdownify>=0.13"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.10.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_courses",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_elasticsearch",
+      "org": "splent-io",
+      "repo": "splent_feature_elasticsearch",
+      "short": "elasticsearch",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
+      "description": "Generic Elasticsearch infrastructure with an ElasticsearchService (index/search) that degrades gracefully",
+      "archetype": "service",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "status"
+        ],
+        "hooks": [],
+        "services": [
+          "ElasticsearchService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [
+          "docker-compose.dev.yml",
+          "docker-compose.prod.yml"
+        ]
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "ELASTICSEARCH_ENABLED",
+          "ELASTICSEARCH_INDEX_PREFIX",
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ElasticsearchService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": {
+        "services": [
+          "splent_feature_elasticsearch"
+        ],
+        "ports": [
+          "${ELASTICSEARCH_HOST_PORT}:9200"
+        ],
+        "volumes": [
+          "elasticsearch_data"
+        ],
+        "networks": [
+          "splent_network"
+        ],
+        "build": false,
+        "healthcheck": true,
+        "depends_on": {
+          "services": []
+        }
+      },
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "elasticsearch>=8,<9"
+      ],
+      "source": "github",
+      "used_by": [
+        "search"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_elasticsearch",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_events",
+      "org": "splent-io",
+      "repo": "splent_feature_events",
+      "short": "events",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/events",
+          "/admin/events/<int:event_id>/delete",
+          "/admin/events/<int:event_id>/edit",
+          "/admin/events/<int:event_id>/move",
+          "/admin/events/new",
+          "/events",
+          "/events/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Event"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "EventsService"
+        ],
+        "signals": [],
+        "translations": [
+          "en",
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media"
+        ],
+        "env_vars": [
+          "EVENTS_NAV_LABEL",
+          "EVENTS_SHOW_PAST"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "EventsService"
+        ],
+        "templates": [
+          "events/admin/form.html",
+          "events/admin/list.html",
+          "events/detail.html",
+          "events/index.html",
+          "events/list.html"
+        ],
+        "models": [
+          "Event"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_events",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_legal",
+      "org": "splent-io",
+      "repo": "splent_feature_legal",
+      "short": "legal",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "Legal pages (privacy policy, terms, cookies) with public pages, footer links and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/legal",
+          "/admin/legal/<int:page_id>/delete",
+          "/admin/legal/<int:page_id>/edit",
+          "/admin/legal/new",
+          "/legal/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "LegalPage"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.footer"
+        ],
+        "services": [
+          "LegalService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "LegalService"
+        ],
+        "templates": [
+          "hooks/footer_links.html",
+          "legal/admin/form.html",
+          "legal/admin/list.html",
+          "legal/page.html"
+        ],
+        "models": [
+          "LegalPage"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.footer"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.19.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_legal",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_mail",
+      "org": "splent-io",
+      "repo": "splent_feature_mail",
+      "short": "mail",
+      "version": "v1.4.3",
+      "project_version": "1.4.3",
+      "description": "Transactional email delivery via SMTP (MailService for other features)",
+      "archetype": "service",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [],
+        "services": [
+          "MailService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "settings"
+        ],
+        "env_vars": [
+          "MAIL_FROM",
+          "MAIL_HOST",
+          "MAIL_PASSWORD",
+          "MAIL_PORT",
+          "MAIL_USERNAME",
+          "MAIL_USE_TLS"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "MailService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.4.3",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_mail",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_map",
+      "org": "splent-io",
+      "repo": "splent_feature_map",
+      "short": "map",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "map feature",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "contact.map"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "MAP_ADDRESS",
+          "MAP_LAT",
+          "MAP_LNG",
+          "MAP_PROVIDER",
+          "MAP_QUERY",
+          "MAP_ZOOM"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "map/embed.html"
+        ],
+        "models": [],
+        "hooks": [
+          "contact.map"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.21.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_map",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_marketplace",
+      "org": "splent-io",
+      "repo": "splent_feature_marketplace",
+      "short": "marketplace",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/",
+          "/marketplace",
+          "/marketplace/<short>",
+          "/marketplace/publish",
+          "/marketplace/spls"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "MarketplaceService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "elasticsearch"
+        ],
+        "env_vars": [
+          "SPLENT_INDEX_TTL_SECONDS",
+          "SPLENT_INDEX_URL",
+          "WORKING_DIR"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "MarketplaceService"
+        ],
+        "templates": [
+          "marketplace/detail.html",
+          "marketplace/index.html",
+          "marketplace/publish.html",
+          "marketplace/spls.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_marketplace",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_media",
+      "org": "splent-io",
+      "repo": "splent_feature_media",
+      "short": "media",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
+      "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/media",
+          "/admin/media/<int:item_id>",
+          "/admin/media/<int:item_id>/crop",
+          "/admin/media/<int:item_id>/delete",
+          "/admin/media/upload",
+          "/media",
+          "/media/file/<int:item_id>"
+        ],
+        "blueprints": [],
+        "models": [
+          "MediaItem"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "MediaService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "settings"
+        ],
+        "features_manual": [
+          "auth"
+        ],
+        "env_vars": [
+          "MEDIA_NAV_LABEL",
+          "MEDIA_PUBLIC_GALLERY",
+          "PROTECTED_FILES_ACCEL_PREFIX",
+          "PROTECTED_UPLOADS_DIR"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "MediaService"
+        ],
+        "templates": [
+          "media/admin.html",
+          "media/admin_detail.html",
+          "media/gallery.html",
+          "media/index.html"
+        ],
+        "models": [
+          "MediaItem"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "Pillow>=10",
+        "splent_framework>=1.8.0"
+      ],
+      "source": "github",
+      "used_by": [
+        "courses",
+        "events",
+        "partners",
+        "research_projects",
+        "slider",
+        "team",
+        "tools",
+        "wordpress_import"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.8.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_media",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_nginx",
+      "org": "splent-io",
+      "repo": "splent_feature_nginx",
+      "short": "nginx",
+      "version": "v1.2.0",
+      "project_version": "1.2.0",
+      "description": "Nginx reverse proxy — routes traffic to the product web service",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": [
+          "docker-compose.dev.yml",
+          "docker-compose.prod.yml"
+        ]
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "NGINX_HTTPS_HOST_PORT",
+          "NGINX_HTTP_HOST_PORT",
+          "NGINX_SERVER_NAME"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": {
+        "services": [
+          "splent_feature_nginx"
+        ],
+        "ports": [
+          "${NGINX_HTTPS_HOST_PORT}:443",
+          "${NGINX_HTTP_HOST_PORT}:80"
+        ],
+        "volumes": [
+          "certbot_webroot",
+          "letsencrypt"
+        ],
+        "networks": [
+          "splent_network"
+        ],
+        "build": true,
+        "healthcheck": false,
+        "depends_on": {
+          "services": []
+        }
+      },
+      "refinement": null,
+      "cli_version": "1.4.5",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.2.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_nginx",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_partners",
+      "org": "splent-io",
+      "repo": "splent_feature_partners",
+      "short": "partners",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
+      "description": "Partner logos and links (home section + admin CRUD)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/partners",
+          "/admin/partners/<int:id>/delete",
+          "/admin/partners/<int:id>/edit",
+          "/admin/partners/new",
+          "/partners"
+        ],
+        "blueprints": [],
+        "models": [
+          "Partner"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "home.section",
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "PartnersService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "PartnersService"
+        ],
+        "templates": [
+          "partners/admin/form.html",
+          "partners/admin/list.html",
+          "partners/index.html",
+          "partners/strip.html"
+        ],
+        "models": [
+          "Partner"
+        ],
+        "hooks": [
+          "home.section",
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_partners",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_post",
+      "org": "splent-io",
+      "repo": "splent_feature_post",
+      "short": "post",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
+      "description": "Blog posts with categories (public list/detail + admin CRUD)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/posts",
+          "/admin/posts/<int:post_id>/delete",
+          "/admin/posts/<int:post_id>/edit",
+          "/admin/posts/<int:post_id>/preview",
+          "/admin/posts/new",
+          "/blog",
+          "/blog/category/<slug>"
+        ],
+        "routes_manual": [
+          "/blog",
+          "/blog/category/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Category",
+          "Post"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "home.section",
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "PostService"
+        ],
+        "signals": [],
+        "translations": [
+          "en",
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "features_optional": [
+          "media"
+        ],
+        "env_vars": [
+          "POST_HOME_COUNT",
+          "POST_INDEX_PATH",
+          "POST_NAV_LABEL",
+          "POST_PAGE_SIZE",
+          "POST_PERMALINK"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "PostService"
+        ],
+        "templates": [
+          "post/admin/form.html",
+          "post/admin/list.html",
+          "post/detail.html",
+          "post/home_latest.html",
+          "post/index.html",
+          "post/list.html"
+        ],
+        "models": [
+          "Category",
+          "Post"
+        ],
+        "hooks": [
+          "home.section",
+          "layout.authenticated_sidebar",
+          "post.comments"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "comments",
+        "wordpress_import"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.6.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_post",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_projects",
+      "org": "splent-io",
+      "repo": "splent_feature_projects",
+      "short": "projects",
+      "version": "v0.2.4",
+      "project_version": "0.2.4",
+      "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/projects",
+          "/admin/projects/<int:project_id>/delete",
+          "/admin/projects/<int:project_id>/edit",
+          "/admin/projects/<int:project_id>/move",
+          "/admin/projects/new",
+          "/projects",
+          "/projects/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Project"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "ProjectsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ProjectsService"
+        ],
+        "templates": [
+          "projects/admin/form.html",
+          "projects/admin/list.html",
+          "projects/detail.html",
+          "projects/list.html"
+        ],
+        "models": [
+          "Project"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "research_projects"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.4",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_projects",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_public",
+      "org": "splent-io",
+      "repo": "splent_feature_public",
+      "short": "public",
+      "version": "v1.7.3",
+      "project_version": "1.7.3",
+      "description": "Public landing page with the unauthenticated home route",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.sidebar.top"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "events"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "public/index.html"
+        ],
+        "models": [],
+        "hooks": [
+          "home.section",
+          "layout.sidebar.top"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": null,
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.7.3",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_public",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_recaptcha",
+      "org": "splent-io",
+      "repo": "splent_feature_recaptcha",
+      "short": "recaptcha",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
+      "description": "Google reCAPTCHA protection for comment and contact forms",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/captcha"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "CaptchaService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "settings"
+        ],
+        "env_vars": [
+          "RECAPTCHA_SECRET_KEY",
+          "RECAPTCHA_SITE_KEY"
+        ],
+        "signals": [
+          "comment-submitting",
+          "contact-submitting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "CaptchaService"
+        ],
+        "templates": [
+          "recaptcha/admin/settings.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.2.2",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_recaptcha",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_redis",
+      "org": "splent-io",
+      "repo": "splent_feature_redis",
+      "short": "redis",
+      "version": "v1.5.7",
+      "project_version": "1.5.7",
+      "description": "Redis integration: configures Redis-backed sessions via inject_config",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": [
+          "docker-compose.yml"
+        ]
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "REDIS_URL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": {
+        "services": [
+          "splent_feature_redis"
+        ],
+        "ports": [
+          "${REDIS_HOST_PORT}:6379"
+        ],
+        "volumes": [],
+        "networks": [
+          "splent_network"
+        ],
+        "build": false,
+        "healthcheck": false,
+        "depends_on": {
+          "services": []
+        }
+      },
+      "refinement": null,
+      "cli_version": null,
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "session_redis"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "1.5.7",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_redis",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_research_projects",
+      "org": "splent-io",
+      "repo": "splent_feature_research_projects",
+      "short": "research_projects",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
+      "description": "Research projects extending projects with academic metadata",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.scripts"
+        ],
+        "services": [
+          "ResearchProjectsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media",
+          "projects"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ResearchProjectsService"
+        ],
+        "templates": [
+          "projects/admin/form.html",
+          "projects/admin/list.html",
+          "projects/detail.html",
+          "projects/list.html",
+          "research_projects/index.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.scripts"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": {
+        "refines": "splent_feature_projects",
+        "extends": {
+          "models": [
+            {
+              "target": "Project",
+              "mixin": "ResearchProjectMixin"
+            }
+          ]
+        },
+        "overrides": {
+          "templates": [
+            {
+              "target": "projects/list.html"
+            },
+            {
+              "target": "projects/detail.html"
+            },
+            {
+              "target": "projects/admin/list.html"
+            },
+            {
+              "target": "projects/admin/form.html"
+            }
+          ]
+        }
+      },
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.2",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_research_projects",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_search",
+      "org": "splent-io",
+      "repo": "splent_feature_search",
+      "short": "search",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
+      "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/<SEARCH_PATH>",
+          "/<SEARCH_PATH>/results.json"
+        ],
+        "routes_manual": [
+          "/<SEARCH_PATH>",
+          "/<SEARCH_PATH>/results.json"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "reindex",
+          "status"
+        ],
+        "hooks": [
+          "layout.nav"
+        ],
+        "services": [
+          "SearchService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "elasticsearch"
+        ],
+        "env_vars": [
+          "SEARCH_LIMIT",
+          "SEARCH_MIN_CHARS",
+          "SEARCH_NAV",
+          "SEARCH_PATH",
+          "SEARCH_PLACEHOLDER"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "SearchService"
+        ],
+        "templates": [
+          "search/nav_box.html",
+          "search/results.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.nav"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.15.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.9.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.4.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_search",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_session_filesystem",
+      "org": "splent-io",
+      "repo": "splent_feature_session_filesystem",
+      "short": "session_filesystem",
+      "version": "v1.1.1",
+      "project_version": "1.1.1",
+      "description": "Filesystem-backed session storage via Flask-Session",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "session_filesystem_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "SESSION_FILE_DIR"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.1.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.1.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_session_filesystem",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_session_redis",
+      "org": "splent-io",
+      "repo": "splent_feature_session_redis",
+      "short": "session_redis",
+      "version": "v1.1.2",
+      "project_version": "1.1.2",
+      "description": "Redis-backed session storage via Flask-Session",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "redis"
+        ],
+        "features_manual": [
+          "redis"
+        ],
+        "env_vars": [
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.1.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "1.1.2",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_session_redis",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_settings",
+      "org": "splent-io",
+      "repo": "splent_feature_settings",
+      "short": "settings",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
+      "description": "Key-value site settings storage used by theme and admin",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/settings",
+          "/admin/settings/<feature>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Setting"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "SettingsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "SettingsService"
+        ],
+        "templates": [
+          "settings/admin/feature.html",
+          "settings/admin/index.html",
+          "settings/index.html"
+        ],
+        "models": [
+          "Setting"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "cloudflare",
+        "media",
+        "recaptcha",
+        "theme"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_settings",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_signup",
+      "org": "splent-io",
+      "repo": "splent_feature_signup",
+      "short": "signup",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Public self-registration for closed products (extends the auth login flow)",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/signup/"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "auth.login.form_footer",
+          "layout.anonymous_sidebar",
+          "layout.navbar.anonymous"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "hooks/login_footer.html",
+          "hooks/navbar_signup.html",
+          "hooks/sidebar_signup.html",
+          "signup/signup_form.html"
+        ],
+        "models": [],
+        "hooks": [
+          "auth.login.form_footer",
+          "layout.anonymous_sidebar",
+          "layout.navbar.anonymous",
+          "signup.form_footer"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_signup",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_skin_academic",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_academic",
+      "short": "skin_academic",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "DIVERSO LAB academic look (design tokens + skin.css)",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "skin_academic/index.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_skin_academic",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_skin_arcade",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_arcade",
+      "short": "skin_arcade",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
+      "description": "InnoSoft Days arcade look (design tokens + skin.css)",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "skin_arcade/index.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_skin_arcade",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_skin_lab",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_lab",
+      "short": "skin_lab",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "skin_lab feature",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "theme"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.15.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_skin_lab",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_skin_store",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_store",
+      "short": "skin_store",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.nav"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.nav"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.1",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_skin_store",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_skin_terminal",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_terminal",
+      "short": "skin_terminal",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "EGC course wiki look (design tokens + skin.css)",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "theme"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.15.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_skin_terminal",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_slider",
+      "org": "splent-io",
+      "repo": "splent_feature_slider",
+      "short": "slider",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "Hero image slider for the home page (layout.hero hook + admin CRUD)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/slider",
+          "/admin/slider/<int:slide_id>/delete",
+          "/admin/slider/<int:slide_id>/edit",
+          "/admin/slider/new"
+        ],
+        "blueprints": [],
+        "models": [
+          "Slide"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.hero"
+        ],
+        "services": [
+          "SliderService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media"
+        ],
+        "features_manual": [
+          "media"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "SliderService"
+        ],
+        "templates": [
+          "slider/admin/form.html",
+          "slider/admin/list.html",
+          "slider/carousel.html"
+        ],
+        "models": [
+          "Slide"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.hero"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_slider",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_spl_registry",
+      "org": "splent-io",
+      "repo": "splent_feature_spl_registry",
+      "short": "spl_registry",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/v1/spls",
+          "/api/v1/spls/<name>",
+          "/api/v1/spls/<name>/releases",
+          "/marketplace/spls/<name>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Spl",
+          "SplKeyCall",
+          "SplRelease"
+        ],
+        "commands": [
+          "import-catalog",
+          "list",
+          "set-owner",
+          "settle",
+          "stuck",
+          "visibility"
+        ],
+        "hooks": [],
+        "services": [
+          "SplRegistryService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "apikeys",
+          "auth"
+        ],
+        "env_vars": [
+          "SPLENT_CATALOG_PATH",
+          "SPL_REGISTRY_GATE_TIMEOUT_SECONDS",
+          "SPL_REGISTRY_MAX_RELEASES_PER_SPL",
+          "SPL_REGISTRY_MAX_RELEASES_PER_USER",
+          "SPL_REGISTRY_MAX_RELEASES_TOTAL",
+          "SPL_REGISTRY_MAX_SPLS_PER_USER",
+          "SPL_REGISTRY_PUBLISHING_ENABLED",
+          "SPL_REGISTRY_QUOTA_WINDOW_HOURS",
+          "SPL_REGISTRY_UVLHUB_TIMEOUT",
+          "SPL_REGISTRY_VERIFY_PUBLISHED",
+          "UVLHUB_API_KEY",
+          "UVLHUB_URL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "SplRegistryService"
+        ],
+        "templates": [
+          "spl_registry/detail.html",
+          "spl_registry/not_found.html"
+        ],
+        "models": [
+          "Spl",
+          "SplKeyCall",
+          "SplRelease"
+        ],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.14.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "requests>=2.31"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_spl_registry",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_team",
+      "org": "splent-io",
+      "repo": "splent_feature_team",
+      "short": "team",
+      "version": "v0.3.4",
+      "project_version": "0.3.4",
+      "description": "People directory (organisers, faculty, speakers) with public list/detail and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/team",
+          "/admin/team/<int:member_id>/delete",
+          "/admin/team/<int:member_id>/edit",
+          "/admin/team/new",
+          "/admin/team/roles",
+          "/admin/team/roles/<int:role_id>/delete",
+          "/admin/team/roles/<int:role_id>/edit",
+          "/team",
+          "/team/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Role",
+          "TeamMember"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "TeamService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media"
+        ],
+        "features_manual": [
+          "media"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "TeamService"
+        ],
+        "templates": [
+          "team/admin/form.html",
+          "team/admin/list.html",
+          "team/admin/roles.html",
+          "team/detail.html",
+          "team/index.html",
+          "team/list.html"
+        ],
+        "models": [
+          "Role",
+          "TeamMember"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.3.4",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_team",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_theme",
+      "org": "splent-io",
+      "repo": "splent_feature_theme",
+      "short": "theme",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
+      "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/appearance",
+          "/admin/menus",
+          "/lang/<code>",
+          "/robots.txt",
+          "/theme/preview"
+        ],
+        "blueprints": [],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "settings"
+        ],
+        "env_vars": [
+          "SITE_BRAND_MODE",
+          "SITE_BREADCRUMBS",
+          "SITE_LOGO_SIZE",
+          "SITE_NAME",
+          "SITE_TAGLINE",
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "blocks/breadcrumb.html",
+          "blocks/hero.html",
+          "errors/404.html",
+          "errors/500.html",
+          "public_base.html",
+          "theme/admin/appearance.html",
+          "theme/admin/menus.html",
+          "theme/index.html",
+          "theme/preview.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start",
+          "layout.footer",
+          "layout.head",
+          "layout.hero",
+          "layout.nav",
+          "layout.nav.end",
+          "layout.scripts"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "skin_lab",
+        "skin_terminal"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.11.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_theme",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_tools",
+      "org": "splent-io",
+      "repo": "splent_feature_tools",
+      "short": "tools",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
+      "description": "Research and SPL tools with a public list grouped by status, detail pages and admin CRUD",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/tools",
+          "/admin/tools/<int:tool_id>/delete",
+          "/admin/tools/<int:tool_id>/edit",
+          "/admin/tools/<int:tool_id>/move",
+          "/admin/tools/new",
+          "/tools",
+          "/tools/<slug>"
+        ],
+        "blueprints": [],
+        "models": [
+          "Tool"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "ToolsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ToolsService"
+        ],
+        "templates": [
+          "tools/admin/form.html",
+          "tools/admin/list.html",
+          "tools/detail.html",
+          "tools/list.html"
+        ],
+        "models": [
+          "Tool"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.11.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_tools",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_wordpress_import",
+      "org": "splent-io",
+      "repo": "splent_feature_wordpress_import",
+      "short": "wordpress_import",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "WordPress importer that migrates a site's posts into the post and media features",
+      "archetype": "service",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [],
+        "models": [],
+        "commands": [
+          "posts"
+        ],
+        "hooks": [],
+        "services": [
+          "WordpressImportService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "media",
+          "post"
+        ],
+        "env_vars": [
+          "WP_IMPORT_BASE_URL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "WordpressImportService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": false
+      },
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.19.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "requests>=2.31"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.davidromero.dev/splent-io/splent_feature_wordpress_import",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    }
+  ],
+  "spls": [
+    {
+      "name": "cms_spl",
+      "description": "Websites assembled from real content features (theme, team, events, news, projects and more) with a public shell and an admin back-office",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.21954373",
+        "concept_doi": "",
+        "version": "4",
+        "file": "cms_spl.uvl"
+      },
+      "model": {
+        "features": {
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "public": {
+            "org": "splent-io",
+            "package": "splent_feature_public",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "skin_arcade": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_arcade",
+            "presence": "mandatory",
+            "group": "skin",
+            "group_kind": "alternative"
+          },
+          "skin_academic": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_academic",
+            "presence": "mandatory",
+            "group": "skin",
+            "group_kind": "alternative"
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "team": {
+            "org": "splent-io",
+            "package": "splent_feature_team",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "events": {
+            "org": "splent-io",
+            "package": "splent_feature_events",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "projects": {
+            "org": "splent-io",
+            "package": "splent_feature_projects",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "research_projects": {
+            "org": "splent-io",
+            "package": "splent_feature_research_projects",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "tools": {
+            "org": "splent-io",
+            "package": "splent_feature_tools",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "media": {
+            "org": "splent-io",
+            "package": "splent_feature_media",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "slider": {
+            "org": "splent-io",
+            "package": "splent_feature_slider",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "partners": {
+            "org": "splent-io",
+            "package": "splent_feature_partners",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "post": {
+            "org": "splent-io",
+            "package": "splent_feature_post",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "comments": {
+            "org": "splent-io",
+            "package": "splent_feature_comments",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "contact": {
+            "org": "splent-io",
+            "package": "splent_feature_contact",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "cloudflare": {
+            "org": "splent-io",
+            "package": "splent_feature_cloudflare",
+            "presence": "optional",
+            "group": "captcha",
+            "group_kind": "alternative"
+          },
+          "recaptcha": {
+            "org": "splent-io",
+            "package": "splent_feature_recaptcha",
+            "presence": "optional",
+            "group": "captcha",
+            "group_kind": "alternative"
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "nginx": {
+            "org": "splent-io",
+            "package": "splent_feature_nginx",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "about": {
+            "org": "splent-io",
+            "package": "splent_feature_about",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "legal": {
+            "org": "splent-io",
+            "package": "splent_feature_legal",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "wordpress_import": {
+            "org": "splent-io",
+            "package": "splent_feature_wordpress_import",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "map": {
+            "org": "splent-io",
+            "package": "splent_feature_map",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "careers": {
+            "org": "splent-io",
+            "package": "splent_feature_careers",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "editions": {
+            "org": "splent-io",
+            "package": "splent_feature_editions",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "edition_staff": {
+            "org": "splent-io",
+            "package": "splent_feature_edition_staff",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "survey": {
+            "org": "splent-io",
+            "package": "splent_feature_survey",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ]
+          },
+          {
+            "owner": "skin",
+            "kind": "alternative",
+            "members": [
+              "skin_arcade",
+              "skin_academic"
+            ]
+          },
+          {
+            "owner": "captcha",
+            "kind": "alternative",
+            "members": [
+              "cloudflare",
+              "recaptcha"
+            ]
+          }
+        ],
+        "constraints": [
+          [
+            "edition_staff",
+            "auth"
+          ],
+          [
+            "edition_staff",
+            "editions"
+          ],
+          [
+            "edition_staff",
+            "events"
+          ],
+          [
+            "editions",
+            "media"
+          ],
+          [
+            "editions",
+            "partners"
+          ],
+          [
+            "editions",
+            "events"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "wordpress_import",
+            "media"
+          ],
+          [
+            "wordpress_import",
+            "post"
+          ],
+          [
+            "about",
+            "media"
+          ],
+          [
+            "media",
+            "auth"
+          ],
+          [
+            "media",
+            "settings"
+          ],
+          [
+            "post",
+            "auth"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "research_projects",
+            "projects"
+          ],
+          [
+            "team",
+            "media"
+          ],
+          [
+            "post",
+            "media"
+          ],
+          [
+            "slider",
+            "media"
+          ],
+          [
+            "partners",
+            "media"
+          ],
+          [
+            "comments",
+            "post"
+          ],
+          [
+            "contact",
+            "mail"
+          ],
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "cloudflare",
+            "settings"
+          ],
+          [
+            "recaptcha",
+            "settings"
+          ],
+          [
+            "research_projects",
+            "media"
+          ],
+          [
+            "tools",
+            "media"
+          ],
+          [
+            "events",
+            "media"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "marketplace_spl",
+      "description": "",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.21610309",
+        "concept_doi": "",
+        "version": "",
+        "file": "marketplace_spl.uvl"
+      },
+      "model": {
+        "features": {
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "marketplace": {
+            "org": "splent-io",
+            "package": "splent_feature_marketplace",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "configurator": {
+            "org": "splent-io",
+            "package": "splent_feature_configurator",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "skin_store": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_store",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "apikeys": {
+            "org": "splent-io",
+            "package": "splent_feature_apikeys",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "spl_registry": {
+            "org": "splent-io",
+            "package": "splent_feature_spl_registry",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ]
+          }
+        ],
+        "constraints": [
+          [
+            "apikeys",
+            "auth"
+          ],
+          [
+            "spl_registry",
+            "apikeys"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "spl_registry",
+            "auth"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "openwiki_spl",
+      "description": "Course wikis for university subjects: a product holds courses, each divided into categories, each holding pages, released on a date and withheld until then, files included",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.21708566",
+        "concept_doi": "",
+        "version": "2",
+        "file": "openwiki_spl.uvl"
+      },
+      "model": {
+        "features": {
+          "courses": {
+            "org": "splent-io",
+            "package": "splent_feature_courses",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "media": {
+            "org": "splent-io",
+            "package": "splent_feature_media",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "skin_terminal": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_terminal",
+            "presence": "mandatory",
+            "group": "skin",
+            "group_kind": "alternative"
+          },
+          "skin_lab": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_lab",
+            "presence": "mandatory",
+            "group": "skin",
+            "group_kind": "alternative"
+          },
+          "archive": {
+            "org": "splent-io",
+            "package": "splent_feature_archive",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "elasticsearch": {
+            "org": "splent-io",
+            "package": "splent_feature_elasticsearch",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "search": {
+            "org": "splent-io",
+            "package": "splent_feature_search",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "contact": {
+            "org": "splent-io",
+            "package": "splent_feature_contact",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "nginx": {
+            "org": "splent-io",
+            "package": "splent_feature_nginx",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ]
+          },
+          {
+            "owner": "skin",
+            "kind": "alternative",
+            "members": [
+              "skin_terminal",
+              "skin_lab"
+            ]
+          }
+        ],
+        "constraints": [
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "skin_terminal",
+            "theme"
+          ],
+          [
+            "skin_lab",
+            "theme"
+          ],
+          [
+            "courses",
+            "auth"
+          ],
+          [
+            "courses",
+            "media"
+          ],
+          [
+            "media",
+            "auth"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "contact",
+            "mail"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "search",
+            "elasticsearch"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sample_splent_spl",
+      "description": "Sample SPL with authentication, profile, mail, and session management features",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.20837624",
+        "concept_doi": "",
+        "version": "",
+        "file": "sample_splent_app.uvl"
+      },
+      "model": {
+        "features": {
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "public": {
+            "org": "splent-io",
+            "package": "splent_feature_public",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "confirmemail": {
+            "org": "splent-io",
+            "package": "splent_feature_confirmemail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "profile": {
+            "org": "splent-io",
+            "package": "splent_feature_profile",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "reset": {
+            "org": "splent-io",
+            "package": "splent_feature_reset",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "notes": {
+            "org": "splent-io",
+            "package": "splent_feature_notes",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [],
+        "constraints": [
+          [
+            "notes",
+            "auth"
+          ],
+          [
+            "profile",
+            "auth"
+          ],
+          [
+            "confirmemail",
+            "mail"
+          ],
+          [
+            "reset",
+            "mail"
+          ]
+        ]
+      }
+    }
+  ],
+  "collisions": [
+    {
+      "kind": "route",
+      "item": "/",
+      "features": [
+        "courses",
+        "marketplace",
+        "public"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/admin/captcha",
+      "features": [
+        "cloudflare",
+        "recaptcha"
+      ]
+    },
+    {
+      "kind": "service",
+      "item": "CaptchaService",
+      "features": [
+        "cloudflare",
+        "recaptcha"
+      ]
+    },
+    {
+      "kind": "model",
+      "item": "Category",
+      "features": [
+        "courses",
+        "post"
+      ]
+    }
+  ]
+}
