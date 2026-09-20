@@ -42,6 +42,15 @@ jobs:
           SPLENT_FORGE_HOST: git.splent.io
           SPLENT_FORGE_SSH_PORT: "2223"
           WORKING_DIR: ${{ github.workspace }}
+          # Read the contracts anonymously. Forgejo injects a GITHUB_TOKEN into
+          # every job scoped to this repo alone, and forge.token() falls back to
+          # it, so an authenticated run sees LESS than an anonymous one: every
+          # other repo comes back as "does not exist or this token cannot see
+          # it". Blanking both sends the CLI in unauthenticated, which is all a
+          # public org needs. If these repos ever go private, put a read-only
+          # org token in SPLENT_FORGE_TOKEN instead.
+          SPLENT_FORGE_TOKEN: ""
+          GITHUB_TOKEN: ""
         run: splent marketplace:index --registry registry.toml --output index.json
 
       - name: Commit the index back
