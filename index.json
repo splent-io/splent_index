@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-09-03T10:14:18+00:00",
-  "generator": "splent_cli/1.19.0",
+  "generated_at": "2026-09-20T18:51:49+00:00",
+  "generator": "splent_cli/1.23.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -99,8 +99,8 @@
       "org": "splent-io",
       "repo": "splent_feature_admin",
       "short": "admin",
-      "version": "v1.4.0",
-      "project_version": "1.4.0",
+      "version": "v1.5.0",
+      "project_version": "1.5.0",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -144,6 +144,7 @@
         "templates": [
           "admin/dashboard.html",
           "admin/delete.html",
+          "admin/error.html",
           "admin/form.html",
           "admin/list.html"
         ],
@@ -163,7 +164,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.4.0",
+        "latest": "1.5.0",
         "has_current": true
       },
       "github": {
@@ -348,8 +349,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.12.0",
-      "project_version": "1.12.0",
+      "version": "v1.16.0",
+      "project_version": "1.16.0",
       "description": "Authentication with registration, login, logout and session management",
       "archetype": "full",
       "category": null,
@@ -357,6 +358,11 @@
       "env": null,
       "provides": {
         "routes": [
+          "/account",
+          "/admin/users",
+          "/admin/users/<int:user_id>/delete",
+          "/admin/users/<int:user_id>/edit",
+          "/admin/users/new",
           "/login",
           "/logout"
         ],
@@ -371,6 +377,7 @@
           "set-role"
         ],
         "hooks": [
+          "admin.bar.context",
           "layout.anonymous_sidebar",
           "layout.authenticated_sidebar",
           "layout.footer",
@@ -405,18 +412,24 @@
           "AuthenticationService"
         ],
         "templates": [
+          "auth/admin/user_form.html",
+          "auth/admin/users.html",
           "auth/login_form.html",
+          "auth/my_account.html",
           "hooks/anonymous_sidebar_items.html",
           "hooks/authenticated_sidebar_items.html",
           "hooks/footer_login.html",
+          "hooks/my_account_sidebar_item.html",
           "hooks/navbar_anonymous.html",
           "hooks/navbar_authenticated.html",
-          "hooks/public_nav.html"
+          "hooks/public_nav.html",
+          "hooks/users_sidebar_item.html"
         ],
         "models": [
           "User"
         ],
         "hooks": [
+          "admin.bar.context",
           "auth.login.form_footer",
           "layout.anonymous_sidebar",
           "layout.authenticated_sidebar",
@@ -448,7 +461,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.12.0",
+        "latest": "1.16.0",
         "has_current": true
       },
       "github": {
@@ -881,8 +894,8 @@
       "org": "splent-io",
       "repo": "splent_feature_courses",
       "short": "courses",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.12.0",
+      "project_version": "0.12.0",
       "description": "courses feature",
       "archetype": "full",
       "category": null,
@@ -1028,7 +1041,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
+        "latest": "0.12.0",
         "has_current": true
       },
       "github": {
@@ -2536,8 +2549,8 @@
       "org": "splent-io",
       "repo": "splent_feature_settings",
       "short": "settings",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -2603,7 +2616,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -3269,8 +3282,8 @@
       "org": "splent-io",
       "repo": "splent_feature_theme",
       "short": "theme",
-      "version": "v0.11.0",
-      "project_version": "0.11.0",
+      "version": "v0.12.1",
+      "project_version": "0.12.1",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -3281,8 +3294,7 @@
           "/admin/appearance",
           "/admin/menus",
           "/lang/<code>",
-          "/robots.txt",
-          "/theme/preview"
+          "/robots.txt"
         ],
         "blueprints": [],
         "models": [],
@@ -3321,8 +3333,7 @@
           "public_base.html",
           "theme/admin/appearance.html",
           "theme/admin/menus.html",
-          "theme/index.html",
-          "theme/preview.html"
+          "theme/index.html"
         ],
         "models": [],
         "hooks": [
@@ -3349,7 +3360,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.0",
+        "latest": "0.12.1",
         "has_current": true
       },
       "github": {
@@ -3521,9 +3532,9 @@
       "description": "Websites assembled from real content features (theme, team, events, news, projects and more) with a public shell and an admin back-office",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.21954373",
+        "doi": "10.5281/zenodo.21610307",
         "concept_doi": "",
-        "version": "4",
+        "version": "",
         "file": "cms_spl.uvl"
       },
       "model": {
@@ -3545,13 +3556,6 @@
           "auth": {
             "org": "splent-io",
             "package": "splent_feature_auth",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "admin": {
-            "org": "splent-io",
-            "package": "splent_feature_admin",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -3689,6 +3693,13 @@
             "group": "captcha",
             "group_kind": "alternative"
           },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
           "redis": {
             "org": "splent-io",
             "package": "splent_feature_redis",
@@ -3706,62 +3717,6 @@
           "signup": {
             "org": "splent-io",
             "package": "splent_feature_signup",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "about": {
-            "org": "splent-io",
-            "package": "splent_feature_about",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "legal": {
-            "org": "splent-io",
-            "package": "splent_feature_legal",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "wordpress_import": {
-            "org": "splent-io",
-            "package": "splent_feature_wordpress_import",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "map": {
-            "org": "splent-io",
-            "package": "splent_feature_map",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "careers": {
-            "org": "splent-io",
-            "package": "splent_feature_careers",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "editions": {
-            "org": "splent-io",
-            "package": "splent_feature_editions",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "edition_staff": {
-            "org": "splent-io",
-            "package": "splent_feature_edition_staff",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "survey": {
-            "org": "splent-io",
-            "package": "splent_feature_survey",
             "presence": "optional",
             "group": null,
             "group_kind": null
@@ -3795,55 +3750,11 @@
         ],
         "constraints": [
           [
-            "edition_staff",
-            "auth"
-          ],
-          [
-            "edition_staff",
-            "editions"
-          ],
-          [
-            "edition_staff",
-            "events"
-          ],
-          [
-            "editions",
-            "media"
-          ],
-          [
-            "editions",
-            "partners"
-          ],
-          [
-            "editions",
-            "events"
-          ],
-          [
             "signup",
             "auth"
           ],
           [
-            "wordpress_import",
-            "media"
-          ],
-          [
-            "wordpress_import",
-            "post"
-          ],
-          [
-            "about",
-            "media"
-          ],
-          [
             "media",
-            "auth"
-          ],
-          [
-            "media",
-            "settings"
-          ],
-          [
-            "post",
             "auth"
           ],
           [
@@ -3893,18 +3804,6 @@
           [
             "recaptcha",
             "settings"
-          ],
-          [
-            "research_projects",
-            "media"
-          ],
-          [
-            "tools",
-            "media"
-          ],
-          [
-            "events",
-            "media"
           ]
         ]
       }
@@ -4004,20 +3903,6 @@
             "presence": "optional",
             "group": null,
             "group_kind": null
-          },
-          "apikeys": {
-            "org": "splent-io",
-            "package": "splent_feature_apikeys",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "spl_registry": {
-            "org": "splent-io",
-            "package": "splent_feature_spl_registry",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
           }
         },
         "alternative_groups": [
@@ -4031,14 +3916,6 @@
           }
         ],
         "constraints": [
-          [
-            "apikeys",
-            "auth"
-          ],
-          [
-            "spl_registry",
-            "apikeys"
-          ],
           [
             "signup",
             "auth"
@@ -4054,10 +3931,6 @@
           [
             "session_redis",
             "redis"
-          ],
-          [
-            "spl_registry",
-            "auth"
           ]
         ]
       }
@@ -4102,13 +3975,6 @@
             "group": null,
             "group_kind": null
           },
-          "admin": {
-            "org": "splent-io",
-            "package": "splent_feature_admin",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
           "media": {
             "org": "splent-io",
             "package": "splent_feature_media",
@@ -4143,6 +4009,13 @@
             "presence": "mandatory",
             "group": "skin",
             "group_kind": "alternative"
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
           },
           "archive": {
             "org": "splent-io",
@@ -4328,25 +4201,62 @@
             "group": null,
             "group_kind": null
           },
-          "notes": {
+          "admin": {
             "org": "splent-io",
-            "package": "splent_feature_notes",
+            "package": "splent_feature_admin",
             "presence": "optional",
             "group": null,
             "group_kind": null
           },
-          "session_filesystem": {
+          "mailhog": {
             "org": "splent-io",
-            "package": "splent_feature_session_filesystem",
+            "package": "splent_feature_mailhog",
             "presence": "optional",
             "group": null,
             "group_kind": null
+          },
+          "phpmyadmin": {
+            "org": "splent-io",
+            "package": "splent_feature_phpmyadmin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "nginx": {
+            "org": "splent-io",
+            "package": "splent_feature_nginx",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session_type",
+            "group_kind": "alternative"
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session_type",
+            "group_kind": "alternative"
           }
         },
-        "alternative_groups": [],
+        "alternative_groups": [
+          {
+            "owner": "session_type",
+            "kind": "alternative",
+            "members": [
+              "session_redis",
+              "session_filesystem"
+            ]
+          }
+        ],
         "constraints": [
           [
-            "notes",
+            "admin",
             "auth"
           ],
           [
@@ -4358,8 +4268,24 @@
             "mail"
           ],
           [
+            "confirmemail",
+            "auth"
+          ],
+          [
             "reset",
             "mail"
+          ],
+          [
+            "reset",
+            "auth"
+          ],
+          [
+            "mailhog",
+            "mail"
+          ],
+          [
+            "session_redis",
+            "redis"
           ]
         ]
       }
