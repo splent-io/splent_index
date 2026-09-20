@@ -26,7 +26,7 @@ The `splent` CLI (`feature:search`, `feature:info`) and the marketplace
 web app read the same file. Point any workspace at the published copy:
 
 ```
-SPLENT_INDEX_URL=https://splent-io.github.io/splent_index/index.json
+SPLENT_INDEX_URL=https://git.splent.io/splent-io/splent_index/raw/branch/main/index.json
 ```
 
 Or build a private copy locally: `splent marketplace:index --local`.
