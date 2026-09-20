@@ -1,0 +1,57 @@
+name: Build marketplace index
+
+# The index is served straight from this repo's raw URL, so there is nothing to
+# publish and no Pages step here. The job regenerates index.json and commits it
+# back. The GitHub-era version of this workflow could never run on Forgejo:
+# actions/upload-pages-artifact and actions/deploy-pages are GitHub products
+# and are not mirrored on data.forgejo.org.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    branches: [main]
+    paths-ignore:
+      # The job commits this file back; without the guard it retriggers itself.
+      - index.json
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the CLI from the forge
+        # Not from PyPI: the published release predates forge support and still
+        # spells out github.com in every URL builder.
+        run: |
+          pip install --quiet python-dotenv pyyaml
+          pip install --quiet "git+https://git.splent.io/splent-io/splent_framework.git@main"
+          pip install --quiet "git+https://git.splent.io/splent-io/splent_cli.git@main"
+
+      - name: Fetch the SPL catalog
+        run: git clone --depth 1 https://git.splent.io/splent-io/splent_catalog splent_catalog
+
+      - name: Rebuild the index from the feature contracts
+        env:
+          SPLENT_FORGE_HOST: git.splent.io
+          SPLENT_FORGE_SSH_PORT: "2223"
+          WORKING_DIR: ${{ github.workspace }}
+        run: splent marketplace:index --registry registry.toml --output index.json
+
+      - name: Commit the index back
+        run: |
+          git config user.name "forgejo-actions"
+          git config user.email "actions@git.splent.io"
+          if git diff --quiet -- index.json; then
+            echo "index unchanged, nothing to commit"
+            exit 0
+          fi
+          git add index.json
+          git commit -m "chore: rebuild marketplace index"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@git.splent.io/splent-io/splent_index.git" HEAD:main
