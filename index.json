@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-01T06:01:55+00:00",
-  "generator": "splent_cli/1.23.0",
+  "generated_at": "2026-10-01T12:01:56+00:00",
+  "generator": "splent_cli/1.24.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -180,8 +180,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "Developer API tokens: mint, verify, revoke, and a Bearer decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -258,9 +258,9 @@
         "spl_registry"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -3483,8 +3483,8 @@
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -3568,9 +3568,9 @@
       "source": "github",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.2",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
@@ -4544,8 +4544,8 @@
       "uvl": {
         "mirror": "uvlhub.io",
         "doi": "10.5281/zenodo.20837624",
-        "concept_doi": "",
-        "version": "",
+        "concept_doi": "10.5281/zenodo.18873371",
+        "version": "v4",
         "file": "sample_splent_app.uvl"
       },
       "model": {
