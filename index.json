@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-06T18:01:58+00:00",
+  "generated_at": "2026-10-06T21:21:43+00:00",
   "generator": "splent_cli/1.25.1",
   "sources": {
     "orgs": [
       "splent-io"
     ],
     "repos": [],
-    "workspace": false
+    "workspace": false,
+    "marketplace": "https://marketplace.splent.io"
   },
   "features": [
     {
@@ -3930,7 +3931,7 @@
       "description": "Websites assembled from real content features (theme, team, events, news, projects and more) with a public shell and an admin back-office",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.21610307",
+        "doi": "10.5281/zenodo.21954373",
         "concept_doi": "",
         "version": "",
         "file": "cms_spl.uvl"
@@ -3954,6 +3955,13 @@
           "auth": {
             "org": "splent-io",
             "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -4091,13 +4099,6 @@
             "group": "captcha",
             "group_kind": "alternative"
           },
-          "admin": {
-            "org": "splent-io",
-            "package": "splent_feature_admin",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
           "redis": {
             "org": "splent-io",
             "package": "splent_feature_redis",
@@ -4115,6 +4116,41 @@
           "signup": {
             "org": "splent-io",
             "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "about": {
+            "org": "splent-io",
+            "package": "splent_feature_about",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "legal": {
+            "org": "splent-io",
+            "package": "splent_feature_legal",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "wordpress_import": {
+            "org": "splent-io",
+            "package": "splent_feature_wordpress_import",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "map": {
+            "org": "splent-io",
+            "package": "splent_feature_map",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "careers": {
+            "org": "splent-io",
+            "package": "splent_feature_careers",
             "presence": "optional",
             "group": null,
             "group_kind": null
@@ -4152,7 +4188,27 @@
             "auth"
           ],
           [
+            "wordpress_import",
+            "media"
+          ],
+          [
+            "wordpress_import",
+            "post"
+          ],
+          [
+            "about",
+            "media"
+          ],
+          [
             "media",
+            "auth"
+          ],
+          [
+            "media",
+            "settings"
+          ],
+          [
+            "post",
             "auth"
           ],
           [
@@ -4202,133 +4258,18 @@
           [
             "recaptcha",
             "settings"
-          ]
-        ]
-      }
-    },
-    {
-      "name": "marketplace_spl",
-      "description": "",
-      "uvl": {
-        "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.21610309",
-        "concept_doi": "",
-        "version": "",
-        "file": "marketplace_spl.uvl"
-      },
-      "model": {
-        "features": {
-          "theme": {
-            "org": "splent-io",
-            "package": "splent_feature_theme",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "settings": {
-            "org": "splent-io",
-            "package": "splent_feature_settings",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "auth": {
-            "org": "splent-io",
-            "package": "splent_feature_auth",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "marketplace": {
-            "org": "splent-io",
-            "package": "splent_feature_marketplace",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "session_filesystem": {
-            "org": "splent-io",
-            "package": "splent_feature_session_filesystem",
-            "presence": "mandatory",
-            "group": "session",
-            "group_kind": "alternative"
-          },
-          "session_redis": {
-            "org": "splent-io",
-            "package": "splent_feature_session_redis",
-            "presence": "mandatory",
-            "group": "session",
-            "group_kind": "alternative"
-          },
-          "configurator": {
-            "org": "splent-io",
-            "package": "splent_feature_configurator",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "admin": {
-            "org": "splent-io",
-            "package": "splent_feature_admin",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "mail": {
-            "org": "splent-io",
-            "package": "splent_feature_mail",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "signup": {
-            "org": "splent-io",
-            "package": "splent_feature_signup",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "redis": {
-            "org": "splent-io",
-            "package": "splent_feature_redis",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          },
-          "skin_store": {
-            "org": "splent-io",
-            "package": "splent_feature_skin_store",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
-          }
-        },
-        "alternative_groups": [
-          {
-            "owner": "session",
-            "kind": "alternative",
-            "members": [
-              "session_filesystem",
-              "session_redis"
-            ]
-          }
-        ],
-        "constraints": [
-          [
-            "signup",
-            "auth"
           ],
           [
-            "admin",
-            "auth"
+            "research_projects",
+            "media"
           ],
           [
-            "theme",
-            "settings"
+            "tools",
+            "media"
           ],
           [
-            "session_redis",
-            "redis"
+            "events",
+            "media"
           ]
         ]
       }
@@ -4340,7 +4281,7 @@
         "mirror": "uvlhub.io",
         "doi": "10.5281/zenodo.21708566",
         "concept_doi": "",
-        "version": "2",
+        "version": "",
         "file": "openwiki_spl.uvl"
       },
       "model": {
@@ -4540,13 +4481,13 @@
     },
     {
       "name": "sample_splent_spl",
-      "description": "Sample SPL with authentication, profile, mail, and session management features",
+      "description": "Sample SPLENT app, the product line the tutorials use",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.20837624",
-        "concept_doi": "10.5281/zenodo.18873371",
-        "version": "v4",
-        "file": "sample_splent_app.uvl"
+        "doi": "10.5281/zenodo.23076870",
+        "concept_doi": "",
+        "version": "",
+        "file": "sample_splent_spl.uvl"
       },
       "model": {
         "features": {
@@ -4627,6 +4568,20 @@
             "group": null,
             "group_kind": null
           },
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
           "session_redis": {
             "org": "splent-io",
             "package": "splent_feature_session_redis",
@@ -4653,6 +4608,14 @@
           }
         ],
         "constraints": [
+          [
+            "public",
+            "theme"
+          ],
+          [
+            "theme",
+            "settings"
+          ],
           [
             "admin",
             "auth"
