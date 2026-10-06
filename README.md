@@ -3,16 +3,21 @@
 The published SPLENT marketplace index.
 
 `index.json` is a **regenerable cache** derived from the real sources of
-truth: each feature's auto-generated `[tool.splent.contract]` (read from
-`pyproject.toml` at its latest released tag) plus the SPL catalog
-(`splent_catalog`, UVL variability models). Nothing here is edited by
-hand — if the index is ever stale or wrong, it is simply rebuilt.
+truth. Each feature's auto-generated `[tool.splent.contract]` is read from
+`pyproject.toml` at its latest released tag, and the SPL lines (UVL
+variability models) come from the marketplace at https://marketplace.splent.io,
+each at the DOI it publishes. Nothing here is edited by hand. If the index is
+ever stale or wrong, it is simply rebuilt.
 
 ## How it works
 
 - **Publishing a feature = releasing it.** `splent feature:release` tags
   the repo; this index picks the tag up on the next build. There is no
   upload, no login, and no publish API.
+- **Publishing an SPL goes through the marketplace.** `splent spl:publish`
+  sends the model to the marketplace, which publishes it on UVLHub and
+  records its DOI. This index picks the line up from the marketplace's public
+  `/api/v1/spls` on the next build.
 - **The build is one CLI command**: `splent marketplace:index --registry
   registry.toml --output public/index.json`, run by CI on every push,
   every 6 hours, and on demand.

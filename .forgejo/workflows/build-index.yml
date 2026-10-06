@@ -34,14 +34,14 @@ jobs:
           pip install --quiet "git+https://git.splent.io/splent-io/splent_framework.git@main"
           pip install --quiet "git+https://git.splent.io/splent-io/splent_cli.git@main"
 
-      - name: Fetch the SPL catalog
-        run: git clone --depth 1 https://git.splent.io/splent-io/splent_catalog splent_catalog
-
       - name: Rebuild the index from the feature contracts
         env:
           SPLENT_FORGE_HOST: git.splent.io
           SPLENT_FORGE_SSH_PORT: "2223"
           WORKING_DIR: ${{ github.workspace }}
+          # The SPL lines come from the marketplace's public registry, each at
+          # the DOI it publishes now. If it cannot be read, nothing is written.
+          SPLENT_MARKETPLACE_URL: https://marketplace.splent.io
           # Read the contracts anonymously. Forgejo injects a GITHUB_TOKEN into
           # every job scoped to this repo alone, and forge.token() falls back to
           # it, so an authenticated run sees LESS than an anonymous one: every
