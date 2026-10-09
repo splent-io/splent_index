@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T17:09:12+00:00",
+  "generated_at": "2026-10-09T17:11:11+00:00",
   "generator": "splent_cli/1.28.0",
   "sources": {
     "orgs": [
@@ -100,8 +100,8 @@
       "org": "splent-io",
       "repo": "splent_feature_admin",
       "short": "admin",
-      "version": "v1.5.0",
-      "project_version": "1.5.0",
+      "version": "v1.6.0",
+      "project_version": "1.6.0",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -115,12 +115,15 @@
           "/admin/<model_name>/<int:id>/delete",
           "/admin/<model_name>/create"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "admin_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
           "layout.authenticated_sidebar",
-          "layout.body_start"
+          "layout.body_start",
+          "layout.head.css"
         ],
         "services": [
           "AdminService"
@@ -152,9 +155,10 @@
         "models": [],
         "hooks": [
           "layout.authenticated_sidebar",
-          "layout.body_start"
+          "layout.body_start",
+          "layout.head.css"
         ],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
@@ -166,7 +170,7 @@
       "pypi": {
         "published": true,
         "latest": "1.5.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -269,8 +273,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.2",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -3118,8 +3122,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.1",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
