@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T17:11:11+00:00",
+  "generated_at": "2026-10-09T17:13:08+00:00",
   "generator": "splent_cli/1.28.0",
   "sources": {
     "orgs": [
@@ -169,8 +169,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.5.0",
-        "has_current": false
+        "latest": "1.6.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -3719,8 +3719,8 @@
       "org": "splent-io",
       "repo": "splent_feature_theme",
       "short": "theme",
-      "version": "v0.12.1",
-      "project_version": "0.12.1",
+      "version": "v0.13.0",
+      "project_version": "0.13.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -3733,7 +3733,9 @@
           "/lang/<code>",
           "/robots.txt"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "theme_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -3783,7 +3785,7 @@
           "layout.nav.end",
           "layout.scripts"
         ],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
@@ -3798,7 +3800,7 @@
       "pypi": {
         "published": true,
         "latest": "0.12.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
