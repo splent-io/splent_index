@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T06:10:57+00:00",
+  "generated_at": "2026-10-09T06:29:54+00:00",
   "generator": "splent_cli/1.27.0",
   "sources": {
     "orgs": [
@@ -3484,8 +3484,8 @@
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.1.2",
-      "project_version": "0.1.2",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -3498,14 +3498,15 @@
           "/api/v1/spls/<name>/releases",
           "/marketplace/spls/<name>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "spl_registry_bp"
+        ],
         "models": [
           "Spl",
           "SplKeyCall",
           "SplRelease"
         ],
         "commands": [
-          "import-catalog",
           "list",
           "set-owner",
           "settle",
@@ -3528,7 +3529,6 @@
           "auth"
         ],
         "env_vars": [
-          "SPLENT_CATALOG_PATH",
           "SPL_REGISTRY_GATE_TIMEOUT_SECONDS",
           "SPL_REGISTRY_MAX_RELEASES_PER_SPL",
           "SPL_REGISTRY_MAX_RELEASES_PER_USER",
@@ -3557,7 +3557,7 @@
           "SplRelease"
         ],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
@@ -3571,7 +3571,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.2",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
