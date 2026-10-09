@@ -1,9 +1,11 @@
 # Curated source list for the SPLENT marketplace index.
 #
 # The index is ALWAYS derived from each feature's [tool.splent.contract]
-# at its latest released tag — this file only says WHERE to look.
-# Third-party authors: release your feature on your own GitHub org/repo
-# (splent feature:release), then open a pull request adding it below.
+# at its latest released tag. This file only says WHERE to look.
+# Third-party authors: host your feature in your own org on git.splent.io,
+# the forge the index build reads, and release it there with
+# splent feature:release. Then open a pull request adding it below, either
+# the whole org under orgs or a single org/repo under repos.
 
 [registry]
 orgs  = ["splent-io"]
