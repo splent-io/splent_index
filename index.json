@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T06:02:00+00:00",
-  "generator": "splent_cli/1.26.1",
+  "generated_at": "2026-10-09T06:10:57+00:00",
+  "generator": "splent_cli/1.27.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -3933,7 +3933,7 @@
         "mirror": "uvlhub.io",
         "doi": "10.5281/zenodo.21954373",
         "concept_doi": "",
-        "version": "",
+        "version": "4",
         "file": "cms_spl.uvl"
       },
       "model": {
@@ -4281,7 +4281,7 @@
         "mirror": "uvlhub.io",
         "doi": "10.5281/zenodo.21708566",
         "concept_doi": "",
-        "version": "",
+        "version": "2",
         "file": "openwiki_spl.uvl"
       },
       "model": {
@@ -4486,7 +4486,7 @@
         "mirror": "uvlhub.io",
         "doi": "10.5281/zenodo.23076870",
         "concept_doi": "",
-        "version": "",
+        "version": "2",
         "file": "sample_splent_spl.uvl"
       },
       "model": {
