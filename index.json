@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T11:59:35+00:00",
+  "generated_at": "2026-10-09T12:05:28+00:00",
   "generator": "splent_cli/1.27.1",
   "sources": {
     "orgs": [
@@ -747,8 +747,8 @@
       "org": "splent-io",
       "repo": "splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "UVL configurator for the SPLENT marketplace. Pick an SPL, select features with live variability validation, and get the exact splent commands to build the product",
       "archetype": "light",
       "category": null,
@@ -760,7 +760,9 @@
           "/configurator/<spl_name>",
           "/configurator/<spl_name>/validate"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "configurator_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -791,7 +793,7 @@
         ],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
@@ -802,7 +804,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.1",
+        "latest": "0.1.2",
         "has_current": true
       },
       "github": {
@@ -1629,8 +1631,8 @@
       "org": "splent-io",
       "repo": "splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -1644,7 +1646,9 @@
           "/marketplace/publish",
           "/marketplace/spls"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "marketplace_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -1652,7 +1656,9 @@
           "MarketplaceService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": []
       },
       "requires": {
@@ -1661,6 +1667,7 @@
           "elasticsearch"
         ],
         "env_vars": [
+          "SPLENT_FORGE_HOST",
           "SPLENT_INDEX_TTL_SECONDS",
           "SPLENT_INDEX_URL",
           "WORKING_DIR"
@@ -1679,7 +1686,7 @@
         ],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
@@ -1691,7 +1698,7 @@
       "pypi": {
         "published": true,
         "latest": "0.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
