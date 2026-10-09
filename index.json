@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-09T07:32:39+00:00",
+  "generated_at": "2026-10-09T11:53:45+00:00",
   "generator": "splent_cli/1.27.1",
   "sources": {
     "orgs": [
@@ -181,8 +181,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "Developer API tokens: mint, verify, revoke, and a Bearer decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -202,7 +202,9 @@
           "/developer/tokens/<int:token_id>/revoke",
           "/developer/tokens/new"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "apikeys_bp"
+        ],
         "models": [
           "ApiToken"
         ],
@@ -214,7 +216,9 @@
           "ApiTokenService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": []
       },
       "requires": {
@@ -247,20 +251,22 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "pytz>=2024.1"
+      ],
       "source": "github",
       "used_by": [
         "spl_registry"
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.1",
+        "latest": "0.1.2",
         "has_current": true
       },
       "github": {
