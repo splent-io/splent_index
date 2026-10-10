@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T18:47:24+00:00",
+  "generated_at": "2026-10-10T19:53:53+00:00",
   "generator": "splent_cli/1.29.1",
   "sources": {
     "orgs": [
@@ -4254,8 +4254,8 @@
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -4266,6 +4266,7 @@
           "/api/v1/spls",
           "/api/v1/spls/<name>",
           "/api/v1/spls/<name>/releases",
+          "/api/v1/spls/<name>/releases/<int:version>",
           "/marketplace/spls/<name>"
         ],
         "blueprints": [
@@ -4278,6 +4279,7 @@
         ],
         "commands": [
           "list",
+          "reconcile",
           "set-owner",
           "settle",
           "stuck",
@@ -4296,6 +4298,10 @@
           "list": {
             "usage": "",
             "help": "Every product line in the registry, with its pointer."
+          },
+          "reconcile": {
+            "usage": "[SPL_NAME]",
+            "help": "Look on UVLHub for the DOI of every release whose outcome is unknown."
           },
           "set-owner": {
             "usage": "SPL_NAME EMAIL",
@@ -4331,6 +4337,7 @@
           "SPL_REGISTRY_MAX_SPLS_PER_USER",
           "SPL_REGISTRY_PUBLISHING_ENABLED",
           "SPL_REGISTRY_QUOTA_WINDOW_HOURS",
+          "SPL_REGISTRY_UVLHUB_PUBLISH_TIMEOUT",
           "SPL_REGISTRY_UVLHUB_TIMEOUT",
           "SPL_REGISTRY_VERIFY_PUBLISHED",
           "UVLHUB_API_KEY",
@@ -4392,6 +4399,12 @@
           "help": ""
         },
         {
+          "key": "SPL_REGISTRY_UVLHUB_PUBLISH_TIMEOUT",
+          "default": "600",
+          "required": false,
+          "help": "How long the calls that mint a DOI may wait on Zenodo. They run in the background, so the developer is never kept waiting on them."
+        },
+        {
           "key": "SPL_REGISTRY_QUOTA_WINDOW_HOURS",
           "default": "24",
           "required": false,
@@ -4434,7 +4447,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
