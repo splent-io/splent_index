@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T12:01:55+00:00",
+  "generated_at": "2026-10-10T13:19:20+00:00",
   "generator": "splent_cli/1.29.0",
   "sources": {
     "orgs": [
@@ -166,7 +166,9 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "autodeploy"
+      ],
       "pypi": {
         "published": true,
         "latest": "1.6.0",
@@ -477,6 +479,7 @@
       "used_by": [
         "admin",
         "apikeys",
+        "autodeploy",
         "confirmemail",
         "courses",
         "media",
@@ -494,6 +497,123 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_autodeploy",
+      "org": "splent-io",
+      "repo": "splent_feature_autodeploy",
+      "short": "autodeploy",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
+      "archetype": "light",
+      "category": "operations",
+      "tags": [
+        "deploy",
+        "docker",
+        "release",
+        "backup",
+        "admin"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/deployments",
+          "/admin/deployments/check",
+          "/admin/deployments/pause",
+          "/admin/deployments/resume"
+        ],
+        "blueprints": [
+          "autodeploy_bp"
+        ],
+        "models": [],
+        "commands": [
+          "check",
+          "history",
+          "pause",
+          "resume",
+          "status"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "AutodeployService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [
+          "docker-compose.prod.yml"
+        ]
+      },
+      "requires": {
+        "features": [
+          "admin",
+          "auth"
+        ],
+        "features_manual": [
+          "auth"
+        ],
+        "env_vars": [
+          "AUTODEPLOY_IMAGE",
+          "AUTODEPLOY_INTERVAL",
+          "AUTODEPLOY_SECRET",
+          "AUTODEPLOY_URL",
+          "AUTODEPLOY_WINDOW"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "AutodeployService"
+        ],
+        "templates": [
+          "autodeploy/index.html",
+          "hooks/sidebar_deployments.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      },
+      "docker": {
+        "services": [
+          "splent_feature_autodeploy"
+        ],
+        "ports": [],
+        "volumes": [
+          "autodeploy_data"
+        ],
+        "networks": [
+          "splent_network"
+        ],
+        "build": true,
+        "healthcheck": true,
+        "depends_on": {
+          "services": []
+        }
+      },
+      "refinement": null,
+      "cli_version": "1.28.2",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
+        "description": "Release-gated continuous delivery for a SPLENT product",
         "pushed_at": null,
         "stars": 0,
         "private": false
