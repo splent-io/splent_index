@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T17:23:18+00:00",
-  "generator": "splent_cli/1.29.0",
+  "generated_at": "2026-10-10T17:59:04+00:00",
+  "generator": "splent_cli/1.29.1",
   "sources": {
     "orgs": [
       "splent-io"
@@ -75,6 +75,14 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "ABOUT_NAV_LABEL",
+          "default": "",
+          "required": false,
+          "help": "Main-nav label. Empty keeps the default \"About\"."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -160,6 +168,7 @@
         ],
         "routes": true
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.4.5",
@@ -262,6 +271,50 @@
         ],
         "routes": true
       },
+      "config": [
+        {
+          "key": "APIKEYS_DEFAULT_TTL_DAYS",
+          "default": "90",
+          "required": false,
+          "help": "How long a key issued without an explicit expiry is good for."
+        },
+        {
+          "key": "APIKEYS_MAX_LOGIN_ATTEMPTS",
+          "default": "5",
+          "required": false,
+          "help": "Rate limiting on the exchange endpoint, which takes a password. The first limit counts one address against one account, the second one account from every address, so a single guesser and a pool of addresses are both bounded. Counted in auth's shared table, so every worker and every container of the product shares one count. That table and the throttle module come with an auth newer than v1.18.0, so pin the two together."
+        },
+        {
+          "key": "APIKEYS_LOGIN_WINDOW_SECONDS",
+          "default": "300",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "APIKEYS_MAX_ACCOUNT_ATTEMPTS",
+          "default": "20",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "APIKEYS_MAX_ADDRESS_ATTEMPTS",
+          "default": "200",
+          "required": false,
+          "help": "The third counts one address against every account together, so spraying one password over many accounts is bounded too. Far above what an office or campus behind one address gets wrong honestly."
+        },
+        {
+          "key": "APIKEYS_THROTTLE_MAX_KEYS",
+          "default": "10000",
+          "required": false,
+          "help": "While auth's table is missing (before its migration has run) each worker counts in memory instead. This caps how many counters it holds then, so a flood of distinct addresses cannot grow it without bound."
+        },
+        {
+          "key": "APIKEYS_MAX_BODY_BYTES",
+          "default": "8192",
+          "required": false,
+          "help": "Largest body accepted on the token endpoints. They take a short JSON object, and anything larger is not a client that means well."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -340,6 +393,26 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "ARCHIVE_PATH",
+          "default": "archivo",
+          "required": false,
+          "help": "Where the archive is served and where its files are kept."
+        },
+        {
+          "key": "ARCHIVE_DIR",
+          "default": "archive",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "ARCHIVE_NAV",
+          "default": "true",
+          "required": false,
+          "help": "Whether the archive appears in the public menu. A product whose archive is worth keeping and not worth advertising turns this off without uninstalling the feature."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -466,6 +539,56 @@
         ],
         "routes": true
       },
+      "config": [
+        {
+          "key": "AUTH_NAV_LOGIN",
+          "default": "true",
+          "required": false,
+          "help": "\"Log in\" in the public header. A site where staff reach the panel by typing the URL turns it off."
+        },
+        {
+          "key": "AUTH_FOOTER_LOGIN",
+          "default": "false",
+          "required": false,
+          "help": "A quiet login link in the footer, for sites without one in the nav."
+        },
+        {
+          "key": "AUTH_LOGIN_LAYOUT",
+          "default": "",
+          "required": false,
+          "help": "The shell the sign-in page renders in. Empty means the admin shell, which is what a product that is only a back office has. A product with a public shell names it, so its front door does not look like a different site."
+        },
+        {
+          "key": "AUTH_MIGRATION_LEGACY_ROLE",
+          "default": "",
+          "required": false,
+          "help": "Read once, by the migration that introduced roles, as the role every existing account is given when the column appears. Empty lets the migration decide only when there is nothing to decide (no accounts, or a single one, which stays admin). With several accounts it fails and says what to set. Declare it in the product's [tool.splent.config], \"user\" where people can sign up, \"admin\" to keep every existing account as an administrator, then bring it into the environment the migration reads. In development run splent product:env --merge --dev and then splent db:upgrade. In production splent product:build writes it to docker/.env.deploy.example, splent product:deploy brings it into docker/.env.deploy, and the container applies the migration when it starts. Changing it afterwards changes nothing, since that migration has already run."
+        },
+        {
+          "key": "AUTH_LOGIN_MAX_ATTEMPTS",
+          "default": "10",
+          "required": false,
+          "help": "The login throttle. Failures are counted in the product's database, so every worker and every container shares one count (see throttle.py). An account is counted however its address is spelled. Setting one of the three MAX budgets below to 0 turns that check off. Failed logins allowed from one address against one account in a window, checked before the password is. Per account as well as per address, so the hundreds of people behind a campus or office NAT never share a budget, and ten is more than anyone needs to remember their own password while holding a single guesser to forty attempts an hour against one account."
+        },
+        {
+          "key": "AUTH_LOGIN_MAX_ACCOUNT_ATTEMPTS",
+          "default": "50",
+          "required": false,
+          "help": "Failed logins allowed against one account from every address together, for a guesser who rotates addresses. Higher than the one above so a single guesser meets their own budget first. It never refuses the right password."
+        },
+        {
+          "key": "AUTH_LOGIN_MAX_ADDRESS_ATTEMPTS",
+          "default": "200",
+          "required": false,
+          "help": "Failed logins allowed from one address against every account together, for one address spraying a password or two across many accounts, which the two budgets above never see. Checked before the password and not cleared by a success. When spent it refuses everyone behind that address, so it sits far above a NAT's honest mistakes (a lab of a hundred people mistyping twice in the same quarter of an hour) while holding a sprayer to two hundred accounts per window."
+        },
+        {
+          "key": "AUTH_LOGIN_WINDOW_SECONDS",
+          "default": "900",
+          "required": false,
+          "help": "The window the three budgets are counted over, in seconds."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -583,6 +706,80 @@
         ],
         "routes": true
       },
+      "config": [
+        {
+          "key": "AUTODEPLOY_IMAGE",
+          "default": "",
+          "required": false,
+          "help": "The registry image to follow. Empty means SPLENT_IMAGE, the image the web service runs, which is the usual choice: the server follows the channel it was deployed from, git.splent.io/splent-io/<product>:stable for example, and that tag only moves when someone runs splent product:release."
+        },
+        {
+          "key": "AUTODEPLOY_INTERVAL",
+          "default": "300",
+          "required": false,
+          "help": "Seconds between two looks at the registry. A pull of an image already present costs one manifest request."
+        },
+        {
+          "key": "AUTODEPLOY_WINDOW",
+          "default": "",
+          "required": false,
+          "help": "Daily UTC span in which a deploy may start, like 02:00-05:00. It may wrap past midnight (22:00-04:00). Empty means any time."
+        },
+        {
+          "key": "AUTODEPLOY_HEALTH_TIMEOUT",
+          "default": "600",
+          "required": false,
+          "help": "Seconds the new web container gets to report healthy. Its entrypoint runs every feature's migrations before gunicorn starts, so this is generous."
+        },
+        {
+          "key": "AUTODEPLOY_KEEP_BACKUPS",
+          "default": "5",
+          "required": false,
+          "help": "Database backups kept in the agent's volume, one per deploy, newest first."
+        },
+        {
+          "key": "AUTODEPLOY_WEB_CONTAINER",
+          "default": "__PRODUCT___web",
+          "required": false,
+          "help": "The containers the agent works on, as the production compose names them."
+        },
+        {
+          "key": "AUTODEPLOY_DB_CONTAINER",
+          "default": "__PRODUCT___db_deploy",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "AUTODEPLOY_AGENT_CONTAINER",
+          "default": "__PRODUCT___autodeploy",
+          "required": false,
+          "help": "The agent's own container, and where the web side finds its API on the product network. No port is published on the host."
+        },
+        {
+          "key": "AUTODEPLOY_URL",
+          "default": "http://__PRODUCT___autodeploy:8080",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "AUTODEPLOY_REGISTRY_USER",
+          "default": "",
+          "required": false,
+          "help": "Credentials for a private registry. Empty for a public channel. A token with read access to packages is enough."
+        },
+        {
+          "key": "AUTODEPLOY_REGISTRY_TOKEN",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "AUTODEPLOY_SECRET",
+          "default": "",
+          "required": true,
+          "help": "Shared by the web container and the agent; every API call carries it. product:deploy offers a random value for it."
+        }
+      ],
       "docker": {
         "services": [
           "splent_feature_autodeploy"
@@ -689,6 +886,26 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "CAREERS_RECIPIENT",
+          "default": "",
+          "required": false,
+          "help": "Where application notifications are sent. Empty falls back to the mail From address. The admin panel field of the same name overrides it at runtime."
+        },
+        {
+          "key": "CAREERS_INTRO",
+          "default": "",
+          "required": false,
+          "help": "Paragraph shown above the public application form. Empty uses the settings-panel default."
+        },
+        {
+          "key": "CAREERS_SUCCESS_MESSAGE",
+          "default": "",
+          "required": false,
+          "help": "Flash shown after a successful application. Empty uses the settings-panel default."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -767,6 +984,20 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "TURNSTILE_SITE_KEY",
+          "default": "1x00000000000000000000AA",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "TURNSTILE_SECRET_KEY",
+          "default": "1x0000000000000000000000000000000AA",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -859,6 +1090,14 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "COMMENTS_AUTO_APPROVE",
+          "default": "false",
+          "required": false,
+          "help": "Publish new comments immediately instead of holding them for moderation. Also admin-editable in the settings panel, which wins at request time."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -932,6 +1171,14 @@
         "hooks": [],
         "routes": true
       },
+      "config": [
+        {
+          "key": "SPLENT_INDEX_URL",
+          "default": "https://git.splent.io/splent-io/splent_index/raw/branch/main/index.json",
+          "required": false,
+          "help": "Last-resort source for the marketplace index, tried after the marketplace feature and the local cache. Mirrors splent_feature_marketplace's default so the two agree when installed together; empty disables the URL fallback."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -1003,6 +1250,7 @@
         "hooks": [],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -1089,6 +1337,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -1246,6 +1495,50 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "COURSES_PATH",
+          "default": "cursos",
+          "required": false,
+          "help": "The words the material is served under. Spanish by default because that is what the products of this line are taught in, and a URL is read by students far more often than it is typed by staff."
+        },
+        {
+          "key": "COURSES_CATEGORY_SEGMENT",
+          "default": "categoria",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "COURSES_PAGE_SEGMENT",
+          "default": "pagina",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "COURSES_NAME_PREFIX",
+          "default": "",
+          "required": false,
+          "help": "How a new academic year is named and described. Empty here because only a product knows what its subject is called."
+        },
+        {
+          "key": "COURSES_DESCRIPTION_TEMPLATE",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "COURSES_DEFAULT_CATEGORIES",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "COURSES_TIMEZONE",
+          "default": "Europe/Madrid",
+          "required": false,
+          "help": "The zone staff type release dates in. Getting this wrong publishes material an hour early twice a year."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -1322,6 +1615,20 @@
         "hooks": [],
         "routes": false
       },
+      "config": [
+        {
+          "key": "ELASTICSEARCH_ENABLED",
+          "default": "true",
+          "required": false,
+          "help": "Kill switch. False makes every operation degrade immediately without ever opening a connection, which is how a deployment runs without a search node."
+        },
+        {
+          "key": "ELASTICSEARCH_INDEX_PREFIX",
+          "default": "__PRODUCT__",
+          "required": false,
+          "help": "Namespace for this product's indices. __PRODUCT__ is resolved to the product name by product:env --merge and product:build; an empty value makes the service fall back to the running product's name, which is the same name. It matters whenever a product is pointed at a node it did not start, because index names are a node-wide namespace."
+        }
+      ],
       "docker": {
         "services": [
           "splent_feature_elasticsearch"
@@ -1435,6 +1742,20 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "EVENTS_NAV_LABEL",
+          "default": "",
+          "required": false,
+          "help": "Main-nav label. Empty keeps the default \"Events\"."
+        },
+        {
+          "key": "EVENTS_SHOW_PAST",
+          "default": "true",
+          "required": false,
+          "help": "Keep past events on the public list. Also admin-editable in the settings panel, which wins at request time."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -1519,6 +1840,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -1590,6 +1912,44 @@
         "hooks": [],
         "routes": false
       },
+      "config": [
+        {
+          "key": "MAIL_HOST",
+          "default": "localhost",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAIL_PORT",
+          "default": "1025",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAIL_USE_TLS",
+          "default": "0",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAIL_USERNAME",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAIL_PASSWORD",
+          "default": "",
+          "required": false,
+          "help": "A credential, so the default is empty. The real value belongs in the product's .env, which is not committed."
+        },
+        {
+          "key": "MAIL_FROM",
+          "default": "no-reply@localhost",
+          "required": false,
+          "help": "The address a recipient sees and may reply to. A product that sends real mail sets this to one that exists."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -1656,6 +2016,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": {
         "services": [
           "splent_feature_mailhog"
@@ -1743,6 +2104,44 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "MAP_PROVIDER",
+          "default": "google",
+          "required": false,
+          "help": "Which embed the map renders: \"google\" (keyless place search, needs MAP_QUERY) or \"openstreetmap\" (needs MAP_LAT and MAP_LNG)."
+        },
+        {
+          "key": "MAP_QUERY",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAP_LAT",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAP_LNG",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAP_ZOOM",
+          "default": "16",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MAP_ADDRESS",
+          "default": "",
+          "required": false,
+          "help": "The address line under the map. Empty shows none."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.21.0",
@@ -1825,6 +2224,26 @@
         "hooks": [],
         "routes": true
       },
+      "config": [
+        {
+          "key": "SPLENT_INDEX_URL",
+          "default": "https://git.splent.io/splent-io/splent_index/raw/branch/main/index.json",
+          "required": false,
+          "help": "The published index this browses. A fork, or a private line, points here at its own."
+        },
+        {
+          "key": "SPLENT_INDEX_TTL_SECONDS",
+          "default": "60",
+          "required": false,
+          "help": "How long a fetched index is served from memory before being fetched again."
+        },
+        {
+          "key": "SPLENT_FORGE_HOST",
+          "default": "git.splent.io",
+          "required": false,
+          "help": "The forge the features live on, as the CLI's SPLENT_FORGE_HOST. It names a feature's Source and the registry the publishing page links to."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -1920,6 +2339,32 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "MEDIA_PUBLIC_GALLERY",
+          "default": "",
+          "required": false,
+          "help": "Whether uploads are browsable by anyone or only by those who can edit."
+        },
+        {
+          "key": "MEDIA_NAV_LABEL",
+          "default": "",
+          "required": false,
+          "help": "Main-nav label for the gallery page. Empty keeps it out of the nav."
+        },
+        {
+          "key": "PROTECTED_UPLOADS_DIR",
+          "default": "",
+          "required": false,
+          "help": "Where files that are not public live. Empty means the framework's default under the product directory. In production this is the mount target of a named volume, so it is set alongside that volume rather than here."
+        },
+        {
+          "key": "PROTECTED_FILES_ACCEL_PREFIX",
+          "default": "",
+          "required": false,
+          "help": "Internal redirect prefix for handing a protected file to nginx instead of streaming it through Python. Empty means stream it, which is correct without a proxy in front."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -1998,6 +2443,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": {
         "services": [
           "splent_feature_nginx"
@@ -2102,6 +2548,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2165,6 +2612,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": {
         "services": [
           "splent_feature_phpmyadmin"
@@ -2288,6 +2736,38 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "POST_PERMALINK",
+          "default": "/%Y/%m/%d/%postname%",
+          "required": false,
+          "help": "The shape of a post URL. Dates come from the publication moment and %postname% from the slug. It is read for years after it is written, so a site replacing an older one sets this to whatever that one served."
+        },
+        {
+          "key": "POST_INDEX_PATH",
+          "default": "/blog",
+          "required": false,
+          "help": "Path of the public blog index. Category archives hang from it (<path>/category/<slug>). A product whose nav calls the entry \"News\" sets this to /news so the URL matches the label."
+        },
+        {
+          "key": "POST_PAGE_SIZE",
+          "default": "10",
+          "required": false,
+          "help": "Posts per page on the public blog index and category archives."
+        },
+        {
+          "key": "POST_HOME_COUNT",
+          "default": "3",
+          "required": false,
+          "help": "Recent posts the home \"Latest posts\" section shows. 0 hides the section."
+        },
+        {
+          "key": "POST_NAV_LABEL",
+          "default": "Blog",
+          "required": false,
+          "help": "Label of the feature's entry in the public main navigation. A product may prefer \"News\" or a translated word; pair it with POST_INDEX_PATH."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2372,6 +2852,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -2456,6 +2937,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2525,6 +3007,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -2602,6 +3085,20 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "RECAPTCHA_SITE_KEY",
+          "default": "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RECAPTCHA_SECRET_KEY",
+          "default": "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2661,6 +3158,7 @@
         "hooks": [],
         "routes": false
       },
+      "config": [],
       "docker": {
         "services": [
           "splent_feature_redis"
@@ -2757,6 +3255,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": {
         "refines": "splent_feature_projects",
@@ -2864,6 +3363,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -2950,6 +3450,38 @@
         ],
         "routes": false
       },
+      "config": [
+        {
+          "key": "SEARCH_PATH",
+          "default": "search",
+          "required": false,
+          "help": "The word the search is served under."
+        },
+        {
+          "key": "SEARCH_LIMIT",
+          "default": "20",
+          "required": false,
+          "help": "Candidates taken from each source, per source rather than in total, so a product with six searchable features does not spend its whole budget on whichever one sorts first."
+        },
+        {
+          "key": "SEARCH_MIN_CHARS",
+          "default": "2",
+          "required": false,
+          "help": "How short a term may be before it stops being a question."
+        },
+        {
+          "key": "SEARCH_NAV",
+          "default": "true",
+          "required": false,
+          "help": "Whether the header carries a search box."
+        },
+        {
+          "key": "SEARCH_PLACEHOLDER",
+          "default": "",
+          "required": false,
+          "help": "What the empty box invites a reader to do. Empty means the feature's own translated default; a product with more than one language writes a variant per language, \"es:Buscar aquí|en:Search here\"."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -3014,6 +3546,32 @@
         "hooks": [],
         "routes": true
       },
+      "config": [
+        {
+          "key": "SESSION_FILE_DIR",
+          "default": "/tmp/flask_sessions",
+          "required": false,
+          "help": "Where session files are written. Under /tmp by default, which means sessions do not survive a container being recreated. A product that minds sets a path on a volume."
+        },
+        {
+          "key": "SESSION_FILE_THRESHOLD",
+          "default": "100000",
+          "required": false,
+          "help": "How many sessions are kept before the ones closest to expiry are evicted, 0 for no limit. Every anonymous visit to a page with a form stores one for its CSRF token, and cachelib's own default of 500 signed members out after 500 of them."
+        },
+        {
+          "key": "SESSION_FILE_ANONYMOUS_LIFETIME",
+          "default": "86400",
+          "required": false,
+          "help": "Seconds a session nobody signed in to is kept, a day by default, 0 for the same as a member's. Shorter than a member's, so a full store evicts visitors first."
+        },
+        {
+          "key": "SESSION_FILE_CLEANUP_INTERVAL",
+          "default": "3600",
+          "required": false,
+          "help": "Least seconds between two sweeps for expired sessions, shared by every worker using the directory, 0 to sweep only when the store is over its threshold."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.1.1",
@@ -3078,6 +3636,7 @@
         "hooks": [],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.1.1",
@@ -3156,6 +3715,7 @@
         ],
         "routes": true
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3238,6 +3798,7 @@
         ],
         "routes": true
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3295,6 +3856,7 @@
         "hooks": [],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3352,6 +3914,7 @@
         "hooks": [],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3413,6 +3976,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -3476,6 +4040,7 @@
         ],
         "routes": true
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -3537,6 +4102,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -3622,6 +4188,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3722,6 +4289,74 @@
         "hooks": [],
         "routes": true
       },
+      "config": [
+        {
+          "key": "UVLHUB_URL",
+          "default": "https://www.uvlhub.io",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "UVLHUB_API_KEY",
+          "default": "",
+          "required": false,
+          "help": "The instance's publishing credential, so the default is empty. The real value belongs in the deployment's .env, which is not committed. The code reads it from the environment at call time and never copies it into app.config, so config dumps and debug pages cannot leak it."
+        },
+        {
+          "key": "SPL_REGISTRY_PUBLISHING_ENABLED",
+          "default": "false",
+          "required": false,
+          "help": "Publishing is off until a deployment turns it on, so an instance brought up to look around cannot push to a public registry by accident."
+        },
+        {
+          "key": "SPL_REGISTRY_VERIFY_PUBLISHED",
+          "default": "true",
+          "required": false,
+          "help": "Whether a release is read back after publishing to confirm it landed."
+        },
+        {
+          "key": "SPL_REGISTRY_GATE_TIMEOUT_SECONDS",
+          "default": "10",
+          "required": false,
+          "help": "Timeouts, in seconds: the gate check is meant to be quick, the upload is not, because a model with its files takes a while."
+        },
+        {
+          "key": "SPL_REGISTRY_UVLHUB_TIMEOUT",
+          "default": "60",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SPL_REGISTRY_QUOTA_WINDOW_HOURS",
+          "default": "24",
+          "required": false,
+          "help": "Quotas. The window they are counted over, then the ceilings: per user, per SPL, and across the instance, so one account cannot spend a shared registry's budget."
+        },
+        {
+          "key": "SPL_REGISTRY_MAX_RELEASES_PER_USER",
+          "default": "10",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SPL_REGISTRY_MAX_RELEASES_PER_SPL",
+          "default": "5",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SPL_REGISTRY_MAX_RELEASES_TOTAL",
+          "default": "100",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SPL_REGISTRY_MAX_SPLS_PER_USER",
+          "default": "5",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -3819,6 +4454,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -3912,6 +4548,38 @@
         ],
         "routes": true
       },
+      "config": [
+        {
+          "key": "SITE_NAME",
+          "default": "",
+          "required": false,
+          "help": "What the site calls itself in its own header. Empty falls back to the package name, which is what the code calls it and not what anybody types into a browser."
+        },
+        {
+          "key": "SITE_TAGLINE",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SITE_BRAND_MODE",
+          "default": "",
+          "required": false,
+          "help": "Header brand when the Appearance panel says nothing: logo, text or both, and the logo height in pixels."
+        },
+        {
+          "key": "SITE_LOGO_SIZE",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SITE_BREADCRUMBS",
+          "default": "",
+          "required": false,
+          "help": "Where the automatic breadcrumb trail appears when the Appearance panel says nothing: deep shows it only on pages two levels down or more, all on every page except the home, off never."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -4001,6 +4669,7 @@
         ],
         "routes": false
       },
+      "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -4067,6 +4736,14 @@
         "hooks": [],
         "routes": false
       },
+      "config": [
+        {
+          "key": "WP_IMPORT_BASE_URL",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
