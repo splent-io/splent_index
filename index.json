@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T13:19:20+00:00",
+  "generated_at": "2026-10-10T17:07:38+00:00",
   "generator": "splent_cli/1.29.0",
   "sources": {
     "orgs": [
@@ -4444,9 +4444,9 @@
       "description": "The SPLENT marketplace, where features and product lines are browsed, configured from their UVL models and published, with accounts, API tokens and an admin panel",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23279072",
+        "doi": "10.5281/zenodo.23282644",
         "concept_doi": "",
-        "version": "1",
+        "version": "2",
         "file": "marketplace_spl.uvl"
       },
       "model": {
@@ -4548,6 +4548,13 @@
             "presence": "optional",
             "group": null,
             "group_kind": null
+          },
+          "autodeploy": {
+            "org": "splent-io",
+            "package": "splent_feature_autodeploy",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
           }
         },
         "alternative_groups": [
@@ -4588,6 +4595,10 @@
           [
             "spl_registry",
             "auth"
+          ],
+          [
+            "autodeploy",
+            "admin"
           ]
         ]
       }
