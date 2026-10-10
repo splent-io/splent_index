@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T18:31:45+00:00",
+  "generated_at": "2026-10-10T18:47:24+00:00",
   "generator": "splent_cli/1.29.1",
   "sources": {
     "orgs": [
@@ -845,8 +845,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.1.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
