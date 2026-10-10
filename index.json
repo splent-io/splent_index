@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T18:27:20+00:00",
+  "generated_at": "2026-10-10T18:31:45+00:00",
   "generator": "splent_cli/1.29.1",
   "sources": {
     "orgs": [
@@ -438,8 +438,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.19.1",
-      "project_version": "1.19.1",
+      "version": "v1.19.2",
+      "project_version": "1.19.2",
       "description": "Authentication with registration, login, logout and session management",
       "archetype": "full",
       "category": null,
@@ -488,7 +488,25 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "create-user": {
+            "usage": "EMAIL [OPTIONS]",
+            "help": "Create a user who can sign in right away."
+          },
+          "list-users": {
+            "usage": "",
+            "help": "List all users in the active product."
+          },
+          "set-password": {
+            "usage": "EMAIL [OPTIONS]",
+            "help": "Change ANY user's password, by email."
+          },
+          "set-role": {
+            "usage": "EMAIL ROLE",
+            "help": "Change ANY user's role, by email. ROLE is one of admin, staff, user."
+          }
+        }
       },
       "requires": {
         "features": [],
@@ -614,7 +632,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.19.1",
+        "latest": "1.19.2",
         "has_current": true
       },
       "github": {
@@ -1210,8 +1228,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_configurator",
