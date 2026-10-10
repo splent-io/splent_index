@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T18:24:22+00:00",
+  "generated_at": "2026-10-10T18:27:20+00:00",
   "generator": "splent_cli/1.29.1",
   "sources": {
     "orgs": [
@@ -630,8 +630,8 @@
       "org": "splent-io",
       "repo": "splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -673,7 +673,29 @@
         ],
         "docker": [
           "docker-compose.prod.yml"
-        ]
+        ],
+        "commands_help": {
+          "check": {
+            "usage": "",
+            "help": "Ask the agent to look for a new release now."
+          },
+          "history": {
+            "usage": "[OPTIONS]",
+            "help": "The latest deploys, newest first."
+          },
+          "pause": {
+            "usage": "",
+            "help": "Stop automatic deploys until resumed. A deploy in progress finishes."
+          },
+          "resume": {
+            "usage": "",
+            "help": "Turn automatic deploys back on, and check right away."
+          },
+          "status": {
+            "usage": "[OPTIONS]",
+            "help": "What the deployment agent is doing and what the product runs."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -741,37 +763,37 @@
           "key": "AUTODEPLOY_WEB_CONTAINER",
           "default": "__PRODUCT___web",
           "required": false,
-          "help": "The containers the agent works on, as the production compose names them."
+          "help": "The web container the agent replaces, as the production compose names it."
         },
         {
           "key": "AUTODEPLOY_DB_CONTAINER",
           "default": "__PRODUCT___db_deploy",
           "required": false,
-          "help": ""
+          "help": "The database container the agent backs up before a deploy and restores when it rolls one back."
         },
         {
           "key": "AUTODEPLOY_AGENT_CONTAINER",
           "default": "__PRODUCT___autodeploy",
           "required": false,
-          "help": "The agent's own container, and where the web side finds its API on the product network. No port is published on the host."
+          "help": "The agent's own container. No port is published on the host."
         },
         {
           "key": "AUTODEPLOY_URL",
           "default": "http://__PRODUCT___autodeploy:8080",
           "required": false,
-          "help": ""
+          "help": "Where the web side finds the agent's API, on the product network."
         },
         {
           "key": "AUTODEPLOY_REGISTRY_USER",
           "default": "",
           "required": false,
-          "help": "Credentials for a private registry. Empty for a public channel. A token with read access to packages is enough."
+          "help": "The registry account, for a private channel. Empty for a public one."
         },
         {
           "key": "AUTODEPLOY_REGISTRY_TOKEN",
           "default": "",
           "required": false,
-          "help": ""
+          "help": "Its token, for a private channel. Read access to packages is enough."
         },
         {
           "key": "AUTODEPLOY_SECRET",
@@ -806,7 +828,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
@@ -1123,8 +1145,8 @@
       "org": "splent-io",
       "repo": "splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "UVL configurator for the SPLENT marketplace. Pick an SPL, select features with live variability validation, and get the exact splent commands to build the product",
       "archetype": "light",
       "category": null,
@@ -1189,7 +1211,7 @@
       "pypi": {
         "published": true,
         "latest": "0.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_configurator",
@@ -2167,8 +2189,8 @@
       "org": "splent-io",
       "repo": "splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -2253,7 +2275,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -4050,8 +4072,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
@@ -4214,8 +4236,8 @@
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -4251,12 +4273,37 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "list": {
+            "usage": "",
+            "help": "Every product line in the registry, with its pointer."
+          },
+          "set-owner": {
+            "usage": "SPL_NAME EMAIL",
+            "help": "Hand a product line to a developer, so they can publish releases of it."
+          },
+          "settle": {
+            "usage": "SPL_NAME VERSION [OPTIONS]",
+            "help": "Record what an administrator found out about an undetermined release."
+          },
+          "stuck": {
+            "usage": "[OPTIONS]",
+            "help": "Releases whose outcome nobody knows."
+          },
+          "visibility": {
+            "usage": "SPL_NAME VALUE",
+            "help": "Show a product line in the public index, or withdraw it from it."
+          }
+        }
       },
       "requires": {
         "features": [
           "apikeys",
           "auth"
+        ],
+        "features_optional": [
+          "marketplace"
         ],
         "env_vars": [
           "SPL_REGISTRY_GATE_TIMEOUT_SECONDS",
@@ -4368,7 +4415,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -4592,8 +4639,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.13.0",
-        "has_current": false
+        "latest": "0.13.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
