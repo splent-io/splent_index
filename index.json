@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-10T06:02:00+00:00",
+  "generated_at": "2026-10-10T09:34:26+00:00",
   "generator": "splent_cli/1.28.1",
   "sources": {
     "orgs": [
@@ -4315,6 +4315,159 @@
           [
             "events",
             "media"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "marketplace_spl",
+      "description": "The SPLENT marketplace, where features and product lines are browsed, configured from their UVL models and published, with accounts, API tokens and an admin panel",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.23279072",
+        "concept_doi": "",
+        "version": "1",
+        "file": "marketplace_spl.uvl"
+      },
+      "model": {
+        "features": {
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "marketplace": {
+            "org": "splent-io",
+            "package": "splent_feature_marketplace",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "configurator": {
+            "org": "splent-io",
+            "package": "splent_feature_configurator",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "skin_store": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_store",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "apikeys": {
+            "org": "splent-io",
+            "package": "splent_feature_apikeys",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "spl_registry": {
+            "org": "splent-io",
+            "package": "splent_feature_spl_registry",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ]
+          }
+        ],
+        "constraints": [
+          [
+            "apikeys",
+            "auth"
+          ],
+          [
+            "spl_registry",
+            "apikeys"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "spl_registry",
+            "auth"
           ]
         ]
       }
