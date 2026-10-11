@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T14:54:10+00:00",
+  "generated_at": "2026-10-11T15:27:40+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -5885,9 +5885,9 @@
       "description": "Course wikis for university subjects: a product holds courses, each divided into categories, each holding pages, released on a date and withheld until then, files included",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.21708566",
+        "doi": "10.5281/zenodo.23300413",
         "concept_doi": "",
-        "version": "2",
+        "version": "3",
         "file": "openwiki_spl.uvl"
       },
       "model": {
@@ -5916,6 +5916,13 @@
           "auth": {
             "org": "splent-io",
             "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -5954,13 +5961,6 @@
             "presence": "mandatory",
             "group": "skin",
             "group_kind": "alternative"
-          },
-          "admin": {
-            "org": "splent-io",
-            "package": "splent_feature_admin",
-            "presence": "optional",
-            "group": null,
-            "group_kind": null
           },
           "archive": {
             "org": "splent-io",
@@ -6014,6 +6014,13 @@
           "nginx": {
             "org": "splent-io",
             "package": "splent_feature_nginx",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "autodeploy": {
+            "org": "splent-io",
+            "package": "splent_feature_autodeploy",
             "presence": "optional",
             "group": null,
             "group_kind": null
@@ -6081,6 +6088,10 @@
           [
             "search",
             "elasticsearch"
+          ],
+          [
+            "autodeploy",
+            "admin"
           ]
         ]
       }
