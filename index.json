@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T14:45:21+00:00",
+  "generated_at": "2026-10-11T14:54:10+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -636,7 +636,8 @@
         "profile",
         "reset",
         "signup",
-        "spl_registry"
+        "spl_registry",
+        "survey"
       ],
       "pypi": {
         "published": true,
@@ -2638,8 +2639,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.9.1",
+      "project_version": "0.9.1",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -2767,6 +2768,12 @@
           "help": ""
         },
         {
+          "key": "MEDIA_MAX_UPLOAD_SIZE",
+          "default": "100M",
+          "required": false,
+          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit. It raises the framework's request cap, never lowers it, and MAX_CONTENT_LENGTH in the deployment's .env still wins."
+        },
+        {
           "key": "PROTECTED_UPLOADS_DIR",
           "default": "",
           "required": false,
@@ -2801,7 +2808,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.9.0",
+        "latest": "0.9.1",
         "has_current": true
       },
       "github": {
@@ -4846,6 +4853,118 @@
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_survey",
+      "org": "splent-io",
+      "repo": "splent_feature_survey",
+      "short": "survey",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/questions/<int:question_id>/delete",
+          "/admin/questions/<int:question_id>/edit",
+          "/admin/surveys",
+          "/admin/surveys/<int:survey_id>/delete",
+          "/admin/surveys/<int:survey_id>/edit",
+          "/admin/surveys/<int:survey_id>/questions",
+          "/admin/surveys/<int:survey_id>/questions/add",
+          "/admin/surveys/<int:survey_id>/questions/reorder",
+          "/admin/surveys/<int:survey_id>/responses",
+          "/admin/surveys/new",
+          "/survey/<slug>"
+        ],
+        "blueprints": [
+          "survey_bp"
+        ],
+        "models": [
+          "Survey",
+          "SurveyAnswer",
+          "SurveyQuestion",
+          "SurveyResponse"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "SurveyService"
+        ],
+        "signals": [],
+        "translations": [
+          "en",
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "features_manual": [
+          "auth"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "SurveyService"
+        ],
+        "templates": [
+          "survey/admin/form.html",
+          "survey/admin/list.html",
+          "survey/admin/questions.html",
+          "survey/admin/responses.html",
+          "survey/done.html",
+          "survey/fill.html",
+          "survey/index.html"
+        ],
+        "models": [
+          "Survey",
+          "SurveyAnswer",
+          "SurveyQuestion",
+          "SurveyResponse"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.21.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_survey",
         "description": "",
         "pushed_at": null,
         "stars": 0,
