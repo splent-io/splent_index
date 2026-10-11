@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T19:12:42+00:00",
+  "generated_at": "2026-10-11T19:25:16+00:00",
   "generator": "splent_cli/1.34.1",
   "sources": {
     "orgs": [
@@ -188,8 +188,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.6.0",
-        "has_current": false
+        "latest": "1.6.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
