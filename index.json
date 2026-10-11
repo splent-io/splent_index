@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T14:20:23+00:00",
+  "generated_at": "2026-10-11T14:35:09+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -16,8 +16,8 @@
       "org": "splent-io",
       "repo": "splent_feature_about",
       "short": "about",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -32,7 +32,9 @@
           "/admin/about/<int:section_id>/move",
           "/admin/about/new"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "about_bp"
+        ],
         "models": [
           "AboutSection"
         ],
@@ -49,7 +51,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [],
@@ -73,7 +81,7 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -92,7 +100,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.2",
+        "latest": "0.3.0",
         "has_current": true
       },
       "github": {
@@ -1716,8 +1724,8 @@
       "org": "splent-io",
       "repo": "splent_feature_events",
       "short": "events",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -1733,7 +1741,9 @@
           "/events",
           "/events/<slug>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "events_bp"
+        ],
         "models": [
           "Event"
         ],
@@ -1741,6 +1751,7 @@
           "hello"
         ],
         "hooks": [
+          "home.section",
           "layout.authenticated_sidebar"
         ],
         "services": [
@@ -1751,11 +1762,20 @@
           "en",
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [
           "media"
+        ],
+        "features_optional": [
+          "team"
         ],
         "env_vars": [
           "EVENTS_NAV_LABEL",
@@ -1771,6 +1791,7 @@
           "events/admin/form.html",
           "events/admin/list.html",
           "events/detail.html",
+          "events/hooks/home_section.html",
           "events/index.html",
           "events/list.html"
         ],
@@ -1778,9 +1799,17 @@
           "Event"
         ],
         "hooks": [
+          "events.admin.form.fields",
+          "events.admin.list.actions",
+          "events.admin.list.event_meta",
+          "events.detail.before_meta",
+          "events.list.content",
+          "events.list.hero",
+          "events.list.title",
+          "home.section",
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -1794,6 +1823,12 @@
           "default": "true",
           "required": false,
           "help": "Keep past events on the public list. Also admin-editable in the settings panel, which wins at request time."
+        },
+        {
+          "key": "EVENTS_HOME_COUNT",
+          "default": "3",
+          "required": false,
+          "help": "How many upcoming events the homepage section shows. Zero hides the section. Also admin-editable in the settings panel, which wins."
         }
       ],
       "docker": null,
@@ -1805,7 +1840,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -1821,8 +1856,8 @@
       "org": "splent-io",
       "repo": "splent_feature_legal",
       "short": "legal",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "Legal pages (privacy policy, terms, cookies) with public pages, footer links and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -1836,7 +1871,9 @@
           "/admin/legal/new",
           "/legal/<slug>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "legal_bp"
+        ],
         "models": [
           "LegalPage"
         ],
@@ -1854,7 +1891,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [],
@@ -1878,7 +1921,7 @@
           "layout.authenticated_sidebar",
           "layout.footer"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -1891,7 +1934,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -2317,8 +2360,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -2330,11 +2373,15 @@
           "/admin/media/<int:item_id>",
           "/admin/media/<int:item_id>/crop",
           "/admin/media/<int:item_id>/delete",
+          "/admin/media/<int:item_id>/gallery",
           "/admin/media/upload",
           "/media",
-          "/media/file/<int:item_id>"
+          "/media/file/<int:item_id>",
+          "/media/page/<int:page>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "media_bp"
+        ],
         "models": [
           "MediaItem"
         ],
@@ -2342,6 +2389,7 @@
           "hello"
         ],
         "hooks": [
+          "home.section",
           "layout.authenticated_sidebar"
         ],
         "services": [
@@ -2349,21 +2397,29 @@
         ],
         "signals": [],
         "translations": [
+          "en",
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [
-          "auth",
-          "settings"
+          "auth"
         ],
         "features_manual": [
           "auth"
         ],
         "env_vars": [
+          "MEDIA_GALLERY_VIEW",
           "MEDIA_NAV_LABEL",
           "MEDIA_PUBLIC_GALLERY",
+          "MEDIA_UPLOAD_IN_GALLERY",
           "PROTECTED_FILES_ACCEL_PREFIX",
           "PROTECTED_UPLOADS_DIR"
         ],
@@ -2377,15 +2433,17 @@
           "media/admin.html",
           "media/admin_detail.html",
           "media/gallery.html",
+          "media/hooks/home_section.html",
           "media/index.html"
         ],
         "models": [
           "MediaItem"
         ],
         "hooks": [
+          "home.section",
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -2399,6 +2457,36 @@
           "default": "",
           "required": false,
           "help": "Main-nav label for the gallery page. Empty keeps it out of the nav."
+        },
+        {
+          "key": "MEDIA_HOME_COUNT",
+          "default": "0",
+          "required": false,
+          "help": "Latest public photos shown on the homepage. Zero shows none. Also admin-editable in the settings panel, which wins."
+        },
+        {
+          "key": "MEDIA_GALLERY_VIEW",
+          "default": "grid",
+          "required": false,
+          "help": "Public gallery: default view (grid|mosaic), photos per scroll page, seconds per photo in the slideshow, and whether the upload form ticks \"show in the public gallery\" by default. All admin-editable, panel wins."
+        },
+        {
+          "key": "MEDIA_GALLERY_PAGE_SIZE",
+          "default": "48",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MEDIA_SLIDESHOW_SECONDS",
+          "default": "4",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "MEDIA_UPLOAD_IN_GALLERY",
+          "default": "true",
+          "required": false,
+          "help": ""
         },
         {
           "key": "PROTECTED_UPLOADS_DIR",
@@ -2434,7 +2522,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
+        "latest": "0.9.0",
         "has_current": true
       },
       "github": {
@@ -2537,8 +2625,8 @@
       "org": "splent-io",
       "repo": "splent_feature_partners",
       "short": "partners",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -2552,7 +2640,9 @@
           "/admin/partners/new",
           "/partners"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "partners_bp"
+        ],
         "models": [
           "Partner"
         ],
@@ -2568,7 +2658,13 @@
         ],
         "signals": [],
         "translations": [],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -2594,7 +2690,7 @@
           "home.section",
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -2606,7 +2702,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -3013,8 +3109,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.7.3",
-      "project_version": "1.7.3",
+      "version": "v1.8.0",
+      "project_version": "1.8.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -3024,7 +3120,9 @@
         "routes": [
           "/"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "public_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -3032,14 +3130,14 @@
         ],
         "services": [],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "en",
+          "es"
+        ],
         "docker": []
       },
       "requires": {
         "features": [],
-        "features_optional": [
-          "events"
-        ],
         "env_vars": [],
         "signals": []
       },
@@ -3050,10 +3148,11 @@
         ],
         "models": [],
         "hooks": [
+          "home.hero",
           "home.section",
           "layout.sidebar.top"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -3065,7 +3164,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.7.3",
+        "latest": "1.8.0",
         "has_current": true
       },
       "github": {
@@ -3772,7 +3871,6 @@
       "source": "github",
       "used_by": [
         "cloudflare",
-        "media",
         "recaptcha",
         "theme"
       ],
@@ -4470,8 +4568,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.3.4",
-      "project_version": "0.3.4",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "People directory (organisers, faculty, speakers) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -4489,7 +4587,9 @@
           "/team",
           "/team/<slug>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "team_bp"
+        ],
         "models": [
           "Role",
           "TeamMember"
@@ -4507,7 +4607,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -4538,7 +4644,7 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -4550,7 +4656,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.4",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
