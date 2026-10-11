@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T12:48:33+00:00",
+  "generated_at": "2026-10-11T14:20:23+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -632,8 +632,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.19.2",
-        "has_current": false
+        "latest": "1.19.3",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -2007,8 +2007,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.4.3",
-        "has_current": false
+        "latest": "1.4.4",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
