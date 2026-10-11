@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T16:20:41+00:00",
+  "generated_at": "2026-10-11T16:34:02+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -5192,8 +5192,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.13.1",
-        "has_current": false
+        "latest": "0.13.2",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
