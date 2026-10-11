@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-11T14:35:09+00:00",
+  "generated_at": "2026-10-11T14:45:21+00:00",
   "generator": "splent_cli/1.34.0",
   "sources": {
     "orgs": [
@@ -631,8 +631,8 @@
         "autodeploy",
         "confirmemail",
         "courses",
+        "edition_staff",
         "media",
-        "post",
         "profile",
         "reset",
         "signup",
@@ -1614,6 +1614,279 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_edition_staff",
+      "org": "splent-io",
+      "repo": "splent_feature_edition_staff",
+      "short": "edition_staff",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "WordPress-style editorial roles scoped to a single edition (editor/author/contributor), refining events with an author and gating the events/editions admin",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/editions/<int:edition_id>/staff",
+          "/admin/editions/<int:edition_id>/staff/<int:user_id>/revoke",
+          "/admin/editions/<int:edition_id>/staff/assign",
+          "/admin/staff"
+        ],
+        "blueprints": [
+          "edition_staff_bp"
+        ],
+        "models": [
+          "EditionStaff"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "EditionStaffService"
+        ],
+        "signals": [],
+        "translations": [
+          "en",
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "editions",
+          "events"
+        ],
+        "features_manual": [
+          "auth",
+          "editions"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "EditionStaffService"
+        ],
+        "templates": [
+          "edition_staff/admin/edition.html",
+          "edition_staff/admin/index.html",
+          "edition_staff/index.html"
+        ],
+        "models": [
+          "EditionStaff"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": {
+        "refines": "splent_feature_events",
+        "extends": {
+          "models": [
+            {
+              "target": "Event",
+              "mixin": "EventOwnerMixin"
+            }
+          ]
+        }
+      },
+      "cli_version": "1.21.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_editions",
+      "org": "splent-io",
+      "repo": "splent_feature_editions",
+      "short": "editions",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/editions",
+          "/admin/editions/<int:edition_id>/adopt",
+          "/admin/editions/<int:edition_id>/current",
+          "/admin/editions/<int:edition_id>/delete",
+          "/admin/editions/<int:edition_id>/edit",
+          "/admin/editions/<int:edition_id>/photos",
+          "/admin/editions/<int:edition_id>/photos/<int:media_id>/detach",
+          "/admin/editions/<int:edition_id>/photos/attach",
+          "/admin/editions/<int:edition_id>/photos/reorder",
+          "/admin/editions/<int:edition_id>/sponsors",
+          "/admin/editions/<int:edition_id>/sponsors/<int:partner_id>/detach",
+          "/admin/editions/<int:edition_id>/sponsors/attach",
+          "/admin/editions/new",
+          "/editions",
+          "/editions/<slug>"
+        ],
+        "blueprints": [
+          "editions_bp"
+        ],
+        "models": [
+          "Edition",
+          "EditionPhoto",
+          "EditionSponsor"
+        ],
+        "commands": [
+          "hello"
+        ],
+        "hooks": [
+          "events.admin.form.fields",
+          "events.admin.list.actions",
+          "events.admin.list.event_meta",
+          "events.detail.before_meta",
+          "events.list.content",
+          "events.list.hero",
+          "events.list.title",
+          "home.hero",
+          "home.section",
+          "layout.authenticated_sidebar"
+        ],
+        "services": [
+          "EditionsService"
+        ],
+        "signals": [],
+        "translations": [
+          "en",
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "events",
+          "media",
+          "partners"
+        ],
+        "features_manual": [
+          "events"
+        ],
+        "features_optional": [
+          "post",
+          "team"
+        ],
+        "env_vars": [
+          "EDITIONS_NAV_LABEL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "EditionsService"
+        ],
+        "templates": [
+          "editions/admin/form.html",
+          "editions/admin/list.html",
+          "editions/admin/photos.html",
+          "editions/admin/sponsors.html",
+          "editions/detail.html",
+          "editions/hooks/event_detail_edition.html",
+          "editions/hooks/events_admin_actions.html",
+          "editions/hooks/events_admin_form_fields.html",
+          "editions/hooks/events_list_content.html",
+          "editions/hooks/events_list_hero.html",
+          "editions/hooks/home_hero.html",
+          "editions/hooks/home_section.html",
+          "editions/index.html"
+        ],
+        "models": [
+          "Edition",
+          "EditionPhoto",
+          "EditionSponsor"
+        ],
+        "hooks": [
+          "events.admin.form.fields",
+          "events.admin.list.actions",
+          "events.admin.list.event_meta",
+          "events.detail.before_meta",
+          "events.list.content",
+          "events.list.hero",
+          "events.list.title",
+          "home.hero",
+          "home.section",
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "EDITIONS_NAV_LABEL",
+          "default": "",
+          "required": false,
+          "help": "Main-nav label for the archive page. Empty keeps the default \"Editions\"."
+        }
+      ],
+      "docker": null,
+      "refinement": {
+        "refines": "splent_feature_events",
+        "extends": {
+          "models": [
+            {
+              "target": "Event",
+              "mixin": "EventEditionMixin"
+            }
+          ]
+        }
+      },
+      "cli_version": "1.21.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "edition_staff"
+      ],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_editions",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_elasticsearch",
       "org": "splent-io",
       "repo": "splent_feature_elasticsearch",
@@ -1837,7 +2110,10 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "edition_staff",
+        "editions"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
@@ -1933,8 +2209,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.1",
-        "has_current": false
+        "latest": "0.1.2",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -2150,8 +2426,8 @@
       "org": "splent-io",
       "repo": "splent_feature_map",
       "short": "map",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "map feature",
       "archetype": "config",
       "category": null,
@@ -2159,7 +2435,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "map_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -2193,7 +2471,7 @@
         "hooks": [
           "contact.map"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -2242,7 +2520,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "has_current": true
       },
       "github": {
@@ -2512,6 +2790,7 @@
       "source": "github",
       "used_by": [
         "courses",
+        "editions",
         "events",
         "partners",
         "research_projects",
@@ -2699,7 +2978,9 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "editions"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
@@ -2798,8 +3079,8 @@
       "org": "splent-io",
       "repo": "splent_feature_post",
       "short": "post",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -2819,7 +3100,9 @@
           "/blog",
           "/blog/category/<slug>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "post_bp"
+        ],
         "models": [
           "Category",
           "Post"
@@ -2839,12 +3122,16 @@
           "en",
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
-        "features": [
-          "auth"
-        ],
+        "features": [],
         "features_optional": [
           "media"
         ],
@@ -2878,7 +3165,7 @@
           "layout.authenticated_sidebar",
           "post.comments"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -2924,7 +3211,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
+        "latest": "0.6.1",
         "has_current": true
       },
       "github": {
@@ -4028,8 +4315,8 @@
       "org": "splent-io",
       "repo": "splent_feature_skin_arcade",
       "short": "skin_arcade",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "InnoSoft Days arcade look (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -4037,7 +4324,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "skin_arcade_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -4058,7 +4347,7 @@
         ],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -4069,9 +4358,9 @@
       "source": "github",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_arcade",
