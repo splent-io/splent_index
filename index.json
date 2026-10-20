@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-20T19:20:57+00:00",
+  "generated_at": "2026-10-20T19:26:26+00:00",
   "generator": "splent_cli/1.35.0",
   "sources": {
     "orgs": [
@@ -1252,10 +1252,10 @@
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v1.2.15",
-      "project_version": "1.2.15",
+      "version": "v1.3.0",
+      "project_version": "1.3.0",
       "description": "Email confirmation feature: token-based account verification flow",
-      "archetype": null,
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
@@ -1264,7 +1264,9 @@
           "/confirm_user/<token>",
           "/confirmemail"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "confirmemail_bp"
+        ],
         "models": [
           "Confirmemail"
         ],
@@ -1279,7 +1281,8 @@
       },
       "requires": {
         "features": [
-          "auth"
+          "auth",
+          "mail"
         ],
         "env_vars": [
           "CONFIRM_EMAIL_SALT",
@@ -1296,7 +1299,7 @@
           "Confirmemail"
         ],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -1309,7 +1312,7 @@
       "pypi": {
         "published": true,
         "latest": "1.2.15",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_confirmemail",
@@ -2357,7 +2360,10 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "confirmemail",
+        "reset"
+      ],
       "pypi": {
         "published": true,
         "latest": "1.4.4",
@@ -3780,10 +3786,10 @@
       "org": "splent-io",
       "repo": "splent_feature_reset",
       "short": "reset",
-      "version": "v1.3.3",
-      "project_version": "1.3.3",
+      "version": "v1.4.0",
+      "project_version": "1.4.0",
       "description": "Password reset feature: forgot password and token-based reset flow",
-      "archetype": null,
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
@@ -3792,15 +3798,17 @@
           "/reset/forgot",
           "/reset/password/<token>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "reset_bp"
+        ],
         "models": [
           "ResetToken"
         ],
         "commands": [],
         "hooks": [
           "auth.login.form_footer",
-          "auth.signup.form_footer",
-          "layout.scripts"
+          "layout.scripts",
+          "signup.form_footer"
         ],
         "services": [
           "ResetService"
@@ -3811,7 +3819,8 @@
       },
       "requires": {
         "features": [
-          "auth"
+          "auth",
+          "mail"
         ],
         "env_vars": [],
         "signals": []
@@ -3831,10 +3840,10 @@
         ],
         "hooks": [
           "auth.login.form_footer",
-          "auth.signup.form_footer",
-          "layout.scripts"
+          "layout.scripts",
+          "signup.form_footer"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -3847,7 +3856,7 @@
       "pypi": {
         "published": true,
         "latest": "1.3.3",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
