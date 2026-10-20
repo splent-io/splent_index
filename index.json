@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-20T19:29:38+00:00",
+  "generated_at": "2026-10-20T19:34:27+00:00",
   "generator": "splent_cli/1.35.0",
   "sources": {
     "orgs": [
@@ -2950,8 +2950,8 @@
       "org": "splent-io",
       "repo": "splent_feature_partners",
       "short": "partners",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -3022,14 +3022,16 @@
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.19.0"
+      ],
       "source": "github",
       "used_by": [
         "editions"
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.5.0",
         "has_current": true
       },
       "github": {
@@ -3111,8 +3113,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.0.2",
-        "has_current": false
+        "latest": "1.0.3",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_phpmyadmin",
@@ -3515,8 +3517,8 @@
       "org": "splent-io",
       "repo": "splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Google reCAPTCHA protection for comment and contact forms",
       "archetype": "light",
       "category": null,
@@ -3526,7 +3528,9 @@
         "routes": [
           "/admin/captcha"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "recaptcha_bp"
+        ],
         "models": [],
         "commands": [
           "hello"
@@ -3539,7 +3543,13 @@
         ],
         "signals": [],
         "translations": [],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command — replace with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -3550,6 +3560,7 @@
           "RECAPTCHA_SITE_KEY"
         ],
         "signals": [
+          "careers-submitting",
           "comment-submitting",
           "contact-submitting"
         ]
@@ -3565,7 +3576,7 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -3585,12 +3596,14 @@
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.19.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.2",
+        "latest": "0.3.0",
         "has_current": true
       },
       "github": {
@@ -5110,8 +5123,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
