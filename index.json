@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:20:00+00:00",
+  "generated_at": "2026-10-21T08:48:56+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -745,6 +745,7 @@
         "confirmemail",
         "edition_staff",
         "github",
+        "hubfile",
         "identities",
         "media",
         "orcid",
@@ -1914,8 +1915,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
@@ -2443,6 +2444,132 @@
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_hubfile",
+      "org": "splent-io",
+      "repo": "splent_feature_hubfile",
+      "short": "hubfile",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/datasets/unsynchronized/<int:dataset_id>/files/<int:file_id>",
+          "/doi/<path:doi>/files/<string:filename>",
+          "/doi/<path:doi>/files/raw/<path:filename>",
+          "/doi/<path:doi>/files/raw/<path:filename>/",
+          "/hubfile/clear_temp",
+          "/hubfile/delete",
+          "/hubfile/list-github-files",
+          "/hubfile/to_latex/<int:file_id>",
+          "/hubfile/to_latex_zip/<int:file_id>",
+          "/hubfile/upload",
+          "/hubfile/upload-github",
+          "/hubfiles/<int:file_id>/workbench-content",
+          "/hubfiles/download/<int:file_id>",
+          "/hubfiles/raw/<int:file_id>/<path:filename>"
+        ],
+        "blueprints": [
+          "hubfile_bp"
+        ],
+        "models": [
+          "Hubfile",
+          "HubfileDownloadRecord",
+          "HubfileViewRecord"
+        ],
+        "commands": [],
+        "hooks": [
+          "dataset.view.meta",
+          "dataset.view.scripts",
+          "dataset.view.workbench"
+        ],
+        "services": [
+          "HubfileDownloadRecordService",
+          "HubfileService",
+          "HubfileViewRecordService",
+          "UploadIngestService"
+        ],
+        "signals": [
+          "hubfile-created",
+          "hubfile-downloaded",
+          "hubfile-viewed"
+        ],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset"
+        ],
+        "env_vars": [
+          "HUBFILE_TASKS_MODE"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "HubfileDownloadRecordService",
+          "HubfileService",
+          "HubfileViewRecordService",
+          "UploadIngestService"
+        ],
+        "templates": [
+          "hooks/file_tree.html",
+          "hooks/workbench.html",
+          "hooks/workbench_scripts.html"
+        ],
+        "models": [
+          "Hubfile",
+          "HubfileDownloadRecord",
+          "HubfileViewRecord"
+        ],
+        "hooks": [
+          "dataset.view.meta",
+          "dataset.view.scripts",
+          "dataset.view.workbench",
+          "hubfile.workbench.export_items",
+          "hubfile.workbench.file_urls",
+          "hubfile.workbench.side_panel",
+          "hubfile.workbench.uvl_actions"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "HUBFILE_TASKS_MODE",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "requests",
+        "flask-cors==6.0.2"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
         "description": "",
         "pushed_at": null,
         "stars": 0,
@@ -5852,8 +5979,8 @@
       "org": "splent-io",
       "repo": "splent_feature_tools",
       "short": "tools",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Research and SPL tools with a public list grouped by status, detail pages and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -5869,7 +5996,9 @@
           "/tools",
           "/tools/<slug>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "tools_bp"
+        ],
         "models": [
           "Tool"
         ],
@@ -5886,7 +6015,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command, replace it with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -5911,14 +6046,16 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
