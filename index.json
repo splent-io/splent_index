@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:24:17+00:00",
+  "generated_at": "2026-10-21T07:27:31+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -744,6 +744,7 @@
         "edition_staff",
         "identities",
         "media",
+        "orcid",
         "profile",
         "reset",
         "signup",
@@ -2365,7 +2366,9 @@
         "Authlib==1.6.12"
       ],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "orcid"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.1.0",
@@ -3161,6 +3164,133 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_orcid",
+      "org": "splent-io",
+      "repo": "splent_feature_orcid",
+      "short": "orcid",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Sign in and sign up with ORCID, and connect an ORCID iD to an account from its profile",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/account/connect/orcid",
+          "/account/connect/orcid-with-email",
+          "/orcid/authorize",
+          "/orcid/login",
+          "/orcid/login-email"
+        ],
+        "blueprints": [
+          "orcid_bp"
+        ],
+        "models": [
+          "Orcid"
+        ],
+        "commands": [],
+        "hooks": [
+          "auth.login.providers",
+          "layout.head.css",
+          "layout.scripts",
+          "profile.edit.sections",
+          "signup.providers"
+        ],
+        "services": [
+          "OrcidService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "identities",
+          "profile"
+        ],
+        "features_optional": [
+          "academic_profile",
+          "signup"
+        ],
+        "env_vars": [
+          "ORCID_CLIENT_ID",
+          "ORCID_CLIENT_SECRET"
+        ],
+        "signals": [
+          "identity-disconnected"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "OrcidService"
+        ],
+        "templates": [
+          "hooks/orcid_email_modal.html",
+          "hooks/orcid_login_button.html",
+          "hooks/orcid_profile_row.html",
+          "orcid/login_email.html"
+        ],
+        "models": [
+          "Orcid"
+        ],
+        "hooks": [
+          "auth.login.providers",
+          "layout.head.css",
+          "layout.scripts",
+          "profile.edit.sections",
+          "signup.providers"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "ORCID_CLIENT_ID",
+          "default": "",
+          "required": false,
+          "help": "The application registered at https://orcid.org/developer-tools. Without both values ORCID sign-in fails with a message and the app logs a warning."
+        },
+        {
+          "key": "ORCID_CLIENT_SECRET",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": {
+        "refines": "splent_feature_profile",
+        "extends": {
+          "models": [
+            {
+              "target": "UserProfile",
+              "mixin": "UserProfileOrcidMixin"
+            }
+          ]
+        }
+      },
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_orcid",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_partners",
       "org": "splent-io",
       "repo": "splent_feature_partners",
@@ -3568,7 +3698,8 @@
       "source": "github",
       "used_by": [
         "academic_profile",
-        "identities"
+        "identities",
+        "orcid"
       ],
       "pypi": {
         "published": true,
