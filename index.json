@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:09:11+00:00",
+  "generated_at": "2026-10-21T08:13:29+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -1926,8 +1926,8 @@
       "org": "splent-io",
       "repo": "splent_feature_editions",
       "short": "editions",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
       "archetype": "full",
       "category": null,
@@ -1977,7 +1977,9 @@
         "services": [
           "EditionsService"
         ],
-        "signals": [],
+        "signals": [
+          "event-edition-choices"
+        ],
         "translations": [
           "en",
           "es"
@@ -2001,6 +2003,7 @@
         ],
         "features_optional": [
           "post",
+          "public",
           "team"
         ],
         "env_vars": [
@@ -2068,7 +2071,9 @@
       },
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [
         "edition_staff"
@@ -2076,7 +2081,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -2319,8 +2324,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
