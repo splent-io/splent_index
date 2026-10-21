@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:43:52+00:00",
+  "generated_at": "2026-10-21T07:45:58+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -2580,8 +2580,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.2",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -5123,8 +5123,8 @@
       "org": "splent-io",
       "repo": "splent_feature_slider",
       "short": "slider",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Hero image slider for the home page (layout.hero hook + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -5137,7 +5137,9 @@
           "/admin/slider/<int:slide_id>/edit",
           "/admin/slider/new"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "slider_bp"
+        ],
         "models": [
           "Slide"
         ],
@@ -5153,7 +5155,13 @@
         ],
         "signals": [],
         "translations": [],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command, replace it with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -5181,20 +5189,22 @@
           "layout.authenticated_sidebar",
           "layout.hero"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
