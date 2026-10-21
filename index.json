@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:13:29+00:00",
+  "generated_at": "2026-10-21T08:20:00+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -1818,8 +1818,8 @@
       "org": "splent-io",
       "repo": "splent_feature_edition_staff",
       "short": "edition_staff",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "WordPress-style editorial roles scoped to a single edition (editor/author/contributor), refining events with an author and gating the events/editions admin",
       "archetype": "full",
       "category": null,
@@ -1871,7 +1871,9 @@
           "editions"
         ],
         "env_vars": [],
-        "signals": []
+        "signals": [
+          "event-edition-choices"
+        ]
       },
       "extensible": {
         "services": [
@@ -1905,13 +1907,15 @@
       },
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
@@ -2080,8 +2084,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
