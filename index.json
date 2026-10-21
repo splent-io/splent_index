@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T06:44:00+00:00",
+  "generated_at": "2026-10-21T07:03:58+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -446,9 +446,9 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.19.4",
-      "project_version": "1.19.4",
-      "description": "Authentication with registration, login, logout and session management",
+      "version": "v1.20.0",
+      "project_version": "1.20.0",
+      "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -526,7 +526,9 @@
           "AUTH_LOGIN_MAX_ATTEMPTS",
           "AUTH_LOGIN_WINDOW_SECONDS",
           "AUTH_MIGRATION_LEGACY_ROLE",
-          "AUTH_NAV_LOGIN"
+          "AUTH_NAV_LOGIN",
+          "AUTH_PASSWORD_CONFIRM",
+          "AUTH_PASSWORD_MIN_LENGTH"
         ],
         "signals": []
       },
@@ -554,7 +556,9 @@
         ],
         "hooks": [
           "admin.bar.context",
+          "auth.login.error_hint",
           "auth.login.form_footer",
+          "auth.login.providers",
           "layout.anonymous_sidebar",
           "layout.authenticated_sidebar",
           "layout.footer",
@@ -613,6 +617,18 @@
           "default": "900",
           "required": false,
           "help": "The window the three budgets are counted over, in seconds."
+        },
+        {
+          "key": "AUTH_PASSWORD_MIN_LENGTH",
+          "default": "8",
+          "required": false,
+          "help": "The password policy (passwords.py). The accounts screen, My account and the create-user and set-password commands apply it, and so does another feature's form (a sign-up, a reset link) that sets passwords through it. The shortest password accepted, from 8 to 128. A lower value becomes 8 and a higher one 128, with a warning in the log, and no password longer than 128 characters can be set. It applies when a password is set, never at login, so an account whose password is shorter keeps signing in with it."
+        },
+        {
+          "key": "AUTH_PASSWORD_CONFIRM",
+          "default": "false",
+          "required": false,
+          "help": "Whether the forms that follow the policy ask for a new password twice. It adds the second box where such a form would ask once, and My account always asks twice."
         }
       ],
       "docker": null,
@@ -622,7 +638,7 @@
       "dependencies": [
         "email_validator",
         "pytz>=2024.1",
-        "splent_framework>=1.8.0"
+        "splent_framework>=1.15.0"
       ],
       "source": "github",
       "used_by": [
@@ -641,7 +657,7 @@
       "pypi": {
         "published": true,
         "latest": "1.19.4",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
