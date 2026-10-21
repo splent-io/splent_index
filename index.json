@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:50:55+00:00",
+  "generated_at": "2026-10-21T07:52:54+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -3917,8 +3917,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.4",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
@@ -4194,8 +4194,8 @@
       "org": "splent-io",
       "repo": "splent_feature_research_projects",
       "short": "research_projects",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Research projects extending projects with academic metadata",
       "archetype": "full",
       "category": null,
@@ -4203,15 +4203,14 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "research_projects_bp"
+        ],
         "models": [],
         "commands": [
           "hello"
         ],
-        "hooks": [
-          "layout.authenticated_sidebar",
-          "layout.scripts"
-        ],
+        "hooks": [],
         "services": [
           "ResearchProjectsService"
         ],
@@ -4219,7 +4218,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command, replace it with your own."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -4241,11 +4246,8 @@
           "research_projects/index.html"
         ],
         "models": [],
-        "hooks": [
-          "layout.authenticated_sidebar",
-          "layout.scripts"
-        ],
-        "routes": false
+        "hooks": [],
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -4278,13 +4280,15 @@
       },
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.2",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
