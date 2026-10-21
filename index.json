@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:03:30+00:00",
+  "generated_at": "2026-10-21T08:06:13+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -1198,8 +1198,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.5",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -5491,8 +5491,8 @@
       "org": "splent-io",
       "repo": "splent_feature_survey",
       "short": "survey",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -5539,7 +5539,7 @@
         "commands_help": {
           "hello": {
             "usage": "",
-            "help": "Example command — replace with your own."
+            "help": "Example command, replace it with your own."
           }
         }
       },
@@ -5582,13 +5582,15 @@
       "refinement": null,
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
