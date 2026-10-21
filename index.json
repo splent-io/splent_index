@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T10:28:43+00:00",
+  "generated_at": "2026-10-21T10:31:37+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -2759,8 +2759,8 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "uvlhub search: its Elasticsearch index of datasets and UVL files, the /explore page, /api/v1/search and the header search box",
       "archetype": "light",
       "category": null,
@@ -2781,6 +2781,7 @@
           "reset"
         ],
         "hooks": [
+          "dataset.home.actions",
           "layout.header.menu",
           "layout.scripts",
           "layout.sidebar.top"
@@ -2789,7 +2790,9 @@
           "UvlhubSearchService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "reindex": {
@@ -2824,10 +2827,12 @@
         ],
         "templates": [
           "explore/index.html",
-          "hooks/header_search.html"
+          "hooks/header_search.html",
+          "hooks/home_explore_more.html"
         ],
         "models": [],
         "hooks": [
+          "dataset.home.actions",
           "layout.header.menu",
           "layout.scripts",
           "layout.sidebar.top"
@@ -3272,8 +3277,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3306,6 +3311,7 @@
         ],
         "commands": [],
         "hooks": [
+          "dataset.form.scripts",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench"
@@ -3332,7 +3338,10 @@
         "env_vars": [
           "HUBFILE_TASKS_MODE"
         ],
-        "signals": []
+        "signals": [],
+        "feature_versions": {
+          "dataset": ">=0.1.1"
+        }
       },
       "extensible": {
         "services": [
@@ -3352,6 +3361,7 @@
           "HubfileViewRecord"
         ],
         "hooks": [
+          "dataset.form.scripts",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
