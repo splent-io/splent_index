@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:55:27+00:00",
+  "generated_at": "2026-10-21T08:58:50+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -752,6 +752,7 @@
         "media",
         "orcid",
         "profile",
+        "rating",
         "reset",
         "signup",
         "spl_registry",
@@ -1979,7 +1980,9 @@
       "source": "github",
       "used_by": [
         "featuremodel",
-        "hubfile"
+        "hubfile",
+        "rating",
+        "statistics"
       ],
       "pypi": {
         "published": false,
@@ -2521,6 +2524,123 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_factlabel",
+      "org": "splent-io",
+      "repo": "splent_feature_factlabel",
+      "short": "factlabel",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/factlabel/view/<int:file_id>"
+        ],
+        "blueprints": [
+          "factlabel_bp"
+        ],
+        "models": [
+          "FactLabel",
+          "HubfileMetrics"
+        ],
+        "commands": [
+          "generate",
+          "metrics-backfill",
+          "metrics-status",
+          "pending"
+        ],
+        "hooks": [
+          "dataset.view.scripts",
+          "hubfile.workbench.content",
+          "hubfile.workbench.side_panel"
+        ],
+        "services": [
+          "FactlabelService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "generate": {
+            "usage": "[OPTIONS]",
+            "help": "Generate FactLabels for hubfiles. By default, only missing ones. Use --force to regenerate all."
+          },
+          "metrics-backfill": {
+            "usage": "[OPTIONS]",
+            "help": "Extract hubfile_metrics from existing Hubfile.factlabel_json payloads. By default, only processes hubfiles missing a row or with stale extractor_version. Use --force to re-process every hubfile with a fact label."
+          },
+          "metrics-status": {
+            "usage": "",
+            "help": "Show how many hubfiles have extracted metrics vs. pending vs. errored."
+          },
+          "pending": {
+            "usage": "",
+            "help": "Show how many hubfiles are missing FactLabels."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "hubfile"
+        ],
+        "features_optional": [
+          "dataset"
+        ],
+        "env_vars": [],
+        "signals": [
+          "hubfile-created"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "FactlabelService"
+        ],
+        "templates": [
+          "hooks/factlabel_modal.html",
+          "hooks/factlabel_panel.html",
+          "hooks/factlabel_scripts.html"
+        ],
+        "models": [
+          "FactLabel",
+          "HubfileMetrics"
+        ],
+        "hooks": [
+          "dataset.view.scripts",
+          "hubfile.workbench.content",
+          "hubfile.workbench.side_panel"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "fmfactlabel==1.8.2",
+        "beautifulsoup4==4.14.3"
+      ],
+      "source": "github",
+      "used_by": [
+        "statistics"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_factlabel",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_featuremodel",
       "org": "splent-io",
       "repo": "splent_feature_featuremodel",
@@ -2579,7 +2699,9 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "statistics"
+      ],
       "pypi": {
         "published": false,
         "latest": null,
@@ -2587,6 +2709,113 @@
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_featuremodel",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_flamapy",
+      "org": "splent-io",
+      "repo": "splent_feature_flamapy",
+      "short": "flamapy",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "UVL analysis with flamapy: validation, the Glencoe, DIMACS and SPLOT exports of every model, and the Flamapy IDE link of the file workbench",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/flamapy/to_cnf/<int:file_id>",
+          "/flamapy/to_glencoe/<int:file_id>",
+          "/flamapy/to_splot/<int:file_id>",
+          "/flamapy/valid/<int:file_id>"
+        ],
+        "blueprints": [
+          "flamapy_bp"
+        ],
+        "models": [],
+        "commands": [
+          "generate",
+          "pending"
+        ],
+        "hooks": [
+          "hubfile.workbench.content",
+          "hubfile.workbench.export_items",
+          "hubfile.workbench.file_urls",
+          "hubfile.workbench.uvl_actions"
+        ],
+        "services": [
+          "FlamapyService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "generate": {
+            "usage": "[OPTIONS]",
+            "help": "Generate the missing download formats (Glencoe, DIMACS, SPLOT) of the UVL models."
+          },
+          "pending": {
+            "usage": "[OPTIONS]",
+            "help": "Show how many hubfiles are missing at least one download format."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "hubfile"
+        ],
+        "env_vars": [],
+        "signals": [
+          "hubfile-created"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "FlamapyService"
+        ],
+        "templates": [
+          "hooks/flamapy_export_items.html",
+          "hooks/flamapy_ide_link.html"
+        ],
+        "models": [],
+        "hooks": [
+          "hubfile.workbench.content",
+          "hubfile.workbench.export_items",
+          "hubfile.workbench.file_urls",
+          "hubfile.workbench.uvl_actions"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "flamapy==2.5.0",
+        "flamapy-fw==2.5.0",
+        "flamapy-fm==2.5.0",
+        "flamapy-sat==2.5.0",
+        "flamapy-bdd==2.5.0",
+        "uvlparser==2.5.0",
+        "antlr4-python3-runtime==4.13.1",
+        "python-sat==0.1.8.dev17",
+        "dd==0.6.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_flamapy",
         "description": "",
         "pushed_at": null,
         "stars": 0,
@@ -2817,7 +3046,10 @@
       "source": "github",
       "used_by": [
         "dataset",
-        "featuremodel"
+        "factlabel",
+        "featuremodel",
+        "flamapy",
+        "statistics"
       ],
       "pypi": {
         "published": false,
@@ -4455,6 +4687,85 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_rating",
+      "org": "splent-io",
+      "repo": "splent_feature_rating",
+      "short": "rating",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Like and dislike votes on published datasets, counted per version lineage",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/datasets/<int:dataset_id>/rating"
+        ],
+        "blueprints": [
+          "rating_bp"
+        ],
+        "models": [
+          "DatasetRating"
+        ],
+        "commands": [],
+        "hooks": [
+          "dataset.view.meta"
+        ],
+        "services": [
+          "RatingService"
+        ],
+        "signals": [
+          "dataset-rated"
+        ],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "RatingService"
+        ],
+        "templates": [],
+        "models": [
+          "DatasetRating"
+        ],
+        "hooks": [
+          "dataset.view.meta"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "statistics"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_rating",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_recaptcha",
       "org": "splent-io",
       "repo": "splent_feature_recaptcha",
@@ -5875,6 +6186,109 @@
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_statistics",
+      "org": "splent-io",
+      "repo": "splent_feature_statistics",
+      "short": "statistics",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Hub statistics: counters, the /statistics dashboard (usage and corpus metrics), CSV/JSON corpus exports and the home statistics card",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/statistics",
+          "/statistics/export.csv",
+          "/statistics/export.json"
+        ],
+        "blueprints": [
+          "statistics_bp"
+        ],
+        "models": [
+          "Statistics"
+        ],
+        "commands": [
+          "counters-sync"
+        ],
+        "hooks": [
+          "home.aside",
+          "layout.sidebar.top"
+        ],
+        "services": [
+          "DashboardService",
+          "StatisticsService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "counters-sync": {
+            "usage": "[OPTIONS]",
+            "help": "Recompute hub counters (datasets, feature models, views, downloads) from the record tables. Use --dry-run to preview drift without writing; the dashboard cache is invalidated on a successful commit."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "dataset",
+          "factlabel",
+          "featuremodel",
+          "hubfile",
+          "rating"
+        ],
+        "features_optional": [
+          "public"
+        ],
+        "env_vars": [],
+        "signals": [
+          "dataset-downloaded",
+          "dataset-viewed",
+          "hubfile-downloaded",
+          "hubfile-viewed"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "DashboardService",
+          "StatisticsService"
+        ],
+        "templates": [
+          "hooks/home_statistics.html",
+          "statistics/index.html"
+        ],
+        "models": [
+          "Statistics"
+        ],
+        "hooks": [
+          "home.aside",
+          "layout.sidebar.top"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_statistics",
         "description": "",
         "pushed_at": null,
         "stars": 0,
