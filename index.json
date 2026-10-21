@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:14:41+00:00",
+  "generated_at": "2026-10-21T07:19:11+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -3316,18 +3316,21 @@
       "org": "splent-io",
       "repo": "splent_feature_profile",
       "short": "profile",
-      "version": "v1.5.7",
-      "project_version": "1.5.7",
-      "description": "User profile feature: view and edit authenticated user profile",
-      "archetype": null,
+      "version": "v1.6.0",
+      "project_version": "1.6.0",
+      "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [
+          "/api/v1/profile/me",
           "/profile/edit"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "profile_bp"
+        ],
         "models": [
           "UserProfile"
         ],
@@ -3341,12 +3344,17 @@
           "UserProfileService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": []
       },
       "requires": {
         "features": [
           "auth"
+        ],
+        "features_optional": [
+          "signup"
         ],
         "env_vars": [],
         "signals": [
@@ -3368,22 +3376,25 @@
         "hooks": [
           "layout.navbar.authenticated",
           "layout.scripts",
-          "layout.sidebar.authenticated.items"
+          "layout.sidebar.authenticated.items",
+          "profile.edit.sections"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": null,
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.15.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.5.7",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_profile",
@@ -4353,8 +4364,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
