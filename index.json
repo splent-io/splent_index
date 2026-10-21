@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:27:31+00:00",
+  "generated_at": "2026-10-21T07:30:22+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -742,6 +742,7 @@
         "autodeploy",
         "confirmemail",
         "edition_staff",
+        "github",
         "identities",
         "media",
         "orcid",
@@ -2278,6 +2279,116 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_github",
+      "org": "splent-io",
+      "repo": "splent_feature_github",
+      "short": "github",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/account/connect/github",
+          "/github/authorize",
+          "/github/login"
+        ],
+        "blueprints": [
+          "github_bp"
+        ],
+        "models": [
+          "Github"
+        ],
+        "commands": [],
+        "hooks": [
+          "auth.login.providers",
+          "layout.head.css",
+          "profile.edit.sections",
+          "signup.providers"
+        ],
+        "services": [
+          "GithubService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "identities",
+          "profile"
+        ],
+        "features_optional": [
+          "signup"
+        ],
+        "env_vars": [
+          "GITHUB_CLIENT_ID",
+          "GITHUB_CLIENT_SECRET"
+        ],
+        "signals": [
+          "identity-disconnected"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "GithubService"
+        ],
+        "templates": [
+          "hooks/github_login_button.html",
+          "hooks/github_profile_row.html"
+        ],
+        "models": [
+          "Github"
+        ],
+        "hooks": [
+          "auth.login.providers",
+          "layout.head.css",
+          "profile.edit.sections",
+          "signup.providers"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "GITHUB_CLIENT_ID",
+          "default": "",
+          "required": false,
+          "help": "The OAuth app registered at https://github.com/settings/developers. Without both values GitHub sign-in fails with a message and the app logs a warning."
+        },
+        {
+          "key": "GITHUB_CLIENT_SECRET",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_github",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_identities",
       "org": "splent-io",
       "repo": "splent_feature_identities",
@@ -2367,6 +2478,7 @@
       ],
       "source": "github",
       "used_by": [
+        "github",
         "orcid"
       ],
       "pypi": {
@@ -3698,6 +3810,7 @@
       "source": "github",
       "used_by": [
         "academic_profile",
+        "github",
         "identities",
         "orcid"
       ],
