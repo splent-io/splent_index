@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:48:56+00:00",
+  "generated_at": "2026-10-21T08:55:27+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -429,6 +429,7 @@
       ],
       "source": "github",
       "used_by": [
+        "dataset",
         "spl_registry"
       ],
       "pypi": {
@@ -743,6 +744,7 @@
         "apikeys",
         "autodeploy",
         "confirmemail",
+        "dataset",
         "edition_staff",
         "github",
         "hubfile",
@@ -1815,6 +1817,184 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_dataset",
+      "org": "splent-io",
+      "repo": "splent_feature_dataset",
+      "short": "dataset",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/datasets/<int:dataset_id>/qr",
+          "/datasets/<int:dataset_id>/qr/",
+          "/datasets/download/<int:dataset_id>",
+          "/datasets/download/all",
+          "/datasets/export-bibtex-content/<int:dataset_id>",
+          "/datasets/export-bibtex/<int:dataset_id>",
+          "/datasets/list",
+          "/datasets/unsynchronized/<int:dataset_id>/",
+          "/doi/<path:doi>",
+          "/doi/<path:doi>/",
+          "/doi/<path:doi>/bibtex",
+          "/doi/<path:doi>/bibtex/",
+          "/doi/<path:doi>/qr",
+          "/doi/<path:doi>/qr/",
+          "/profile/summary"
+        ],
+        "blueprints": [
+          "dataset_bp"
+        ],
+        "models": [
+          "Author",
+          "DOIMapping",
+          "DSDownloadRecord",
+          "DSMetaData",
+          "DSMetrics",
+          "DSViewRecord",
+          "DataSet",
+          "DatasetTransferRequest"
+        ],
+        "commands": [],
+        "hooks": [
+          "home.section",
+          "layout.authenticated_sidebar",
+          "layout.head.css",
+          "layout.navbar.items",
+          "layout.scripts"
+        ],
+        "services": [
+          "AuthorService",
+          "DOIMappingService",
+          "DSDownloadRecordService",
+          "DSMetaDataService",
+          "DSViewRecordService",
+          "DataSetService"
+        ],
+        "signals": [
+          "dataset-deleted",
+          "dataset-downloaded",
+          "dataset-published",
+          "dataset-updated",
+          "dataset-viewed"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "apikeys",
+          "auth",
+          "hubfile"
+        ],
+        "features_optional": [
+          "public"
+        ],
+        "env_vars": [
+          "DATASET_CATALOG_URL",
+          "DATASET_PUBLISHER_NAME",
+          "DATASET_QR_LOGO",
+          "FLAMAPY_IDE_ORIGINS",
+          "PREFERRED_URL_SCHEME",
+          "SERVER_NAME"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "AuthorService",
+          "DOIMappingService",
+          "DSDownloadRecordService",
+          "DSMetaDataService",
+          "DSViewRecordService",
+          "DataSetService"
+        ],
+        "templates": [
+          "dataset/create_and_edit_dataset.html",
+          "dataset/list_datasets.html",
+          "dataset/profile_summary.html",
+          "dataset/view_dataset.html",
+          "hooks/dataset_layout_scripts.html",
+          "hooks/home_datasets.html",
+          "hooks/navbar_download_all.html",
+          "hooks/sidebar_datasets.html"
+        ],
+        "models": [
+          "Author",
+          "DOIMapping",
+          "DSDownloadRecord",
+          "DSMetaData",
+          "DSMetrics",
+          "DSViewRecord",
+          "DataSet",
+          "DatasetTransferRequest"
+        ],
+        "hooks": [
+          "dataset.view.meta",
+          "dataset.view.scripts",
+          "dataset.view.workbench",
+          "home.section",
+          "layout.authenticated_sidebar",
+          "layout.head.css",
+          "layout.navbar.items",
+          "layout.scripts"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "DATASET_PUBLISHER_NAME",
+          "default": "",
+          "required": false,
+          "help": "Who publishes the datasets: the publisher, provider and data catalog their FAIR metadata names (schema.org, Dublin Core, DataCite, Turtle), and the site the mails and messages about them name. Empty uses SITE_NAME, and without one the host name of DATASET_CATALOG_URL."
+        },
+        {
+          "key": "DATASET_CATALOG_URL",
+          "default": "",
+          "required": false,
+          "help": "Address of that catalog, the publisher's url in the metadata. Empty uses the site's own external address: the one the request reached, or PREFERRED_URL_SCHEME and SERVER_NAME outside a request."
+        },
+        {
+          "key": "DATASET_QR_LOGO",
+          "default": "",
+          "required": false,
+          "help": "An image in the product's static folder drawn in the middle of the PNG and JPG QR codes, for example \"media/logos/logo.png\". Empty draws none."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.20.0",
+        "qrcode==7.4.2",
+        "flask-cors==6.0.2"
+      ],
+      "source": "github",
+      "used_by": [
+        "featuremodel",
+        "hubfile"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_dataset",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_edition_staff",
       "org": "splent-io",
       "repo": "splent_feature_edition_staff",
@@ -2341,6 +2521,79 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_featuremodel",
+      "org": "splent-io",
+      "repo": "splent_feature_featuremodel",
+      "short": "featuremodel",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "uvlhub feature models: one per UVL file of a dataset, grouping its hubfiles (adds Hubfile.feature_model_id)",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/featuremodel"
+        ],
+        "blueprints": [
+          "featuremodel_bp"
+        ],
+        "models": [
+          "FeatureModel"
+        ],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "FeatureModelService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "dataset",
+          "hubfile"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "FeatureModelService"
+        ],
+        "templates": [
+          "featuremodel/index.html"
+        ],
+        "models": [
+          "FeatureModel"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_featuremodel",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_github",
       "org": "splent-io",
       "repo": "splent_feature_github",
@@ -2562,7 +2815,10 @@
         "flask-cors==6.0.2"
       ],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "dataset",
+        "featuremodel"
+      ],
       "pypi": {
         "published": false,
         "latest": null,
