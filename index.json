@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:30:22+00:00",
+  "generated_at": "2026-10-21T07:32:18+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -3919,8 +3919,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.8.0",
-      "project_version": "1.8.0",
+      "version": "v1.9.0",
+      "project_version": "1.9.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -3948,7 +3948,9 @@
       },
       "requires": {
         "features": [],
-        "env_vars": [],
+        "env_vars": [
+          "PUBLIC_SIDEBAR_HOME_LINK"
+        ],
         "signals": []
       },
       "extensible": {
@@ -3958,13 +3960,21 @@
         ],
         "models": [],
         "hooks": [
+          "home.aside",
           "home.hero",
           "home.section",
           "layout.sidebar.top"
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "PUBLIC_SIDEBAR_HOME_LINK",
+          "default": "true",
+          "required": false,
+          "help": "The \"Home\" entry at the top of the product sidebar. A product whose logo already leads to the home page turns it off."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -3975,7 +3985,7 @@
       "pypi": {
         "published": true,
         "latest": "1.8.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_public",
