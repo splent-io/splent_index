@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T08:58:50+00:00",
+  "generated_at": "2026-10-21T09:05:43+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -267,6 +267,107 @@
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_apidocs",
+      "org": "splent-io",
+      "repo": "splent_feature_apidocs",
+      "short": "apidocs",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "REST API documentation: a Swagger UI at /apidocs built from the OpenAPI docstrings of the product's views, titled from the product's settings",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/apidocs/",
+          "/apispec_1.json"
+        ],
+        "routes_manual": [
+          "/apidocs/",
+          "/apispec_1.json"
+        ],
+        "blueprints": [
+          "apidocs_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "apikeys.sidebar.developer"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "apikeys"
+        ],
+        "env_vars": [
+          "APIDOCS_DESCRIPTION",
+          "APIDOCS_TITLE",
+          "APIDOCS_VERSION"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "hooks/sidebar_apidocs.html"
+        ],
+        "models": [],
+        "hooks": [
+          "apikeys.sidebar.developer"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "APIDOCS_TITLE",
+          "default": "{SITE_NAME} REST API",
+          "required": false,
+          "help": "Title of the documentation page and of the spec. {SITE_NAME} becomes the product's site name when the docs are served; without one the title is \"REST API\"."
+        },
+        {
+          "key": "APIDOCS_DESCRIPTION",
+          "default": "",
+          "required": false,
+          "help": "What the API is for, shown under the title. Empty shows nothing."
+        },
+        {
+          "key": "APIDOCS_VERSION",
+          "default": "1.0.0",
+          "required": false,
+          "help": "Version of the API the docs describe, as the spec's info.version."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "flasgger==0.9.7.2.dev2"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_apidocs",
         "description": "",
         "pushed_at": null,
         "stars": 0,
@@ -756,7 +857,8 @@
         "reset",
         "signup",
         "spl_registry",
-        "survey"
+        "survey",
+        "zenodo"
       ],
       "pypi": {
         "published": true,
@@ -979,6 +1081,128 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
         "description": "Release-gated continuous delivery for a SPLENT product",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_captcha_image",
+      "org": "splent-io",
+      "repo": "splent_feature_captcha_image",
+      "short": "captcha_image",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "An image captcha the product draws itself, with no keys and no third party, for the sign-up, contact, comment and careers forms",
+      "archetype": "light",
+      "category": "security",
+      "tags": [
+        "captcha",
+        "anti-spam",
+        "forms"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/captcha/generate"
+        ],
+        "blueprints": [
+          "captcha_image_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.scripts",
+          "signup.form_fields"
+        ],
+        "services": [
+          "CaptchaService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "auth",
+          "careers",
+          "comments",
+          "contact",
+          "signup"
+        ],
+        "env_vars": [
+          "CAPTCHA_IMAGE_FORMS",
+          "CAPTCHA_IMAGE_MAX_AGE",
+          "CAPTCHA_IMAGE_MAX_IMAGES",
+          "CAPTCHA_IMAGE_WINDOW_SECONDS"
+        ],
+        "signals": [
+          "careers-submitting",
+          "comment-submitting",
+          "contact-submitting",
+          "signup-submitting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "CaptchaService"
+        ],
+        "templates": [
+          "captcha_image/widget.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.scripts",
+          "signup.form_fields"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "CAPTCHA_IMAGE_MAX_AGE",
+          "default": "600",
+          "required": false,
+          "help": "How long, in seconds, an image can be answered after it was drawn. A form left open longer is refused once and comes back with a new image. It also bounds how long a solved image can be replayed by a client that resends an old session cookie. A value that is not a positive whole number falls back to 600."
+        },
+        {
+          "key": "CAPTCHA_IMAGE_FORMS",
+          "default": "signup,contact,comment,careers",
+          "required": false,
+          "help": "The forms whose submissions are checked, by the name of their signal: signup, contact, comment and careers. A form left out goes through without an answer, and its widget is not drawn, the comment thread's included. Blank means all four."
+        },
+        {
+          "key": "CAPTCHA_IMAGE_MAX_IMAGES",
+          "default": "300",
+          "required": false,
+          "help": "How many images one address can have drawn in CAPTCHA_IMAGE_WINDOW_SECONDS, counting the widget's first image and every \"New image\". Past it /captcha/generate answers 429 and the widget says why. It is far above what a classroom or an office behind one address needs, because a spent budget refuses everyone behind it. 0 turns it off. Needs splent_feature_auth 1.19.0 or later, which keeps the count."
+        },
+        {
+          "key": "CAPTCHA_IMAGE_WINDOW_SECONDS",
+          "default": "600",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.35.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "captcha==0.7.1"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_captcha_image",
+        "description": "SPLENT feature: image CAPTCHA provider",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -1979,10 +2203,12 @@
       ],
       "source": "github",
       "used_by": [
+        "explore",
         "featuremodel",
         "hubfile",
         "rating",
-        "statistics"
+        "statistics",
+        "zenodo"
       ],
       "pypi": {
         "published": false,
@@ -2370,6 +2596,7 @@
       ],
       "source": "github",
       "used_by": [
+        "explore",
         "search"
       ],
       "pypi": {
@@ -2524,6 +2751,109 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_explore",
+      "org": "splent-io",
+      "repo": "splent_feature_explore",
+      "short": "explore",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "uvlhub search: its Elasticsearch index of datasets and UVL files, the /explore page, /api/v1/search and the header search box",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/v1/search",
+          "/explore",
+          "/search"
+        ],
+        "blueprints": [
+          "explore_bp"
+        ],
+        "models": [],
+        "commands": [
+          "reindex",
+          "reset"
+        ],
+        "hooks": [
+          "layout.header.menu",
+          "layout.scripts",
+          "layout.sidebar.top"
+        ],
+        "services": [
+          "UvlhubSearchService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "reindex": {
+            "usage": "",
+            "help": "Reindexes all datasets and hubfiles into the search index."
+          },
+          "reset": {
+            "usage": "",
+            "help": "Deletes and recreates the search index, then reindexes all documents."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "dataset",
+          "elasticsearch",
+          "factlabel",
+          "hubfile",
+          "rating"
+        ],
+        "env_vars": [],
+        "signals": [
+          "dataset-deleted",
+          "dataset-published",
+          "dataset-rated",
+          "dataset-updated"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "UvlhubSearchService"
+        ],
+        "templates": [
+          "explore/index.html",
+          "hooks/header_search.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.header.menu",
+          "layout.scripts",
+          "layout.sidebar.top"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_explore",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_factlabel",
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
@@ -2625,6 +2955,7 @@
       ],
       "source": "github",
       "used_by": [
+        "explore",
         "statistics"
       ],
       "pypi": {
@@ -3046,6 +3377,7 @@
       "source": "github",
       "used_by": [
         "dataset",
+        "explore",
         "factlabel",
         "featuremodel",
         "flamapy",
@@ -4750,6 +5082,7 @@
       "dependencies": [],
       "source": "github",
       "used_by": [
+        "explore",
         "statistics"
       ],
       "pypi": {
@@ -6816,6 +7149,97 @@
         "stars": 0,
         "private": false
       }
+    },
+    {
+      "id": "splent-io/splent_feature_zenodo",
+      "org": "splent-io",
+      "repo": "splent_feature_zenodo",
+      "short": "zenodo",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Zenodo deposition client: publishes uvlhub datasets and gets their DOIs (the sandbox outside production)",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/zenodo",
+          "/zenodo/test"
+        ],
+        "blueprints": [
+          "zenodo_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "ZenodoService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset"
+        ],
+        "env_vars": [
+          "FLASK_ENV",
+          "SPLENT_ENV",
+          "WORKING_DIR",
+          "ZENODO_ACCESS_TOKEN",
+          "ZENODO_API_URL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ZenodoService"
+        ],
+        "templates": [
+          "zenodo/index.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "ZENODO_ACCESS_TOKEN",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "ZENODO_API_URL",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "requests"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_zenodo",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
     }
   ],
   "spls": [
@@ -7802,6 +8226,7 @@
       "kind": "service",
       "item": "CaptchaService",
       "features": [
+        "captcha_image",
         "cloudflare",
         "recaptcha"
       ]
