@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T07:57:32+00:00",
+  "generated_at": "2026-10-21T07:59:33+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -1281,8 +1281,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_comments",
@@ -1453,8 +1453,8 @@
       "org": "splent-io",
       "repo": "splent_feature_contact",
       "short": "contact",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -1467,7 +1467,9 @@
           "/admin/contact/<int:message_id>/read",
           "/contact"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "contact_bp"
+        ],
         "models": [
           "ContactMessage"
         ],
@@ -1487,7 +1489,13 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "hello": {
+            "usage": "",
+            "help": "Example command, replace it with your own."
+          }
+        }
       },
       "requires": {
         "features": [],
@@ -1512,20 +1520,22 @@
           "contact.map",
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
