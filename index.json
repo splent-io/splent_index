@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-21T09:05:43+00:00",
+  "generated_at": "2026-10-21T10:28:43+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -2046,8 +2046,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2115,11 +2115,13 @@
       "requires": {
         "features": [
           "apikeys",
-          "auth",
-          "hubfile"
+          "auth"
         ],
         "features_optional": [
-          "public"
+          "orcid",
+          "profile",
+          "public",
+          "signup"
         ],
         "env_vars": [
           "DATASET_CATALOG_URL",
@@ -2161,6 +2163,8 @@
           "DatasetTransferRequest"
         ],
         "hooks": [
+          "dataset.form.scripts",
+          "dataset.home.actions",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
@@ -3376,7 +3380,6 @@
       ],
       "source": "github",
       "used_by": [
-        "dataset",
         "explore",
         "factlabel",
         "featuremodel",
