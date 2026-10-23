@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-22T18:02:21+00:00",
+  "generated_at": "2026-10-23T10:00:31+00:00",
   "generator": "splent_cli/1.36.0",
   "sources": {
     "orgs": [
@@ -7824,6 +7824,547 @@
           [
             "autodeploy",
             "admin"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "openhubs_spl",
+      "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.23592345",
+        "concept_doi": "",
+        "version": "2",
+        "file": "openhubs_spl.uvl"
+      },
+      "model": {
+        "features": {
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "public": {
+            "org": "splent-io",
+            "package": "splent_feature_public",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "mandatory",
+            "group": "session",
+            "group_kind": "alternative"
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "nginx": {
+            "org": "splent-io",
+            "package": "splent_feature_nginx",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "elasticsearch": {
+            "org": "splent-io",
+            "package": "splent_feature_elasticsearch",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "autodeploy": {
+            "org": "splent-io",
+            "package": "splent_feature_autodeploy",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "mailhog": {
+            "org": "splent-io",
+            "package": "splent_feature_mailhog",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "phpmyadmin": {
+            "org": "splent-io",
+            "package": "splent_feature_phpmyadmin",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "profile": {
+            "org": "splent-io",
+            "package": "splent_feature_profile",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "academic_profile": {
+            "org": "splent-io",
+            "package": "splent_feature_academic_profile",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "reset": {
+            "org": "splent-io",
+            "package": "splent_feature_reset",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "confirmemail": {
+            "org": "splent-io",
+            "package": "splent_feature_confirmemail",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "identities": {
+            "org": "splent-io",
+            "package": "splent_feature_identities",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "orcid": {
+            "org": "splent-io",
+            "package": "splent_feature_orcid",
+            "presence": "mandatory",
+            "group": "identities",
+            "group_kind": "or"
+          },
+          "github": {
+            "org": "splent-io",
+            "package": "splent_feature_github",
+            "presence": "mandatory",
+            "group": "identities",
+            "group_kind": "or"
+          },
+          "recaptcha": {
+            "org": "splent-io",
+            "package": "splent_feature_recaptcha",
+            "presence": "mandatory",
+            "group": "captcha",
+            "group_kind": "alternative"
+          },
+          "cloudflare": {
+            "org": "splent-io",
+            "package": "splent_feature_cloudflare",
+            "presence": "mandatory",
+            "group": "captcha",
+            "group_kind": "alternative"
+          },
+          "captcha_image": {
+            "org": "splent-io",
+            "package": "splent_feature_captcha_image",
+            "presence": "mandatory",
+            "group": "captcha",
+            "group_kind": "alternative"
+          },
+          "apikeys": {
+            "org": "splent-io",
+            "package": "splent_feature_apikeys",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "dataset": {
+            "org": "splent-io",
+            "package": "splent_feature_dataset",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "hubfile": {
+            "org": "splent-io",
+            "package": "splent_feature_hubfile",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "featuremodel": {
+            "org": "splent-io",
+            "package": "splent_feature_featuremodel",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "flamapy": {
+            "org": "splent-io",
+            "package": "splent_feature_flamapy",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "factlabel": {
+            "org": "splent-io",
+            "package": "splent_feature_factlabel",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "generator": {
+            "org": "splent-io",
+            "package": "splent_feature_generator",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "zenodo": {
+            "org": "splent-io",
+            "package": "splent_feature_zenodo",
+            "presence": "mandatory",
+            "group": "publicacion",
+            "group_kind": "or"
+          },
+          "apidocs": {
+            "org": "splent-io",
+            "package": "splent_feature_apidocs",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "rating": {
+            "org": "splent-io",
+            "package": "splent_feature_rating",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "explore": {
+            "org": "splent-io",
+            "package": "splent_feature_explore",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "search": {
+            "org": "splent-io",
+            "package": "splent_feature_search",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "statistics": {
+            "org": "splent-io",
+            "package": "splent_feature_statistics",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "team": {
+            "org": "splent-io",
+            "package": "splent_feature_team",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "media": {
+            "org": "splent-io",
+            "package": "splent_feature_media",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "legal": {
+            "org": "splent-io",
+            "package": "splent_feature_legal",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "about": {
+            "org": "splent-io",
+            "package": "splent_feature_about",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ]
+          },
+          {
+            "owner": "identities",
+            "kind": "or",
+            "members": [
+              "orcid",
+              "github"
+            ]
+          },
+          {
+            "owner": "captcha",
+            "kind": "alternative",
+            "members": [
+              "recaptcha",
+              "cloudflare",
+              "captcha_image"
+            ]
+          },
+          {
+            "owner": "publicacion",
+            "kind": "or",
+            "members": [
+              "zenodo"
+            ]
+          }
+        ],
+        "constraints": [
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "autodeploy",
+            "admin"
+          ],
+          [
+            "mailhog",
+            "mail"
+          ],
+          [
+            "profile",
+            "auth"
+          ],
+          [
+            "academic_profile",
+            "profile"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "reset",
+            "auth"
+          ],
+          [
+            "reset",
+            "mail"
+          ],
+          [
+            "confirmemail",
+            "auth"
+          ],
+          [
+            "confirmemail",
+            "mail"
+          ],
+          [
+            "identities",
+            "auth"
+          ],
+          [
+            "identities",
+            "profile"
+          ],
+          [
+            "orcid",
+            "auth"
+          ],
+          [
+            "orcid",
+            "identities"
+          ],
+          [
+            "orcid",
+            "profile"
+          ],
+          [
+            "github",
+            "auth"
+          ],
+          [
+            "github",
+            "identities"
+          ],
+          [
+            "github",
+            "profile"
+          ],
+          [
+            "recaptcha",
+            "settings"
+          ],
+          [
+            "cloudflare",
+            "settings"
+          ],
+          [
+            "apikeys",
+            "auth"
+          ],
+          [
+            "dataset",
+            "auth"
+          ],
+          [
+            "dataset",
+            "apikeys"
+          ],
+          [
+            "hubfile",
+            "auth"
+          ],
+          [
+            "hubfile",
+            "dataset"
+          ],
+          [
+            "featuremodel",
+            "dataset"
+          ],
+          [
+            "featuremodel",
+            "hubfile"
+          ],
+          [
+            "flamapy",
+            "hubfile"
+          ],
+          [
+            "factlabel",
+            "hubfile"
+          ],
+          [
+            "zenodo",
+            "auth"
+          ],
+          [
+            "zenodo",
+            "dataset"
+          ],
+          [
+            "apidocs",
+            "apikeys"
+          ],
+          [
+            "rating",
+            "auth"
+          ],
+          [
+            "rating",
+            "dataset"
+          ],
+          [
+            "explore",
+            "dataset"
+          ],
+          [
+            "explore",
+            "hubfile"
+          ],
+          [
+            "explore",
+            "elasticsearch"
+          ],
+          [
+            "explore",
+            "factlabel"
+          ],
+          [
+            "explore",
+            "rating"
+          ],
+          [
+            "search",
+            "elasticsearch"
+          ],
+          [
+            "statistics",
+            "dataset"
+          ],
+          [
+            "statistics",
+            "hubfile"
+          ],
+          [
+            "statistics",
+            "factlabel"
+          ],
+          [
+            "statistics",
+            "featuremodel"
+          ],
+          [
+            "statistics",
+            "rating"
+          ],
+          [
+            "media",
+            "auth"
+          ],
+          [
+            "team",
+            "media"
           ]
         ]
       }
