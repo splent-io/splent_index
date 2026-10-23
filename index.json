@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-23T18:02:24+00:00",
+  "generated_at": "2026-10-23T18:20:46+00:00",
   "generator": "splent_cli/1.37.0",
   "sources": {
     "orgs": [
@@ -2046,8 +2046,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2087,7 +2087,6 @@
         "commands": [],
         "hooks": [
           "home.section",
-          "layout.authenticated_sidebar",
           "layout.head.css",
           "layout.navbar.items",
           "layout.scripts"
@@ -2127,7 +2126,6 @@
           "DATASET_CATALOG_URL",
           "DATASET_PUBLISHER_NAME",
           "DATASET_QR_LOGO",
-          "FLAMAPY_IDE_ORIGINS",
           "PREFERRED_URL_SCHEME",
           "SERVER_NAME"
         ],
@@ -2149,8 +2147,7 @@
           "dataset/view_dataset.html",
           "hooks/dataset_layout_scripts.html",
           "hooks/home_datasets.html",
-          "hooks/navbar_download_all.html",
-          "hooks/sidebar_datasets.html"
+          "hooks/navbar_download_all.html"
         ],
         "models": [
           "Author",
@@ -2164,12 +2161,12 @@
         ],
         "hooks": [
           "dataset.form.scripts",
+          "dataset.form.upload",
           "dataset.home.actions",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
           "home.section",
-          "layout.authenticated_sidebar",
           "layout.head.css",
           "layout.navbar.items",
           "layout.scripts"
@@ -2202,8 +2199,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "splent_framework>=1.20.0",
-        "qrcode==7.4.2",
-        "flask-cors==6.0.2"
+        "qrcode==7.4.2"
       ],
       "source": "github",
       "used_by": [
@@ -2867,8 +2863,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard",
       "archetype": "full",
       "category": null,
@@ -2985,8 +2981,8 @@
       "org": "splent-io",
       "repo": "splent_feature_featuremodel",
       "short": "featuremodel",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "uvlhub feature models: one per UVL file of a dataset, grouping its hubfiles (adds Hubfile.feature_model_id)",
       "archetype": "full",
       "category": null,
@@ -2994,6 +2990,7 @@
       "env": null,
       "provides": {
         "routes": [
+          "/api/v1/auth/status",
           "/featuremodel"
         ],
         "blueprints": [
@@ -3016,8 +3013,18 @@
           "dataset",
           "hubfile"
         ],
-        "env_vars": [],
-        "signals": []
+        "features_optional": [
+          "academic_profile",
+          "orcid",
+          "profile"
+        ],
+        "env_vars": [
+          "FLAMAPY_IDE_ORIGINS"
+        ],
+        "signals": [],
+        "feature_versions": {
+          "dataset": ">=0.1.2"
+        }
       },
       "extensible": {
         "services": [
@@ -3032,12 +3039,21 @@
         "hooks": [],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "FLAMAPY_IDE_ORIGINS",
+          "default": "https://ide.flamapy.org",
+          "required": false,
+          "help": "The flamapyIDE sites, comma separated, that may ask /api/v1/auth/status who is signed in and post a model to dataset's /api/v1/datasets/upload, both with the user's cookies. Exact origins only: a \"*\" or another pattern is left out."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "flask-cors==6.0.2"
+      ],
       "source": "github",
       "used_by": [
         "statistics"
@@ -3060,8 +3076,8 @@
       "org": "splent-io",
       "repo": "splent_feature_flamapy",
       "short": "flamapy",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "UVL analysis with flamapy: validation, the Glencoe, DIMACS and SPLOT exports of every model, and the Flamapy IDE link of the file workbench",
       "archetype": "light",
       "category": null,
