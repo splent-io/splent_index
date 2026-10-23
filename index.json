@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-23T18:20:46+00:00",
+  "generated_at": "2026-10-23T18:27:58+00:00",
   "generator": "splent_cli/1.37.0",
   "sources": {
     "orgs": [
@@ -190,8 +190,8 @@
       "org": "splent-io",
       "repo": "splent_feature_admin",
       "short": "admin",
-      "version": "v1.6.1",
-      "project_version": "1.6.1",
+      "version": "v1.7.0",
+      "project_version": "1.7.0",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -255,7 +255,9 @@
       "refinement": null,
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [
         "autodeploy"
@@ -263,7 +265,7 @@
       "pypi": {
         "published": true,
         "latest": "1.6.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -645,8 +647,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.20.0",
-      "project_version": "1.20.0",
+      "version": "v1.21.0",
+      "project_version": "1.21.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -728,6 +730,9 @@
           "AUTH_NAV_LOGIN",
           "AUTH_PASSWORD_CONFIRM",
           "AUTH_PASSWORD_MIN_LENGTH"
+        ],
+        "config_keys": [
+          "AUTH_LANDING_ENDPOINT"
         ],
         "signals": []
       },
@@ -837,7 +842,7 @@
       "dependencies": [
         "email_validator",
         "pytz>=2024.1",
-        "splent_framework>=1.15.0"
+        "splent_framework>=1.20.0"
       ],
       "source": "github",
       "used_by": [
@@ -863,7 +868,7 @@
       "pypi": {
         "published": true,
         "latest": "1.20.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -2755,8 +2760,8 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "uvlhub search: its Elasticsearch index of datasets and UVL files, the /explore page, /api/v1/search and the header search box",
       "archetype": "light",
       "category": null,
@@ -2778,9 +2783,9 @@
         ],
         "hooks": [
           "dataset.home.actions",
+          "layout.head.css",
           "layout.header.menu",
-          "layout.scripts",
-          "layout.sidebar.top"
+          "layout.scripts"
         ],
         "services": [
           "UvlhubSearchService"
@@ -2829,9 +2834,9 @@
         "models": [],
         "hooks": [
           "dataset.home.actions",
+          "layout.head.css",
           "layout.header.menu",
-          "layout.scripts",
-          "layout.sidebar.top"
+          "layout.scripts"
         ],
         "routes": true
       },
@@ -2841,7 +2846,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.21.0"
       ],
       "source": "github",
       "used_by": [],
@@ -3179,6 +3184,96 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_generator",
+      "org": "splent-io",
+      "repo": "splent_feature_generator",
+      "short": "generator",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/generator",
+          "/generator/",
+          "/generator/js/<path:filename>",
+          "/generator/llm",
+          "/generator/llm/",
+          "/generator/random",
+          "/generator/random/",
+          "/generator/random/params-json",
+          "/generator/random/step1",
+          "/generator/random/step2",
+          "/generator/random/step3",
+          "/generator/random/step4",
+          "/generator/random/step5",
+          "/generator/random/step6",
+          "/generator/random/summary-refresh/<int:step>"
+        ],
+        "blueprints": [
+          "generator_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "explore",
+          "hubfile"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "generator/index.html",
+          "generator/landing.html",
+          "generator/llm.html",
+          "generator/step1.html",
+          "generator/step2.html",
+          "generator/step3.html",
+          "generator/step4.html",
+          "generator/step5.html",
+          "generator/step6.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.25.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_generator",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_github",
       "org": "splent-io",
       "repo": "splent_feature_github",
@@ -3293,8 +3388,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3328,6 +3423,7 @@
         "commands": [],
         "hooks": [
           "dataset.form.scripts",
+          "dataset.form.upload",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench"
@@ -3368,6 +3464,7 @@
         ],
         "templates": [
           "hooks/file_tree.html",
+          "hooks/upload_zone.html",
           "hooks/workbench.html",
           "hooks/workbench_scripts.html"
         ],
@@ -3378,6 +3475,7 @@
         ],
         "hooks": [
           "dataset.form.scripts",
+          "dataset.form.upload",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
@@ -3401,6 +3499,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.20.0",
         "requests",
         "flask-cors==6.0.2"
       ],
@@ -4048,8 +4147,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.9.1",
-      "project_version": "0.9.1",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -4103,6 +4202,9 @@
         "features_manual": [
           "auth"
         ],
+        "features_optional": [
+          "public"
+        ],
         "env_vars": [
           "MEDIA_GALLERY_VIEW",
           "MEDIA_NAV_LABEL",
@@ -4121,8 +4223,7 @@
           "media/admin.html",
           "media/admin_detail.html",
           "media/gallery.html",
-          "media/hooks/home_section.html",
-          "media/index.html"
+          "media/hooks/home_section.html"
         ],
         "models": [
           "MediaItem"
@@ -4201,7 +4302,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Pillow>=10",
-        "splent_framework>=1.8.0"
+        "splent_framework>=1.20.0"
       ],
       "source": "github",
       "used_by": [
@@ -4216,7 +4317,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.9.1",
+        "latest": "0.10.0",
         "has_current": true
       },
       "github": {
@@ -5052,8 +5153,8 @@
       "org": "splent-io",
       "repo": "splent_feature_rating",
       "short": "rating",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -5782,8 +5883,8 @@
       "org": "splent-io",
       "repo": "splent_feature_settings",
       "short": "settings",
-      "version": "v0.4.3",
-      "project_version": "0.4.3",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -5824,8 +5925,7 @@
         ],
         "templates": [
           "settings/admin/feature.html",
-          "settings/admin/index.html",
-          "settings/index.html"
+          "settings/admin/index.html"
         ],
         "models": [
           "Setting"
@@ -5840,7 +5940,9 @@
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [
         "cloudflare",
@@ -5849,7 +5951,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.3",
+        "latest": "0.5.0",
         "has_current": true
       },
       "github": {
@@ -6559,8 +6661,8 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Hub statistics: counters, the /statistics dashboard (usage and corpus metrics), CSV/JSON corpus exports and the home statistics card",
       "archetype": "full",
       "category": null,
@@ -6582,15 +6684,16 @@
           "counters-sync"
         ],
         "hooks": [
-          "home.aside",
-          "layout.sidebar.top"
+          "home.aside"
         ],
         "services": [
           "DashboardService",
           "StatisticsService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "counters-sync": {
@@ -6631,8 +6734,7 @@
           "Statistics"
         ],
         "hooks": [
-          "home.aside",
-          "layout.sidebar.top"
+          "home.aside"
         ],
         "routes": true
       },
@@ -6641,7 +6743,9 @@
       "refinement": null,
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
@@ -6883,8 +6987,8 @@
       "org": "splent-io",
       "repo": "splent_feature_theme",
       "short": "theme",
-      "version": "v0.13.4",
-      "project_version": "0.13.4",
+      "version": "v0.14.0",
+      "project_version": "0.14.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -6919,10 +7023,26 @@
         "env_vars": [
           "SITE_BRAND_MODE",
           "SITE_BREADCRUMBS",
+          "SITE_LOGO",
           "SITE_LOGO_SIZE",
           "SITE_NAME",
           "SITE_TAGLINE",
-          "SPLENT_APP"
+          "SPLENT_APP",
+          "THEME_TOKENS"
+        ],
+        "config_keys": [
+          "SITE_CTA",
+          "SITE_EVENT",
+          "SITE_GALLERY",
+          "SITE_GALLERY_TITLE",
+          "SITE_HERO_ACTIONS",
+          "SITE_HERO_EYEBROW",
+          "SITE_HIGHLIGHTS",
+          "SITE_HIGHLIGHTS_TITLE",
+          "SITE_NAV",
+          "SITE_SOCIAL",
+          "SITE_SPONSORS",
+          "SITE_SPONSORS_TITLE"
         ],
         "signals": []
       },
@@ -6935,8 +7055,7 @@
           "errors/500.html",
           "public_base.html",
           "theme/admin/appearance.html",
-          "theme/admin/menus.html",
-          "theme/index.html"
+          "theme/admin/menus.html"
         ],
         "models": [],
         "hooks": [
@@ -6977,6 +7096,18 @@
           "help": ""
         },
         {
+          "key": "SITE_LOGO",
+          "default": "",
+          "required": false,
+          "help": "The header logo, a path inside the product's static folder, like \"media/logos/logo.svg\". Empty draws no logo."
+        },
+        {
+          "key": "THEME_TOKENS",
+          "default": "",
+          "required": false,
+          "help": "The palette and fonts over the theme's defaults, as a JSON object of token name to CSS value, like '{\"primary\": \"#287FB9\", \"font_url\": \"\"}'. A value that does not parse, or a token the theme does not have, stops the boot."
+        },
+        {
           "key": "SITE_BREADCRUMBS",
           "default": "",
           "required": false,
@@ -6987,7 +7118,9 @@
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [
         "skin_lab",
@@ -6995,7 +7128,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.13.4",
+        "latest": "0.14.0",
         "has_current": true
       },
       "github": {
