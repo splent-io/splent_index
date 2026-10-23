@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-23T18:27:58+00:00",
+  "generated_at": "2026-10-23T18:47:26+00:00",
   "generator": "splent_cli/1.37.0",
   "sources": {
     "orgs": [
@@ -264,8 +264,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.6.1",
-        "has_current": false
+        "latest": "1.7.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -280,8 +280,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apidocs",
       "short": "apidocs",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "REST API documentation: a Swagger UI at /apidocs built from the OpenAPI docstrings of the product's views, titled from the product's settings",
       "archetype": "config",
       "category": null,
@@ -359,7 +359,8 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "flasgger==0.9.7.2.dev2"
+        "flasgger==0.9.7.2.dev2",
+        "splent_framework>=1.21.0"
       ],
       "source": "github",
       "used_by": [],
@@ -381,8 +382,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -528,7 +529,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "pytz>=2024.1",
-        "splent_framework>=1.15.0"
+        "splent_framework>=1.20.0"
       ],
       "source": "github",
       "used_by": [
@@ -537,7 +538,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -867,8 +868,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.20.0",
-        "has_current": false
+        "latest": "1.21.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -883,8 +884,8 @@
       "org": "splent-io",
       "repo": "splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.1.2",
-      "project_version": "0.1.2",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -1075,12 +1076,14 @@
       "refinement": null,
       "cli_version": "1.28.2",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.2",
+        "latest": "0.2.0",
         "has_current": true
       },
       "github": {
@@ -2515,16 +2518,18 @@
       "org": "splent-io",
       "repo": "splent_feature_elasticsearch",
       "short": "elasticsearch",
-      "version": "v0.1.2",
-      "project_version": "0.1.2",
-      "description": "Generic Elasticsearch infrastructure with an ElasticsearchService (index/search) that degrades gracefully",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Generic Elasticsearch infrastructure, secured in production, with an ElasticsearchService (index, search, aliases) that degrades gracefully",
       "archetype": "service",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "elasticsearch_bp"
+        ],
         "models": [],
         "commands": [
           "status"
@@ -2540,13 +2545,23 @@
         "docker": [
           "docker-compose.dev.yml",
           "docker-compose.prod.yml"
-        ]
+        ],
+        "commands_help": {
+          "status": {
+            "usage": "",
+            "help": "Show the Elasticsearch connection status for the active product."
+          }
+        }
       },
       "requires": {
         "features": [],
         "env_vars": [
+          "ELASTICSEARCH_API_KEY",
           "ELASTICSEARCH_ENABLED",
           "ELASTICSEARCH_INDEX_PREFIX",
+          "ELASTICSEARCH_PASSWORD",
+          "ELASTICSEARCH_URL",
+          "ELASTICSEARCH_USERNAME",
           "SPLENT_APP"
         ],
         "signals": []
@@ -2558,7 +2573,7 @@
         "templates": [],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -2572,6 +2587,12 @@
           "default": "__PRODUCT__",
           "required": false,
           "help": "Namespace for this product's indices. __PRODUCT__ is resolved to the product name by product:env --merge and product:build; an empty value makes the service fall back to the running product's name, which is the same name. It matters whenever a product is pointed at a node it did not start, because index names are a node-wide namespace."
+        },
+        {
+          "key": "ELASTICSEARCH_USERNAME",
+          "default": "elastic",
+          "required": false,
+          "help": "Who the app signs in as on a node with security on, together with ELASTICSEARCH_PASSWORD (a secret, so asked for in docker/.env.prod.example rather than declared here). \"elastic\" is the user the production node creates from that password."
         }
       ],
       "docker": {
@@ -2605,8 +2626,8 @@
         "search"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
+        "published": true,
+        "latest": "0.1.2",
         "has_current": false
       },
       "github": {
@@ -3278,10 +3299,10 @@
       "org": "splent-io",
       "repo": "splent_feature_github",
       "short": "github",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
-      "archetype": "full",
+      "archetype": "light",
       "category": null,
       "tags": [],
       "env": null,
@@ -3294,9 +3315,7 @@
         "blueprints": [
           "github_bp"
         ],
-        "models": [
-          "Github"
-        ],
+        "models": [],
         "commands": [],
         "hooks": [
           "auth.login.providers",
@@ -3304,9 +3323,7 @@
           "profile.edit.sections",
           "signup.providers"
         ],
-        "services": [
-          "GithubService"
-        ],
+        "services": [],
         "signals": [],
         "translations": [
           "es"
@@ -3319,28 +3336,26 @@
           "identities",
           "profile"
         ],
+        "features_manual": [
+          "profile"
+        ],
         "features_optional": [
           "signup"
         ],
         "env_vars": [
           "GITHUB_CLIENT_ID",
-          "GITHUB_CLIENT_SECRET"
+          "GITHUB_CLIENT_SECRET",
+          "GITHUB_SCOPE"
         ],
-        "signals": [
-          "identity-disconnected"
-        ]
+        "signals": []
       },
       "extensible": {
-        "services": [
-          "GithubService"
-        ],
+        "services": [],
         "templates": [
           "hooks/github_login_button.html",
           "hooks/github_profile_row.html"
         ],
-        "models": [
-          "Github"
-        ],
+        "models": [],
         "hooks": [
           "auth.login.providers",
           "layout.head.css",
@@ -3354,13 +3369,19 @@
           "key": "GITHUB_CLIENT_ID",
           "default": "",
           "required": false,
-          "help": "The OAuth app registered at https://github.com/settings/developers. Without both values GitHub sign-in fails with a message and the app logs a warning."
+          "help": "The OAuth app registered at https://github.com/settings/developers. Without both values GitHub sign-in is off: the app logs a warning at start, and whoever tries is told it is not available."
         },
         {
           "key": "GITHUB_CLIENT_SECRET",
           "default": "",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "GITHUB_SCOPE",
+          "default": "user:email",
+          "required": false,
+          "help": "What the sign-in asks GitHub for. user:email lets GitHub say which of the person's addresses it verified; without it every new account asks for an address, which then has to be confirmed by mail."
         }
       ],
       "docker": null,
@@ -3372,7 +3393,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
+        "latest": "0.2.0",
         "has_current": true
       },
       "github": {
@@ -3529,15 +3550,17 @@
       "org": "splent-io",
       "repo": "splent_feature_identities",
       "short": "identities",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
-      "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, with the identities page, disconnecting, the shared OAuth registry, the rule that keeps a product without signup closed, and an optional hint on the login page",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [
+          "/account/complete-signup",
+          "/account/complete-signup/<token>",
           "/account/disconnect/<provider>/<provider_id>",
           "/account/identities"
         ],
@@ -3572,10 +3595,13 @@
           "profile"
         ],
         "features_optional": [
+          "mail",
           "signup"
         ],
         "env_vars": [
-          "EXTERNAL_LOGIN_PASSWORD_HINT"
+          "EXTERNAL_LOGIN_PASSWORD_HINT",
+          "OAUTH_REDIRECT_BASE_URL",
+          "OAUTH_TIMEOUT"
         ],
         "signals": []
       },
@@ -3586,6 +3612,7 @@
         "templates": [
           "hooks/disconnect_modal.html",
           "hooks/login_password_hint.html",
+          "identities/complete_signup.html",
           "identities/identities.html"
         ],
         "models": [
@@ -3603,6 +3630,18 @@
           "default": "false",
           "required": false,
           "help": "On the login page, after a wrong email or password, name the providers the account signs in with (\"This account signs in with ORCID\"), for people who opened their account through a provider and never had a password. Off by default because it tells whoever types an address that an account exists for it and how it signs in."
+        },
+        {
+          "key": "OAUTH_REDIRECT_BASE_URL",
+          "default": "",
+          "required": false,
+          "help": "The address people reach the site at (https://www.example.org). Every provider's callback is built on it, so it is the one registered with the provider whatever Host header a request carries. Empty builds it from the request, which behind a reverse proxy needs SPLENT_TRUSTED_PROXIES."
+        },
+        {
+          "key": "OAUTH_TIMEOUT",
+          "default": "10",
+          "required": false,
+          "help": "Seconds to wait for a provider on every request of the sign-in (the token, who signed in) before telling the person it could not be reached."
         }
       ],
       "docker": null,
@@ -3619,7 +3658,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
+        "latest": "0.2.0",
         "has_current": true
       },
       "github": {
@@ -3850,8 +3889,8 @@
       "org": "splent-io",
       "repo": "splent_feature_mailhog",
       "short": "mailhog",
-      "version": "v1.1.0",
-      "project_version": "1.1.0",
+      "version": "v1.2.0",
+      "project_version": "1.2.0",
       "description": "Mailhog SMTP trap for development — overrides mail SMTP settings",
       "archetype": "config",
       "category": null,
@@ -3914,12 +3953,14 @@
       "refinement": null,
       "cli_version": "1.3.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.1.0",
+        "latest": "1.2.0",
         "has_current": true
       },
       "github": {
@@ -4333,8 +4374,8 @@
       "org": "splent-io",
       "repo": "splent_feature_nginx",
       "short": "nginx",
-      "version": "v1.2.0",
-      "project_version": "1.2.0",
+      "version": "v1.3.0",
+      "project_version": "1.3.0",
       "description": "Nginx reverse proxy — routes traffic to the product web service",
       "archetype": "config",
       "category": null,
@@ -4342,7 +4383,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "nginx_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -4372,7 +4415,7 @@
         "hooks": [
           "layout.authenticated_sidebar"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": {
@@ -4399,12 +4442,14 @@
       "refinement": null,
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.2.0",
+        "latest": "1.3.0",
         "has_current": true
       },
       "github": {
@@ -4420,32 +4465,27 @@
       "org": "splent-io",
       "repo": "splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
-      "description": "Sign in and sign up with ORCID, and connect an ORCID iD to an account from its profile",
-      "archetype": "full",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
+      "archetype": "light",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [
           "/account/connect/orcid",
-          "/account/connect/orcid-with-email",
           "/orcid/authorize",
-          "/orcid/login",
-          "/orcid/login-email"
+          "/orcid/login"
         ],
         "blueprints": [
           "orcid_bp"
         ],
-        "models": [
-          "Orcid"
-        ],
+        "models": [],
         "commands": [],
         "hooks": [
           "auth.login.providers",
           "layout.head.css",
-          "layout.scripts",
           "profile.edit.sections",
           "signup.providers"
         ],
@@ -4464,35 +4504,33 @@
           "identities",
           "profile"
         ],
+        "features_manual": [
+          "profile"
+        ],
         "features_optional": [
           "academic_profile",
           "signup"
         ],
         "env_vars": [
+          "ORCID_BASE_URL",
           "ORCID_CLIENT_ID",
-          "ORCID_CLIENT_SECRET"
+          "ORCID_CLIENT_SECRET",
+          "ORCID_SCOPE"
         ],
-        "signals": [
-          "identity-disconnected"
-        ]
+        "signals": []
       },
       "extensible": {
         "services": [
           "OrcidService"
         ],
         "templates": [
-          "hooks/orcid_email_modal.html",
           "hooks/orcid_login_button.html",
-          "hooks/orcid_profile_row.html",
-          "orcid/login_email.html"
+          "hooks/orcid_profile_row.html"
         ],
-        "models": [
-          "Orcid"
-        ],
+        "models": [],
         "hooks": [
           "auth.login.providers",
           "layout.head.css",
-          "layout.scripts",
           "profile.edit.sections",
           "signup.providers"
         ],
@@ -4503,13 +4541,25 @@
           "key": "ORCID_CLIENT_ID",
           "default": "",
           "required": false,
-          "help": "The application registered at https://orcid.org/developer-tools. Without both values ORCID sign-in fails with a message and the app logs a warning."
+          "help": "The application registered at https://orcid.org/developer-tools (or at https://sandbox.orcid.org/developer-tools for the sandbox). Without both values ORCID sign-in is off: the app logs a warning at start, and whoever tries is told it is not available."
         },
         {
           "key": "ORCID_CLIENT_SECRET",
           "default": "",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "ORCID_BASE_URL",
+          "default": "https://orcid.org",
+          "required": false,
+          "help": "The ORCID the application is registered with. https://sandbox.orcid.org for development and tests, whose iDs and credentials only exist there."
+        },
+        {
+          "key": "ORCID_SCOPE",
+          "default": "/authenticate",
+          "required": false,
+          "help": "What the sign-in asks ORCID for. /authenticate gives the iD and the name, which is all a sign-in needs; a product that reads or writes records on ORCID asks for more, and registers the application for it."
         }
       ],
       "docker": null,
@@ -4531,7 +4581,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
+        "latest": "0.2.0",
         "has_current": true
       },
       "github": {
@@ -4644,8 +4694,8 @@
       "org": "splent-io",
       "repo": "splent_feature_phpmyadmin",
       "short": "phpmyadmin",
-      "version": "v1.0.3",
-      "project_version": "1.0.3",
+      "version": "v1.1.0",
+      "project_version": "1.1.0",
       "description": "phpMyAdmin database management UI for development",
       "archetype": "config",
       "category": null,
@@ -4705,12 +4755,14 @@
       "refinement": null,
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.0.3",
+        "latest": "1.1.0",
         "has_current": true
       },
       "github": {
@@ -4877,8 +4929,8 @@
       "org": "splent-io",
       "repo": "splent_feature_profile",
       "short": "profile",
-      "version": "v1.6.0",
-      "project_version": "1.6.0",
+      "version": "v1.7.0",
+      "project_version": "1.7.0",
       "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
       "archetype": "full",
       "category": null,
@@ -4898,6 +4950,7 @@
         "commands": [],
         "hooks": [
           "layout.navbar.authenticated",
+          "layout.navbar.user",
           "layout.scripts",
           "layout.sidebar.authenticated.items"
         ],
@@ -4927,6 +4980,7 @@
           "UserProfileService"
         ],
         "templates": [
+          "hooks/navbar_user.html",
           "hooks/navbar_user_name.html",
           "hooks/sidebar_edit_profile.html",
           "profile/edit.html"
@@ -4936,6 +4990,7 @@
         ],
         "hooks": [
           "layout.navbar.authenticated",
+          "layout.navbar.user",
           "layout.scripts",
           "layout.sidebar.authenticated.items",
           "profile.edit.sections"
@@ -4948,7 +5003,7 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.15.0"
+        "splent_framework>=1.20.0"
       ],
       "source": "github",
       "used_by": [
@@ -4959,7 +5014,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.6.0",
+        "latest": "1.7.0",
         "has_current": true
       },
       "github": {
@@ -5072,8 +5127,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.9.0",
-      "project_version": "1.9.0",
+      "version": "v1.10.0",
+      "project_version": "1.10.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -5125,19 +5180,21 @@
           "key": "PUBLIC_SIDEBAR_HOME_LINK",
           "default": "true",
           "required": false,
-          "help": "The \"Home\" entry at the top of the product sidebar. A product whose logo already leads to the home page turns it off."
+          "help": "The \"Home\" entry at the top of the product sidebar. A product whose logo already leads to the home page turns it off. Deprecated, and 2.0 removes it: once the product's shell draws the menu registry, hide = [\"home\"] in its [tool.splent.layout.menu] does the same. Until then keep the setting."
         }
       ],
       "docker": null,
       "refinement": null,
       "cli_version": null,
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.9.0",
+        "latest": "1.10.0",
         "has_current": true
       },
       "github": {
@@ -5335,16 +5392,18 @@
       "org": "splent-io",
       "repo": "splent_feature_redis",
       "short": "redis",
-      "version": "v1.5.7",
-      "project_version": "1.5.7",
-      "description": "Redis integration: configures Redis-backed sessions via inject_config",
+      "version": "v1.6.0",
+      "project_version": "1.6.0",
+      "description": "Redis server and connection settings: password, and a logical database each for sessions, tasks and caches",
       "archetype": "config",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "redis_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -5352,12 +5411,17 @@
         "signals": [],
         "translations": [],
         "docker": [
-          "docker-compose.yml"
+          "docker-compose.dev.yml",
+          "docker-compose.prod.yml"
         ]
       },
       "requires": {
         "features": [],
         "env_vars": [
+          "REDIS_CACHE_DB",
+          "REDIS_PASSWORD",
+          "REDIS_SESSION_DB",
+          "REDIS_TASKS_DB",
           "REDIS_URL"
         ],
         "signals": []
@@ -5367,9 +5431,28 @@
         "templates": [],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "REDIS_SESSION_DB",
+          "default": "0",
+          "required": false,
+          "help": "Logical database of the sessions (splent_feature_session_redis reads REDIS_SESSION_URL)."
+        },
+        {
+          "key": "REDIS_TASKS_DB",
+          "default": "1",
+          "required": false,
+          "help": "Logical database of background tasks and their queue (REDIS_TASKS_URL)."
+        },
+        {
+          "key": "REDIS_CACHE_DB",
+          "default": "2",
+          "required": false,
+          "help": "Logical database of caches, which may be flushed at any time (REDIS_CACHE_URL)."
+        }
+      ],
       "docker": {
         "services": [
           "splent_feature_redis"
@@ -5377,12 +5460,14 @@
         "ports": [
           "${REDIS_HOST_PORT}:6379"
         ],
-        "volumes": [],
+        "volumes": [
+          "redis_data"
+        ],
         "networks": [
           "splent_network"
         ],
         "build": false,
-        "healthcheck": false,
+        "healthcheck": true,
         "depends_on": {
           "services": []
         }
@@ -5397,7 +5482,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.5.7",
+        "latest": "1.6.0",
         "has_current": true
       },
       "github": {
@@ -5820,8 +5905,8 @@
       "org": "splent-io",
       "repo": "splent_feature_session_redis",
       "short": "session_redis",
-      "version": "v1.1.2",
-      "project_version": "1.1.2",
+      "version": "v1.2.0",
+      "project_version": "1.2.0",
       "description": "Redis-backed session storage via Flask-Session",
       "archetype": "config",
       "category": null,
@@ -5829,7 +5914,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "session_redis_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -5855,7 +5942,7 @@
         "templates": [],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -5867,7 +5954,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.1.2",
+        "latest": "1.2.0",
         "has_current": true
       },
       "github": {
@@ -5967,8 +6054,8 @@
       "org": "splent-io",
       "repo": "splent_feature_signup",
       "short": "signup",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons",
       "archetype": "light",
       "category": null,
@@ -6029,13 +6116,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.15.0"
+        "splent_framework>=1.20.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -6880,8 +6967,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -6934,7 +7021,9 @@
         "features_manual": [
           "media"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "TEAM_SHOW_EMPTY_ROLES"
+        ],
         "signals": []
       },
       "extensible": {
@@ -6947,7 +7036,6 @@
           "team/admin/role_form.html",
           "team/admin/roles.html",
           "team/detail.html",
-          "team/index.html",
           "team/list.html"
         ],
         "models": [
@@ -6959,19 +7047,26 @@
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "TEAM_SHOW_EMPTY_ROLES",
+          "default": "false",
+          "required": false,
+          "help": "Whether /team also lists the roles with no published member. A product whose roles stand for organisations turns it on, so each one keeps its heading, logo and description."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.21.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
+        "latest": "0.7.0",
         "has_current": true
       },
       "github": {
@@ -7317,16 +7412,15 @@
       "org": "splent-io",
       "repo": "splent_feature_zenodo",
       "short": "zenodo",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
-      "description": "Zenodo deposition client: publishes uvlhub datasets and gets their DOIs (the sandbox outside production)",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Zenodo deposition client: publishes a hub's datasets and gets their DOIs (the sandbox outside production)",
       "archetype": "light",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [
-          "/zenodo",
           "/zenodo/test"
         ],
         "blueprints": [
@@ -7348,11 +7442,16 @@
           "dataset"
         ],
         "env_vars": [
-          "FLASK_ENV",
-          "SPLENT_ENV",
-          "WORKING_DIR",
+          "ZENODO_ACCESS_RIGHT",
           "ZENODO_ACCESS_TOKEN",
-          "ZENODO_API_URL"
+          "ZENODO_ALLOW_PRODUCTION",
+          "ZENODO_API_URL",
+          "ZENODO_COMMUNITY",
+          "ZENODO_CONNECT_TIMEOUT",
+          "ZENODO_KEYWORDS",
+          "ZENODO_MAX_RETRIES",
+          "ZENODO_READ_TIMEOUT",
+          "ZENODO_UPLOAD_TIMEOUT"
         ],
         "signals": []
       },
@@ -7360,9 +7459,7 @@
         "services": [
           "ZenodoService"
         ],
-        "templates": [
-          "zenodo/index.html"
-        ],
+        "templates": [],
         "models": [],
         "hooks": [],
         "routes": true
@@ -7371,14 +7468,62 @@
         {
           "key": "ZENODO_ACCESS_TOKEN",
           "default": "",
-          "required": false,
-          "help": ""
+          "required": true,
+          "help": "A personal access token of the account that owns the hub's records, with the deposit:write and deposit:actions scopes. Create it under Applications on zenodo.org for production, and on sandbox.zenodo.org anywhere else: the two sites have separate accounts and tokens. Without one nothing is sent."
         },
         {
           "key": "ZENODO_API_URL",
           "default": "",
           "required": false,
-          "help": ""
+          "help": "The deposition API. Empty means https://zenodo.org/api/deposit/depositions in production, which ZENODO_ALLOW_PRODUCTION must still allow, and the sandbox, sandbox.zenodo.org, anywhere else."
+        },
+        {
+          "key": "ZENODO_ALLOW_PRODUCTION",
+          "default": "false",
+          "required": false,
+          "help": "Calls to zenodo.org are refused unless this is true, in production too: its DOIs are permanent, and a test run once minted three. Set it in the .env of the one deployment that publishes the hub's real records, not in a product's [tool.splent.config], which every build reads: product:build makes each deploy a production one, a staging server's included, so the profile cannot tell them apart."
+        },
+        {
+          "key": "ZENODO_CONNECT_TIMEOUT",
+          "default": "5",
+          "required": false,
+          "help": "Seconds to wait for Zenodo to accept a connection."
+        },
+        {
+          "key": "ZENODO_READ_TIMEOUT",
+          "default": "30",
+          "required": false,
+          "help": "Seconds to wait for Zenodo's answer to any call but the upload. Each timeout bounds one call, and a publication makes several inside the user's request: with these defaults close to four minutes, retries aside, which a 120 s gunicorn or nginx cuts short (see the README)."
+        },
+        {
+          "key": "ZENODO_UPLOAD_TIMEOUT",
+          "default": "90",
+          "required": false,
+          "help": "Seconds to wait for Zenodo's answer once the ZIP is sent. Zenodo checks the file before it answers, so this grows with the largest dataset."
+        },
+        {
+          "key": "ZENODO_MAX_RETRIES",
+          "default": "2",
+          "required": false,
+          "help": "Times a read, an update or a delete is sent again after a connection failure or a 429, 502, 503 or 504. A create, an upload or a publish never is, since a second one would make a second deposition, file or DOI."
+        },
+        {
+          "key": "ZENODO_KEYWORDS",
+          "default": "",
+          "required": false,
+          "help": "Keywords every deposit gets after the dataset's own tags, for example the hub's name so its records can be found together. None by default."
+        },
+        {
+          "key": "ZENODO_COMMUNITY",
+          "default": "",
+          "required": false,
+          "help": "The identifier of a Zenodo community each deposit asks to join, such as the hub's own. The community's curators accept or decline each request. Empty asks to join none."
+        },
+        {
+          "key": "ZENODO_ACCESS_RIGHT",
+          "default": "open",
+          "required": false,
+          "help": "open, or closed for records whose files only their owner sees on Zenodo."
         }
       ],
       "docker": null,
@@ -7386,7 +7531,8 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "requests"
+        "splent_framework>=1.20.0",
+        "requests>=2.33,<3"
       ],
       "source": "github",
       "used_by": [],
