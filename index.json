@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-23T18:47:26+00:00",
+  "generated_at": "2026-10-23T20:02:08+00:00",
   "generator": "splent_cli/1.37.0",
   "sources": {
     "orgs": [
@@ -1095,13 +1095,113 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_captcha",
+      "org": "splent-io",
+      "repo": "splent_feature_captcha",
+      "short": "captcha",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "The captcha every form shares: the CaptchaService interface its providers implement, the forms it protects and their checks, wired once",
+      "archetype": "service",
+      "category": "security",
+      "tags": [
+        "captcha",
+        "anti-spam",
+        "forms"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "captcha_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "auth.login.form_fields",
+          "reset.form_fields",
+          "signup.form_fields"
+        ],
+        "services": [
+          "CaptchaService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "auth",
+          "careers",
+          "comments",
+          "contact",
+          "reset",
+          "signup"
+        ],
+        "env_vars": [
+          "CAPTCHA_PROTECTED_FORMS"
+        ],
+        "signals": [
+          "careers-submitting",
+          "comment-submitting",
+          "contact-submitting",
+          "login-submitting",
+          "reset-submitting",
+          "signup-submitting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "CaptchaService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "auth.login.form_fields",
+          "reset.form_fields",
+          "signup.form_fields"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "CAPTCHA_PROTECTED_FORMS",
+          "default": "signup",
+          "required": false,
+          "help": "The forms whose submissions are checked, by the name of their signal: signup, login, reset, contact, comment and careers. A form left out goes through without an answer, and its widget is not drawn, the comment thread's included. Blank means the sign-up alone. A product without a sign-up names its forms: on the first request the log says which forms named here the product does not have, and when that leaves none, says captcha protects nothing."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.36.0",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "github",
+      "used_by": [
+        "captcha_image"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_captcha",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_captcha_image",
       "org": "splent-io",
       "repo": "splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
-      "description": "An image captcha the product draws itself, with no keys and no third party, for the sign-up, contact, comment and careers forms",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
       "tags": [
@@ -1112,7 +1212,8 @@
       "env": null,
       "provides": {
         "routes": [
-          "/captcha/generate"
+          "/captcha/audio",
+          "/captcha/image"
         ],
         "blueprints": [
           "captcha_image_bp"
@@ -1120,11 +1221,10 @@
         "models": [],
         "commands": [],
         "hooks": [
-          "layout.scripts",
-          "signup.form_fields"
+          "layout.scripts"
         ],
         "services": [
-          "CaptchaService"
+          "ImageCaptchaService"
         ],
         "signals": [],
         "translations": [
@@ -1133,38 +1233,30 @@
         "docker": []
       },
       "requires": {
-        "features": [],
+        "features": [
+          "captcha"
+        ],
         "features_optional": [
-          "auth",
-          "careers",
-          "comments",
-          "contact",
-          "signup"
+          "auth"
         ],
         "env_vars": [
-          "CAPTCHA_IMAGE_FORMS",
+          "CAPTCHA_IMAGE_ALTERNATIVE",
           "CAPTCHA_IMAGE_MAX_AGE",
           "CAPTCHA_IMAGE_MAX_IMAGES",
           "CAPTCHA_IMAGE_WINDOW_SECONDS"
         ],
-        "signals": [
-          "careers-submitting",
-          "comment-submitting",
-          "contact-submitting",
-          "signup-submitting"
-        ]
+        "signals": []
       },
       "extensible": {
         "services": [
-          "CaptchaService"
+          "ImageCaptchaService"
         ],
         "templates": [
           "captcha_image/widget.html"
         ],
         "models": [],
         "hooks": [
-          "layout.scripts",
-          "signup.form_fields"
+          "layout.scripts"
         ],
         "routes": true
       },
@@ -1176,22 +1268,22 @@
           "help": "How long, in seconds, an image can be answered after it was drawn. A form left open longer is refused once and comes back with a new image. It also bounds how long a solved image can be replayed by a client that resends an old session cookie. A value that is not a positive whole number falls back to 600."
         },
         {
-          "key": "CAPTCHA_IMAGE_FORMS",
-          "default": "signup,contact,comment,careers",
-          "required": false,
-          "help": "The forms whose submissions are checked, by the name of their signal: signup, contact, comment and careers. A form left out goes through without an answer, and its widget is not drawn, the comment thread's included. Blank means all four."
-        },
-        {
           "key": "CAPTCHA_IMAGE_MAX_IMAGES",
           "default": "300",
           "required": false,
-          "help": "How many images one address can have drawn in CAPTCHA_IMAGE_WINDOW_SECONDS, counting the widget's first image and every \"New image\". Past it /captcha/generate answers 429 and the widget says why. It is far above what a classroom or an office behind one address needs, because a spent budget refuses everyone behind it. 0 turns it off. Needs splent_feature_auth 1.19.0 or later, which keeps the count."
+          "help": "The forms that ask for an answer are captcha's choice now, CAPTCHA_PROTECTED_FORMS. CAPTCHA_IMAGE_FORMS, which chose them before, is not declared here any more, so no merge writes it again. While a product still sets it, it is read as CAPTCHA_PROTECTED_FORMS with a warning, until the next minor version. How many images one address can have drawn in CAPTCHA_IMAGE_WINDOW_SECONDS, counting the widget's first image, every \"New image\" and every recording. Past it /captcha/image and /captcha/audio answer 429 and the widget says why. It is far above what a classroom or an office behind one address needs, because a spent budget refuses everyone behind it. 0 turns it off. Needs splent_feature_auth 1.19.0 or later, which keeps the count."
         },
         {
           "key": "CAPTCHA_IMAGE_WINDOW_SECONDS",
           "default": "600",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "CAPTCHA_IMAGE_ALTERNATIVE",
+          "default": "audio",
+          "required": false,
+          "help": "What the widget offers, next to the image, to a visitor who cannot see it. \"audio\" reads a few digits out, in English, typed in the same box, from the same budget. It is the weaker check, since a bot can listen too and speech recognition reads digits well (see the README). \"none\" offers nothing, and shuts out whoever cannot see the image. A word the feature does not know falls back to \"audio\", and is logged."
         }
       ],
       "docker": null,
@@ -8128,9 +8220,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23592345",
+        "doi": "10.5281/zenodo.23604003",
         "concept_doi": "",
-        "version": "2",
+        "version": "3",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -8288,6 +8380,13 @@
             "presence": "mandatory",
             "group": "identities",
             "group_kind": "or"
+          },
+          "captcha": {
+            "org": "splent-io",
+            "package": "splent_feature_captcha",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
           },
           "recaptcha": {
             "org": "splent-io",
@@ -8482,6 +8581,10 @@
             "admin"
           ],
           [
+            "autodeploy",
+            "auth"
+          ],
+          [
             "mailhog",
             "mail"
           ],
@@ -8547,11 +8650,23 @@
           ],
           [
             "recaptcha",
+            "captcha"
+          ],
+          [
+            "recaptcha",
             "settings"
           ],
           [
             "cloudflare",
+            "captcha"
+          ],
+          [
+            "cloudflare",
             "settings"
+          ],
+          [
+            "captcha_image",
+            "captcha"
           ],
           [
             "apikeys",
@@ -8596,10 +8711,6 @@
           [
             "zenodo",
             "dataset"
-          ],
-          [
-            "apidocs",
-            "apikeys"
           ],
           [
             "rating",
@@ -9075,7 +9186,7 @@
       "kind": "service",
       "item": "CaptchaService",
       "features": [
-        "captcha_image",
+        "captcha",
         "cloudflare",
         "recaptcha"
       ]
