@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T09:25:06+00:00",
+  "generated_at": "2026-10-24T09:32:19+00:00",
   "generator": "splent_cli/1.41.0",
   "sources": {
     "orgs": [
@@ -8726,9 +8726,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23604003",
+        "doi": "10.5281/zenodo.23614354",
         "concept_doi": "",
-        "version": "3",
+        "version": "4",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -8936,19 +8936,12 @@
             "group": null,
             "group_kind": null
           },
-          "featuremodel": {
+          "uvl": {
             "org": "splent-io",
-            "package": "splent_feature_featuremodel",
+            "package": "splent_feature_uvl",
             "presence": "mandatory",
-            "group": null,
-            "group_kind": null
-          },
-          "flamapy": {
-            "org": "splent-io",
-            "package": "splent_feature_flamapy",
-            "presence": "mandatory",
-            "group": null,
-            "group_kind": null
+            "group": "tipo_artefacto",
+            "group_kind": "or"
           },
           "factlabel": {
             "org": "splent-io",
@@ -9059,6 +9052,13 @@
               "recaptcha",
               "cloudflare",
               "captcha_image"
+            ]
+          },
+          {
+            "owner": "tipo_artefacto",
+            "kind": "or",
+            "members": [
+              "uvl"
             ]
           },
           {
@@ -9175,6 +9175,14 @@
             "captcha"
           ],
           [
+            "captcha_on_signup",
+            "signup"
+          ],
+          [
+            "captcha_on_reset",
+            "reset"
+          ],
+          [
             "apikeys",
             "auth"
           ],
@@ -9187,6 +9195,10 @@
             "apikeys"
           ],
           [
+            "home_most_rated",
+            "rating"
+          ],
+          [
             "hubfile",
             "auth"
           ],
@@ -9195,15 +9207,15 @@
             "dataset"
           ],
           [
-            "featuremodel",
+            "uvl",
+            "auth"
+          ],
+          [
+            "uvl",
             "dataset"
           ],
           [
-            "featuremodel",
-            "hubfile"
-          ],
-          [
-            "flamapy",
+            "uvl",
             "hubfile"
           ],
           [
@@ -9240,10 +9252,6 @@
           ],
           [
             "explore",
-            "factlabel"
-          ],
-          [
-            "explore",
             "rating"
           ],
           [
@@ -9264,7 +9272,7 @@
           ],
           [
             "statistics",
-            "featuremodel"
+            "uvl"
           ],
           [
             "statistics",
