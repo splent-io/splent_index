@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T06:02:24+00:00",
+  "generated_at": "2026-10-24T06:33:22+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -3321,8 +3321,8 @@
       "org": "splent-io",
       "repo": "splent_feature_featuremodel",
       "short": "featuremodel",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "uvlhub feature models: one per UVL file of a dataset, grouping its hubfiles (adds Hubfile.feature_model_id)",
       "archetype": "full",
       "category": null,
@@ -3359,11 +3359,14 @@
           "profile"
         ],
         "env_vars": [
-          "FLAMAPY_IDE_ORIGINS"
+          "FLAMAPY_IDE_ORIGINS",
+          "UVL_EXTENSIONS",
+          "UVL_MAX_SIZE"
         ],
         "signals": [],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.4.0",
+          "hubfile": ">=0.5.0"
         }
       },
       "extensible": {
@@ -3385,6 +3388,18 @@
           "default": "https://ide.flamapy.org",
           "required": false,
           "help": "The flamapyIDE sites, comma separated, that may ask /api/v1/auth/status who is signed in and post a model to dataset's /api/v1/datasets/upload, both with the user's cookies. Exact origins only: a \"*\" or another pattern is left out."
+        },
+        {
+          "key": "UVL_EXTENSIONS",
+          "default": ".uvl",
+          "required": false,
+          "help": "The extensions of a UVL model, whatever their case, and the largest one the hub takes: the uvl type of hubfile's registry, which the upload zone, its help text and the upload's request cap read. The names have no prefix of this feature's: they go with the UVL layer when it becomes one feature."
+        },
+        {
+          "key": "UVL_MAX_SIZE",
+          "default": "10M",
+          "required": false,
+          "help": ""
         }
       ],
       "docker": null,
@@ -3731,8 +3746,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3761,9 +3776,14 @@
         "models": [
           "Hubfile",
           "HubfileDownloadRecord",
-          "HubfileViewRecord"
+          "HubfileViewRecord",
+          "StagedFile",
+          "UploadSession"
         ],
-        "commands": [],
+        "commands": [
+          "storage-migrate",
+          "uploads-cleanup"
+        ],
         "hooks": [
           "dataset.form.scripts",
           "dataset.form.upload",
@@ -3775,7 +3795,9 @@
           "HubfileDownloadRecordService",
           "HubfileService",
           "HubfileViewRecordService",
-          "UploadIngestService"
+          "StorageService",
+          "UploadIngestService",
+          "UploadSessionService"
         ],
         "signals": [
           "hubfile-created",
@@ -3783,7 +3805,17 @@
           "hubfile-viewed"
         ],
         "translations": [],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "storage-migrate": {
+            "usage": "[OPTIONS]",
+            "help": "Move the files of the old layout (user_<owner>/dataset_<id>/...) to their keys."
+          },
+          "uploads-cleanup": {
+            "usage": "[OPTIONS]",
+            "help": "Remove the expired uploads under way and the old temporaries."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -3791,10 +3823,16 @@
           "dataset"
         ],
         "env_vars": [
+          "HUBFILE_FILE_EXTENSIONS",
+          "HUBFILE_FILE_MAX_SIZE",
           "HUBFILE_MAX_FILES",
           "HUBFILE_MAX_UNZIPPED_BYTES",
           "HUBFILE_MAX_ZIP_RATIO",
-          "HUBFILE_TASKS_MODE"
+          "HUBFILE_STORAGE_BACKEND",
+          "HUBFILE_STORAGE_ROOT",
+          "HUBFILE_TASKS_MODE",
+          "HUBFILE_UPLOAD_EXPIRY_HOURS",
+          "HUBFILE_ZIP_MAX_SIZE"
         ],
         "signals": [
           "user-deleting"
@@ -3808,7 +3846,9 @@
           "HubfileDownloadRecordService",
           "HubfileService",
           "HubfileViewRecordService",
-          "UploadIngestService"
+          "StorageService",
+          "UploadIngestService",
+          "UploadSessionService"
         ],
         "templates": [
           "hooks/file_tree.html",
@@ -3819,7 +3859,9 @@
         "models": [
           "Hubfile",
           "HubfileDownloadRecord",
-          "HubfileViewRecord"
+          "HubfileViewRecord",
+          "StagedFile",
+          "UploadSession"
         ],
         "hooks": [
           "dataset.form.scripts",
@@ -3840,6 +3882,42 @@
           "default": "",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "HUBFILE_STORAGE_ROOT",
+          "default": "",
+          "required": false,
+          "help": "Where the files are kept, by key (storage.py). Empty is the \"hubfile\" folder of the protected uploads (PROTECTED_UPLOADS_DIR), where hubfile 0.4 kept them, so in production it lives on that volume and moving the old layout to the keys is a rename. A folder elsewhere has to be a volume too."
+        },
+        {
+          "key": "HUBFILE_STORAGE_BACKEND",
+          "default": "local",
+          "required": false,
+          "help": "Which store holds them. Only \"local\", a folder, for now."
+        },
+        {
+          "key": "HUBFILE_UPLOAD_EXPIRY_HOURS",
+          "default": "24",
+          "required": false,
+          "help": "How long an upload under way keeps its staged files after the last one came, and how old the other temporaries may get, before the sweep (splent feature:hubfile uploads-cleanup) removes them."
+        },
+        {
+          "key": "HUBFILE_FILE_EXTENSIONS",
+          "default": "",
+          "required": false,
+          "help": "The generic file type, for a hub without the UVL layer: the extensions it takes, whatever their case ([\"*\"] takes any file), and how big a file of it may be. Empty takes nothing, so only the types other features register (featuremodel's UVL models) are taken."
+        },
+        {
+          "key": "HUBFILE_FILE_MAX_SIZE",
+          "default": "20M",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "HUBFILE_ZIP_MAX_SIZE",
+          "default": "100M",
+          "required": false,
+          "help": "The largest ZIP an upload takes, before it unpacks. The upload's request cap, the zone's limit and its help text come from it and from the largest file of each type."
         },
         {
           "key": "HUBFILE_MAX_UNZIPPED_BYTES",
