@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T02:03:55+00:00",
+  "generated_at": "2026-10-24T02:10:47+00:00",
   "generator": "splent_cli/1.38.0",
   "sources": {
     "orgs": [
@@ -2195,8 +2195,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2273,12 +2273,16 @@
         ],
         "env_vars": [
           "DATASET_CATALOG_URL",
+          "DATASET_IMPORT_ALLOWED_HOSTS",
+          "DATASET_IMPORT_MAX_BYTES",
           "DATASET_PUBLISHER_NAME",
           "DATASET_QR_LOGO",
           "PREFERRED_URL_SCHEME",
           "SERVER_NAME"
         ],
-        "signals": []
+        "signals": [
+          "user-deleting"
+        ]
       },
       "extensible": {
         "services": [
@@ -2340,6 +2344,18 @@
           "default": "",
           "required": false,
           "help": "An image in the product's static folder drawn in the middle of the PNG and JPG QR codes, for example \"media/logos/logo.png\". Empty draws none."
+        },
+        {
+          "key": "DATASET_IMPORT_ALLOWED_HOSTS",
+          "default": "ide.flamapy.org,raw.githubusercontent.com",
+          "required": false,
+          "help": "The hosts a model may be imported from by URL (/dataset/import?import=), the flamapy IDE's way in. Any other host is refused, and so is one that resolves to a private, loopback or link-local address."
+        },
+        {
+          "key": "DATASET_IMPORT_MAX_BYTES",
+          "default": "10485760",
+          "required": false,
+          "help": "The most bytes a model imported by URL may have."
         }
       ],
       "docker": null,
@@ -3550,8 +3566,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3610,9 +3626,14 @@
           "dataset"
         ],
         "env_vars": [
+          "HUBFILE_MAX_FILES",
+          "HUBFILE_MAX_UNZIPPED_BYTES",
+          "HUBFILE_MAX_ZIP_RATIO",
           "HUBFILE_TASKS_MODE"
         ],
-        "signals": [],
+        "signals": [
+          "user-deleting"
+        ],
         "feature_versions": {
           "dataset": ">=0.1.1"
         }
@@ -3654,6 +3675,24 @@
           "default": "",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "HUBFILE_MAX_UNZIPPED_BYTES",
+          "default": "536870912",
+          "required": false,
+          "help": "The most bytes the ZIPs of one upload may unpack to (512 MiB), counted as they unpack, whatever their headers claim."
+        },
+        {
+          "key": "HUBFILE_MAX_FILES",
+          "default": "20000",
+          "required": false,
+          "help": "The most files the ZIPs of one upload may hold."
+        },
+        {
+          "key": "HUBFILE_MAX_ZIP_RATIO",
+          "default": "200",
+          "required": false,
+          "help": "The most a file of more than 1 MiB may grow from its compressed size; a ZIP bomb grows by a thousand times or more."
         }
       ],
       "docker": null,
@@ -3941,8 +3980,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -6959,8 +6998,8 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Hub statistics: counters, the /statistics dashboard (usage and corpus metrics), CSV/JSON corpus exports and the home statistics card",
       "archetype": "full",
       "category": null,
