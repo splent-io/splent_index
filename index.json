@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T09:46:10+00:00",
+  "generated_at": "2026-10-24T12:02:24+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -613,8 +613,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
-        "has_current": false
+        "latest": "0.9.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -1024,8 +1024,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.25.0",
-        "has_current": false
+        "latest": "1.26.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
