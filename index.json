@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T09:39:36+00:00",
+  "generated_at": "2026-10-24T09:42:35+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -723,8 +723,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.25.0",
-      "project_version": "1.25.0",
+      "version": "v1.26.0",
+      "project_version": "1.26.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -755,6 +755,7 @@
           "create-user",
           "list-users",
           "purge-tokens",
+          "require-password-reset",
           "set-password",
           "set-role",
           "set-service-account"
@@ -796,6 +797,10 @@
           "purge-tokens": {
             "usage": "",
             "help": "Remove the expired one-time links (reset, confirmation)."
+          },
+          "require-password-reset": {
+            "usage": "EMAIL [OPTIONS]",
+            "help": "Make ANY account choose a new password before it signs in, by email."
           },
           "set-password": {
             "usage": "EMAIL [OPTIONS]",
@@ -1020,7 +1025,7 @@
       "pypi": {
         "published": true,
         "latest": "1.25.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -3997,8 +4002,8 @@
       "org": "splent-io",
       "repo": "splent_feature_identities",
       "short": "identities",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -4115,7 +4120,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
