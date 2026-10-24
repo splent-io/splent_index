@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T19:30:22+00:00",
+  "generated_at": "2026-10-24T19:33:57+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -2534,8 +2534,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2570,9 +2570,11 @@
           "DSMetrics",
           "DSViewRecord",
           "DataSet",
-          "DatasetTransferRequest"
+          "DatasetTransferRequest",
+          "IdempotencyKey"
         ],
         "commands": [
+          "publication-reconcile",
           "purge",
           "withdraw"
         ],
@@ -2604,6 +2606,10 @@
         ],
         "docker": [],
         "commands_help": {
+          "publication-reconcile": {
+            "usage": "[OPTIONS]",
+            "help": "Settle the publications that did not end, and list what is left."
+          },
           "purge": {
             "usage": "DATASET_ID [OPTIONS]",
             "help": "Take away the files of a withdrawn dataset, keeping its tombstone."
@@ -2628,9 +2634,13 @@
         ],
         "env_vars": [
           "DATASET_CATALOG_URL",
+          "DATASET_DEPOSIT_CONTENT",
           "DATASET_HOME_ORDER",
           "DATASET_LICENSE",
+          "DATASET_PUBLICATION_PROVIDER",
           "DATASET_PUBLISHER_NAME",
+          "DATASET_PUBLISH_MAX_IN_FLIGHT",
+          "DATASET_PUBLISH_WAIT",
           "DATASET_QR_LOGO",
           "PREFERRED_URL_SCHEME",
           "SERVER_NAME"
@@ -2671,7 +2681,8 @@
           "DSMetrics",
           "DSViewRecord",
           "DataSet",
-          "DatasetTransferRequest"
+          "DatasetTransferRequest",
+          "IdempotencyKey"
         ],
         "hooks": [
           "dataset.form.scripts",
@@ -2717,6 +2728,30 @@
           "default": "newest",
           "required": false,
           "help": "Which datasets the home page puts first: the newest, those that hold the most items (uvl's UVL models), or the best rated, which takes rating."
+        },
+        {
+          "key": "DATASET_PUBLICATION_PROVIDER",
+          "default": "",
+          "required": false,
+          "help": "The provider a publication goes through when the request names none and the product installs several (zenodo, local_publication). Empty: the only one installed."
+        },
+        {
+          "key": "DATASET_PUBLISH_WAIT",
+          "default": "100",
+          "required": false,
+          "help": "Seconds a request that publishes (the web's publish step, API v1's publish and new-version) waits for the record before it answers that the publication is still under way: 503 publication_pending in v1, 202 on the web; the publication goes on in the background. Keep it under the worker's timeout (GUNICORN_TIMEOUT) and the proxy's (NGINX_LONG_REQUEST_TIMEOUT). API v1 answers 202 at once to a request with Prefer: respond-async."
+        },
+        {
+          "key": "DATASET_PUBLISH_MAX_IN_FLIGHT",
+          "default": "3",
+          "required": false,
+          "help": "Publications of one account under way at once; one more is answered 429. 0 for no limit."
+        },
+        {
+          "key": "DATASET_DEPOSIT_CONTENT",
+          "default": "sources",
+          "required": false,
+          "help": "What a deposit carries: \"sources\", the dataset's files, or \"sources_and_derived\", the files and what is derived from them (uvl's Glencoe, DIMACS and SPLOT), waiting for what is still being made at most DATASET_PUBLISH_WAIT seconds."
         }
       ],
       "docker": null,
@@ -2724,7 +2759,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0",
+        "splent_framework>=1.21.0",
         "qrcode==7.4.2"
       ],
       "source": "github",
@@ -2734,6 +2769,7 @@
         "featuremodel",
         "flamapy",
         "hubfile",
+        "local_publication",
         "rating",
         "statistics",
         "uvl",
@@ -4454,6 +4490,81 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_local_publication",
+      "org": "splent-io",
+      "repo": "splent_feature_local_publication",
+      "short": "local_publication",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Publishing on the hub itself, under an identifier of its own (no DOI), with its landing at /records/<pid>: the publication provider of a hub without Zenodo",
+      "archetype": "light",
+      "category": "publication",
+      "tags": [
+        "publication",
+        "provider",
+        "identifier"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/records/<string:pid>",
+          "/records/<string:pid>/"
+        ],
+        "blueprints": [
+          "local_publication_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "dataset"
+        ],
+        "env_vars": [
+          "PREFERRED_URL_SCHEME",
+          "SERVER_NAME"
+        ],
+        "signals": [],
+        "feature_versions": {
+          "dataset": ">=0.7.0"
+        }
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_local_publication",
+        "description": "Publishing a dataset on the hub itself, with a local identifier and no external provider",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -8413,9 +8524,9 @@
       "org": "splent-io",
       "repo": "splent_feature_zenodo",
       "short": "zenodo",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
-      "description": "Zenodo deposition client: publishes a hub's datasets and gets their DOIs (the sandbox outside production)",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
+      "description": "Zenodo as a publication provider of dataset: deposits a hub's datasets and gets their DOIs (the sandbox outside production)",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -8454,7 +8565,10 @@
           "ZENODO_READ_TIMEOUT",
           "ZENODO_UPLOAD_TIMEOUT"
         ],
-        "signals": []
+        "signals": [],
+        "feature_versions": {
+          "dataset": ">=0.7.0"
+        }
       },
       "extensible": {
         "services": [
@@ -8518,7 +8632,7 @@
           "key": "ZENODO_COMMUNITY",
           "default": "",
           "required": false,
-          "help": "The identifier of a Zenodo community each deposit asks to join, such as the hub's own. The community's curators accept or decline each request. Empty asks to join none."
+          "help": "The identifier of a Zenodo community each deposit asks to join, such as the hub's own. The community's curators accept or decline each request. Empty asks to join none (D22: whether uvlhub has one is its owner's call)."
         },
         {
           "key": "ZENODO_ACCESS_RIGHT",
