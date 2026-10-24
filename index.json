@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T02:53:47+00:00",
-  "generator": "splent_cli/1.38.0",
+  "generated_at": "2026-10-24T02:57:46+00:00",
+  "generator": "splent_cli/1.39.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -1131,8 +1131,8 @@
       "org": "splent-io",
       "repo": "splent_feature_captcha",
       "short": "captcha",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "The captcha every form shares: the CaptchaService interface its providers implement, the forms it protects and their checks, wired once",
       "archetype": "service",
       "category": "security",
@@ -4415,8 +4415,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -4505,7 +4505,7 @@
       "config": [
         {
           "key": "MEDIA_PUBLIC_GALLERY",
-          "default": "",
+          "default": "true",
           "required": false,
           "help": "Whether uploads are browsable by anyone or only by those who can edit."
         },
@@ -4586,7 +4586,7 @@
       "pypi": {
         "published": true,
         "latest": "0.10.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
