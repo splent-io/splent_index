@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T18:02:23+00:00",
+  "generated_at": "2026-10-24T19:30:22+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -1020,6 +1020,7 @@
         "signup",
         "spl_registry",
         "survey",
+        "uvl",
         "zenodo"
       ],
       "pypi": {
@@ -1275,6 +1276,190 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
         "description": "Release-gated continuous delivery for a SPLENT product",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_backup",
+      "org": "splent-io",
+      "repo": "splent_feature_backup",
+      "short": "backup",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Daily encrypted backups of the database and the file volumes, off the host, with retention, a check of the files the database names and a restore drill",
+      "archetype": "service",
+      "category": "operations",
+      "tags": [
+        "backup",
+        "restore",
+        "mariadb",
+        "age",
+        "s3",
+        "operations"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "backup_bp"
+        ],
+        "models": [],
+        "commands": [
+          "list",
+          "prune",
+          "restore",
+          "run",
+          "verify"
+        ],
+        "hooks": [],
+        "services": [
+          "BackupService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "list": {
+            "usage": "[OPTIONS]",
+            "help": "The complete backups at the destination, newest first."
+          },
+          "prune": {
+            "usage": "",
+            "help": "Delete the backups the retention no longer keeps."
+          },
+          "restore": {
+            "usage": "STAMP [OPTIONS]",
+            "help": "Restore a backup into a scratch database and directory, and check it."
+          },
+          "run": {
+            "usage": "[OPTIONS]",
+            "help": "Back up the database and the files, encrypted, to the destination."
+          },
+          "verify": {
+            "usage": "[OPTIONS]",
+            "help": "Check that every file the database names is on disk, with its size."
+          }
+        }
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "BACKUP_AGE_IDENTITY",
+          "BACKUP_DESTINATION",
+          "BACKUP_S3_ACCESS_KEY_ID",
+          "BACKUP_S3_ENDPOINT",
+          "BACKUP_S3_REGION",
+          "BACKUP_S3_SECRET_ACCESS_KEY",
+          "BACKUP_STAGING_DIR",
+          "MARIADB_ROOT_PASSWORD",
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "BackupService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "BACKUP_DESTINATION",
+          "default": "",
+          "required": true,
+          "help": "Where the backups go, off this host: a directory that is the mount of another machine's disk (NFS, SSHFS, an attached volume), or an s3://bucket/prefix address on any S3-compatible store."
+        },
+        {
+          "key": "BACKUP_AGE_RECIPIENTS",
+          "default": "",
+          "required": true,
+          "help": "The age public keys (age1...) every backup is encrypted to. The matching private keys stay off the server: the server writes backups it cannot read, and so does whoever reaches the destination."
+        },
+        {
+          "key": "BACKUP_AGE_IDENTITY",
+          "default": "",
+          "required": false,
+          "help": "An age private key (AGE-SECRET-KEY-1...), only for a restore or a drill, and only in the environment of that one command. Never in a file every container reads."
+        },
+        {
+          "key": "BACKUP_PATHS",
+          "default": "",
+          "required": false,
+          "help": "The directories archived next to the database, with the same stamp. Empty means the framework's protected uploads directory. Each one should be the mount target of a named volume."
+        },
+        {
+          "key": "BACKUP_RETENTION_DAYS",
+          "default": "30",
+          "required": false,
+          "help": "Days a backup is kept. The newest BACKUP_KEEP_MIN are kept whatever their age, so a backup that stopped running never deletes the last good ones."
+        },
+        {
+          "key": "BACKUP_KEEP_MIN",
+          "default": "7",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "BACKUP_STAGING_DIR",
+          "default": "",
+          "required": false,
+          "help": "Where a backup is put together before it leaves, and where a drill unpacks what it restores. Empty means the system's temporary directory."
+        },
+        {
+          "key": "BACKUP_S3_ENDPOINT",
+          "default": "",
+          "required": false,
+          "help": "The S3-compatible store of an s3:// destination. Empty endpoint and region mean AWS's defaults."
+        },
+        {
+          "key": "BACKUP_S3_REGION",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "BACKUP_S3_ACCESS_KEY_ID",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "BACKUP_S3_SECRET_ACCESS_KEY",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "BACKUP_VERIFY_FILES",
+          "default": "",
+          "required": false,
+          "help": "The rows that name a file, which verify checks against the disk, as \"<Model>.<path attribute or method>[:<size attribute>]\", for example \"Hubfile.get_full_path:size\". Empty checks nothing."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.39.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.20.0",
+        "pyrage>=1.2.0",
+        "boto3>=1.34"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_backup",
+        "description": "Encrypted, off-host backups of the database and the file volumes, with verification and a restore drill",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -2551,6 +2736,7 @@
         "hubfile",
         "rating",
         "statistics",
+        "uvl",
         "zenodo"
       ],
       "pypi": {
@@ -3774,8 +3960,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3982,7 +4168,8 @@
         "factlabel",
         "featuremodel",
         "flamapy",
-        "statistics"
+        "statistics",
+        "uvl"
       ],
       "pypi": {
         "published": false,
@@ -7935,6 +8122,217 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_uvl",
+      "org": "splent-io",
+      "repo": "splent_feature_uvl",
+      "short": "uvl",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/v1/auth/status",
+          "/dataset/import",
+          "/dataset/import/",
+          "/flamapy/to_cnf/<int:file_id>",
+          "/flamapy/to_glencoe/<int:file_id>",
+          "/flamapy/to_splot/<int:file_id>",
+          "/flamapy/valid/<int:file_id>",
+          "/hubfile/to_latex/<int:file_id>",
+          "/hubfile/to_latex_zip/<int:file_id>"
+        ],
+        "blueprints": [
+          "uvl_bp"
+        ],
+        "models": [
+          "FeatureModel"
+        ],
+        "commands": [
+          "generate",
+          "pending"
+        ],
+        "hooks": [
+          "dataset.form.scripts",
+          "hubfile.workbench.actions",
+          "hubfile.workbench.content",
+          "hubfile.workbench.dialogs",
+          "hubfile.workbench.export_items",
+          "hubfile.workbench.file_urls",
+          "hubfile.workbench.file_view",
+          "hubfile.workbench.scripts"
+        ],
+        "services": [
+          "FeatureModelService",
+          "FlamapyService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "generate": {
+            "usage": "[OPTIONS]",
+            "help": "Generate the missing download formats (Glencoe, DIMACS, SPLOT) of the UVL models."
+          },
+          "pending": {
+            "usage": "[OPTIONS]",
+            "help": "Show how many hubfiles are missing at least one download format."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset",
+          "hubfile"
+        ],
+        "features_optional": [
+          "explore"
+        ],
+        "env_vars": [
+          "FLAMAPY_IDE_ORIGINS",
+          "FLAMAPY_IDE_URL",
+          "UVL_DERIVED_FORMATS",
+          "UVL_EXTENSIONS",
+          "UVL_IMPORT_ALLOWED_HOSTS",
+          "UVL_IMPORT_MAX_SIZE",
+          "UVL_IMPORT_TIMEOUT",
+          "UVL_MAX_SIZE"
+        ],
+        "signals": [
+          "hubfile-created"
+        ],
+        "feature_versions": {
+          "dataset": ">=0.6.0",
+          "explore": ">=0.4.0",
+          "hubfile": ">=0.6.0"
+        }
+      },
+      "extensible": {
+        "services": [
+          "FeatureModelService",
+          "FlamapyService"
+        ],
+        "templates": [
+          "hooks/uvl_export_items.html",
+          "hooks/uvl_ide_link.html",
+          "hooks/uvl_latex_button.html",
+          "hooks/uvl_latex_dialogs.html",
+          "hooks/uvl_workbench_scripts.html",
+          "uvl/import.html"
+        ],
+        "models": [
+          "FeatureModel"
+        ],
+        "hooks": [
+          "dataset.form.scripts",
+          "hubfile.workbench.actions",
+          "hubfile.workbench.content",
+          "hubfile.workbench.dialogs",
+          "hubfile.workbench.export_items",
+          "hubfile.workbench.file_urls",
+          "hubfile.workbench.file_view",
+          "hubfile.workbench.scripts"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "FLAMAPY_IDE_ORIGINS",
+          "default": "https://ide.flamapy.org",
+          "required": false,
+          "help": "The flamapyIDE sites that may ask /api/v1/auth/status who is signed in and post a model to dataset's /api/v1/datasets/upload, both with the user's cookies. Exact origins only."
+        },
+        {
+          "key": "FLAMAPY_IDE_URL",
+          "default": "https://ide.flamapy.org",
+          "required": false,
+          "help": "The flamapyIDE the workbench's \"Open with Flamapy IDE\" opens a model in. Empty draws no link."
+        },
+        {
+          "key": "UVL_EXTENSIONS",
+          "default": ".uvl",
+          "required": false,
+          "help": "The extensions of a UVL model, whatever their case, and the largest one the hub takes: the uvl type of hubfile's registry, which the upload zone, its help text and the upload's request cap read."
+        },
+        {
+          "key": "UVL_MAX_SIZE",
+          "default": "10M",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "UVL_DERIVED_FORMATS",
+          "default": "glencoe,dimacs,splot",
+          "required": false,
+          "help": "The formats every model is transformed into, which a dataset's archive carries and the workbench offers."
+        },
+        {
+          "key": "UVL_IMPORT_ALLOWED_HOSTS",
+          "default": "ide.flamapy.org,raw.githubusercontent.com",
+          "required": false,
+          "help": "The hosts a model may be imported from by URL (/dataset/import?import=), flamapyIDE's way in. Any other host is refused, and so is one that resolves to an address that is not public. dataset called it DATASET_IMPORT_ALLOWED_HOSTS up to 0.5."
+        },
+        {
+          "key": "UVL_IMPORT_MAX_SIZE",
+          "default": "10M",
+          "required": false,
+          "help": "The most an imported model may have (DATASET_IMPORT_MAX_BYTES up to dataset 0.5), and the seconds its fetch may take in all."
+        },
+        {
+          "key": "UVL_IMPORT_TIMEOUT",
+          "default": "15",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "docker": null,
+      "refinement": {
+        "refines": "splent_feature_hubfile",
+        "extends": {
+          "models": [
+            {
+              "target": "Hubfile",
+              "mixin": "HubfileFeatureModelMixin"
+            }
+          ]
+        }
+      },
+      "cli_version": "1.41.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "flamapy==2.5.0",
+        "flamapy-fw==2.5.0",
+        "flamapy-fm==2.5.0",
+        "flamapy-sat==2.5.0",
+        "flamapy-bdd==2.5.0",
+        "uvlparser==2.5.0",
+        "antlr4-python3-runtime==4.13.1",
+        "python-sat==0.1.8.dev17",
+        "dd==0.6.0",
+        "flask-cors==6.0.2"
+      ],
+      "source": "github",
+      "used_by": [
+        "statistics"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_uvl",
+        "description": "The UVL artifact type of a hub: feature models, their validation, formats, analysis and the bridge with flamapy IDE",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_wordpress_import",
       "org": "splent-io",
       "repo": "splent_feature_wordpress_import",
@@ -9702,11 +10100,75 @@
       ]
     },
     {
+      "kind": "route",
+      "item": "/api/v1/auth/status",
+      "features": [
+        "featuremodel",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/flamapy/to_cnf/<int:file_id>",
+      "features": [
+        "flamapy",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/flamapy/to_glencoe/<int:file_id>",
+      "features": [
+        "flamapy",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/flamapy/to_splot/<int:file_id>",
+      "features": [
+        "flamapy",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/flamapy/valid/<int:file_id>",
+      "features": [
+        "flamapy",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "service",
+      "item": "FeatureModelService",
+      "features": [
+        "featuremodel",
+        "uvl"
+      ]
+    },
+    {
+      "kind": "service",
+      "item": "FlamapyService",
+      "features": [
+        "flamapy",
+        "uvl"
+      ]
+    },
+    {
       "kind": "model",
       "item": "Category",
       "features": [
         "courses",
         "post"
+      ]
+    },
+    {
+      "kind": "model",
+      "item": "FeatureModel",
+      "features": [
+        "featuremodel",
+        "uvl"
       ]
     }
   ]
