@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T02:57:46+00:00",
+  "generated_at": "2026-10-24T03:38:14+00:00",
   "generator": "splent_cli/1.39.0",
   "sources": {
     "orgs": [
@@ -648,8 +648,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.22.0",
-      "project_version": "1.22.0",
+      "version": "v1.23.0",
+      "project_version": "1.23.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -658,6 +658,8 @@
       "provides": {
         "routes": [
           "/account",
+          "/account/confirm-email",
+          "/account/reauthenticate",
           "/account/sign-out-everywhere",
           "/admin/users",
           "/admin/users/<int:user_id>/delete",
@@ -738,8 +740,12 @@
           "AUTH_LOGOUT_GET",
           "AUTH_MIGRATION_LEGACY_ROLE",
           "AUTH_NAV_LOGIN",
+          "AUTH_PASSWORD_BREACH_CHECK",
+          "AUTH_PASSWORD_BREACH_TIMEOUT",
+          "AUTH_PASSWORD_BREACH_URL",
           "AUTH_PASSWORD_CONFIRM",
           "AUTH_PASSWORD_MIN_LENGTH",
+          "AUTH_REAUTH_SECONDS",
           "AUTH_REMEMBER_DAYS",
           "AUTH_REQUIRE_VERIFIED_EMAIL"
         ],
@@ -756,9 +762,11 @@
         "templates": [
           "auth/admin/user_form.html",
           "auth/admin/users.html",
+          "auth/confirm_email.html",
           "auth/login_form.html",
           "auth/logout.html",
           "auth/my_account.html",
+          "auth/reauthenticate.html",
           "hooks/anonymous_sidebar_items.html",
           "hooks/authenticated_sidebar_items.html",
           "hooks/footer_login.html",
@@ -778,6 +786,7 @@
           "auth.login.error_hint",
           "auth.login.form_footer",
           "auth.login.providers",
+          "auth.reauthenticate.methods",
           "layout.anonymous_sidebar",
           "layout.authenticated_sidebar",
           "layout.footer",
@@ -850,10 +859,34 @@
           "help": "Whether the forms that follow the policy ask for a new password twice. It adds the second box where such a form would ask once, and My account always asks twice."
         },
         {
+          "key": "AUTH_PASSWORD_BREACH_CHECK",
+          "default": "false",
+          "required": false,
+          "help": "Whether a password that appears in a known data breach is refused, asking Have I Been Pwned's range API with k-anonymity: only the first five characters of the password's SHA-1 leave the server. Off by default, since it calls a third party whenever a password is set. A service that does not answer in AUTH_PASSWORD_BREACH_TIMEOUT seconds lets the password through and logs a warning. AUTH_PASSWORD_BREACH_URL points it at another copy of the range API (a mirror inside the network)."
+        },
+        {
+          "key": "AUTH_PASSWORD_BREACH_URL",
+          "default": "https://api.pwnedpasswords.com/range/",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "AUTH_PASSWORD_BREACH_TIMEOUT",
+          "default": "3",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "AUTH_REAUTH_SECONDS",
+          "default": "900",
+          "required": false,
+          "help": "Seconds a sign-in counts as recent. Linking a provider account, and setting a password on an account that never had one, ask for a sign-in this recent, and otherwise for the password (or a provider the account signs in with) again on /account/reauthenticate."
+        },
+        {
           "key": "AUTH_REQUIRE_VERIFIED_EMAIL",
           "default": "",
           "required": false,
-          "help": "Whether an account whose address nobody confirmed is kept out of sign-in. Empty keeps it out exactly when a feature that confirms addresses (confirmemail) is installed, which is what auth always did. true keeps it out regardless; false lets unverified accounts sign in even with one, as a product migrating accounts nobody ever confirmed may need for a while. An account switched off by an administrator stays out whatever this says."
+          "help": "Whether an account whose address nobody confirmed is kept out of sign-in. Empty keeps it out exactly when a feature that confirms addresses (confirmemail) is installed, which is what auth always did. true keeps it out regardless; false lets unverified accounts sign in even with one. An account switched off by an administrator stays out whatever this says. An account carried over from an older site (account_origin \"legacy_v2\") signs in unconfirmed whatever this says, and confirms its address before changing it, connecting a provider, creating a token that writes or publishing (User.may_act_sensitively)."
         },
         {
           "key": "AUTH_REMEMBER_DAYS",
@@ -901,7 +934,7 @@
       "pypi": {
         "published": true,
         "latest": "1.22.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -1759,9 +1792,9 @@
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v2.0.0",
-      "project_version": "2.0.0",
-      "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, and the link that moves an account to a new address",
+      "version": "v2.1.0",
+      "project_version": "2.1.0",
+      "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, the link that moves an account to a new address, and the link an account carried over from an older site is mailed at its first sign-in",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -1800,7 +1833,7 @@
         ],
         "signals": [],
         "feature_versions": {
-          "auth": ">=1.22.0"
+          "auth": ">=1.23.0"
         }
       },
       "extensible": {
@@ -1842,7 +1875,7 @@
       "pypi": {
         "published": true,
         "latest": "2.0.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_confirmemail",
@@ -4585,8 +4618,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
-        "has_current": false
+        "latest": "0.11.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
