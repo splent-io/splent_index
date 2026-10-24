@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T04:51:01+00:00",
+  "generated_at": "2026-10-24T04:53:25+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -651,8 +651,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.23.0",
-      "project_version": "1.23.0",
+      "version": "v1.24.0",
+      "project_version": "1.24.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -853,7 +853,7 @@
           "key": "AUTH_PASSWORD_MIN_LENGTH",
           "default": "8",
           "required": false,
-          "help": "The password policy (passwords.py). The accounts screen, My account and the create-user and set-password commands apply it, and so does another feature's form (a sign-up, a reset link) that sets passwords through it. The shortest password accepted, from 8 to 128. A lower value becomes 8 and a higher one 128, with a warning in the log, and no password longer than 128 characters can be set. It applies when a password is set, never at login, so an account whose password is shorter keeps signing in with it."
+          "help": "The password policy (passwords.py). The accounts screen, My account and the create-user and set-password commands apply it, and so does another feature's form (a sign-up, a reset link) that sets passwords through it. The shortest password accepted, from 8 to 128. A framework that reads the schema below refuses any other value at boot; an older one makes a lower value 8 and a higher one 128, with a warning in the log. No password longer than 128 characters can be set. It applies when a password is set, never at login, so an account whose password is shorter keeps signing in with it."
         },
         {
           "key": "AUTH_PASSWORD_CONFIRM",
@@ -884,12 +884,6 @@
           "default": "900",
           "required": false,
           "help": "Seconds a sign-in counts as recent. Linking a provider account, and setting a password on an account that never had one, ask for a sign-in this recent, and otherwise for the password (or a provider the account signs in with) again on /account/reauthenticate."
-        },
-        {
-          "key": "AUTH_REQUIRE_VERIFIED_EMAIL",
-          "default": "",
-          "required": false,
-          "help": "Whether an account whose address nobody confirmed is kept out of sign-in. Empty keeps it out exactly when a feature that confirms addresses (confirmemail) is installed, which is what auth always did. true keeps it out regardless; false lets unverified accounts sign in even with one. An account switched off by an administrator stays out whatever this says. An account carried over from an older site (account_origin \"legacy_v2\") signs in unconfirmed whatever this says, and confirms its address before changing it, connecting a provider, creating a token that writes or publishing (User.may_act_sensitively)."
         },
         {
           "key": "AUTH_REMEMBER_DAYS",
@@ -937,7 +931,7 @@
       "pypi": {
         "published": true,
         "latest": "1.23.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -7459,8 +7453,8 @@
       "org": "splent-io",
       "repo": "splent_feature_theme",
       "short": "theme",
-      "version": "v0.14.0",
-      "project_version": "0.14.0",
+      "version": "v0.15.0",
+      "project_version": "0.15.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -7557,13 +7551,13 @@
         },
         {
           "key": "SITE_BRAND_MODE",
-          "default": "",
+          "default": "both",
           "required": false,
-          "help": "Header brand when the Appearance panel says nothing: logo, text or both, and the logo height in pixels."
+          "help": "Header brand when the Appearance panel says nothing: logo, text or both, and the logo height in pixels, from 16 to 200."
         },
         {
           "key": "SITE_LOGO_SIZE",
-          "default": "",
+          "default": "40",
           "required": false,
           "help": ""
         },
@@ -7581,7 +7575,7 @@
         },
         {
           "key": "SITE_BREADCRUMBS",
-          "default": "",
+          "default": "deep",
           "required": false,
           "help": "Where the automatic breadcrumb trail appears when the Appearance panel says nothing: deep shows it only on pages two levels down or more, all on every page except the home, off never."
         }
@@ -7601,7 +7595,7 @@
       "pypi": {
         "published": true,
         "latest": "0.14.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
