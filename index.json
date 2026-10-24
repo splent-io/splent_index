@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T01:47:40+00:00",
+  "generated_at": "2026-10-24T01:51:42+00:00",
   "generator": "splent_cli/1.38.0",
   "sources": {
     "orgs": [
@@ -1211,7 +1211,9 @@
       "dependencies": [],
       "source": "github",
       "used_by": [
-        "captcha_image"
+        "captcha_image",
+        "cloudflare",
+        "recaptcha"
       ],
       "pypi": {
         "published": false,
@@ -1465,9 +1467,9 @@
       "org": "splent-io",
       "repo": "splent_feature_cloudflare",
       "short": "cloudflare",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
-      "description": "Cloudflare Turnstile captcha protection for comment and contact forms",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "Cloudflare Turnstile as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -1487,7 +1489,7 @@
           "layout.authenticated_sidebar"
         ],
         "services": [
-          "CaptchaService"
+          "CloudflareService"
         ],
         "signals": [],
         "translations": [
@@ -1503,26 +1505,18 @@
       },
       "requires": {
         "features": [
+          "captcha",
           "settings"
-        ],
-        "features_optional": [
-          "careers",
-          "comments",
-          "contact"
         ],
         "env_vars": [
           "TURNSTILE_SECRET_KEY",
           "TURNSTILE_SITE_KEY"
         ],
-        "signals": [
-          "careers-submitting",
-          "comment-submitting",
-          "contact-submitting"
-        ]
+        "signals": []
       },
       "extensible": {
         "services": [
-          "CaptchaService"
+          "CloudflareService"
         ],
         "templates": [
           "cloudflare/admin/settings.html"
@@ -1559,7 +1553,7 @@
       "pypi": {
         "published": true,
         "latest": "0.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -5445,9 +5439,9 @@
       "org": "splent-io",
       "repo": "splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
-      "description": "Google reCAPTCHA protection for comment and contact forms",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
+      "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -5467,7 +5461,7 @@
           "layout.authenticated_sidebar"
         ],
         "services": [
-          "CaptchaService"
+          "RecaptchaService"
         ],
         "signals": [],
         "translations": [],
@@ -5481,21 +5475,18 @@
       },
       "requires": {
         "features": [
+          "captcha",
           "settings"
         ],
         "env_vars": [
           "RECAPTCHA_SECRET_KEY",
           "RECAPTCHA_SITE_KEY"
         ],
-        "signals": [
-          "careers-submitting",
-          "comment-submitting",
-          "contact-submitting"
-        ]
+        "signals": []
       },
       "extensible": {
         "services": [
-          "CaptchaService"
+          "RecaptchaService"
         ],
         "templates": [
           "recaptcha/admin/settings.html"
@@ -5532,7 +5523,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -9266,15 +9257,6 @@
       "kind": "route",
       "item": "/admin/captcha",
       "features": [
-        "cloudflare",
-        "recaptcha"
-      ]
-    },
-    {
-      "kind": "service",
-      "item": "CaptchaService",
-      "features": [
-        "captcha",
         "cloudflare",
         "recaptcha"
       ]
