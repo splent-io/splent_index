@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T09:16:20+00:00",
+  "generated_at": "2026-10-24T09:19:35+00:00",
   "generator": "splent_cli/1.41.0",
   "sources": {
     "orgs": [
@@ -2344,8 +2344,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2438,8 +2438,8 @@
         ],
         "env_vars": [
           "DATASET_CATALOG_URL",
-          "DATASET_IMPORT_ALLOWED_HOSTS",
-          "DATASET_IMPORT_MAX_BYTES",
+          "DATASET_HOME_ORDER",
+          "DATASET_LICENSE",
           "DATASET_PUBLISHER_NAME",
           "DATASET_QR_LOGO",
           "PREFERRED_URL_SCHEME",
@@ -2517,16 +2517,16 @@
           "help": "An image in the product's static folder drawn in the middle of the PNG and JPG QR codes, for example \"media/logos/logo.png\". Empty draws none."
         },
         {
-          "key": "DATASET_IMPORT_ALLOWED_HOSTS",
-          "default": "ide.flamapy.org,raw.githubusercontent.com",
+          "key": "DATASET_LICENSE",
+          "default": "CC-BY-4.0",
           "required": false,
-          "help": "The hosts a model may be imported from by URL (/dataset/import?import=), the flamapy IDE's way in. Any other host is refused, and so is one that resolves to a private, loopback or link-local address."
+          "help": "The license every dataset is published under, as an SPDX identifier: what its FAIR metadata, its landing page and its deposit name."
         },
         {
-          "key": "DATASET_IMPORT_MAX_BYTES",
-          "default": "10485760",
+          "key": "DATASET_HOME_ORDER",
+          "default": "newest",
           "required": false,
-          "help": "The most bytes a model imported by URL may have."
+          "help": "Which datasets the home page puts first: the newest, those that hold the most items (uvl's UVL models), or the best rated, which takes rating."
         }
       ],
       "docker": null,
@@ -3111,9 +3111,9 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
-      "description": "uvlhub search: its Elasticsearch index of datasets and UVL files, the /explore page, /api/v1/search and the header search box",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
+      "description": "The hub's search: an Elasticsearch index of datasets and their files, narrowed by the facets the features that know the files register, the /explore page, /api/v1/search and the header search box",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -3161,7 +3161,6 @@
         "features": [
           "dataset",
           "elasticsearch",
-          "factlabel",
           "hubfile",
           "rating"
         ],
@@ -3223,8 +3222,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard",
       "archetype": "full",
       "category": null,
@@ -3282,12 +3281,16 @@
           "dataset",
           "hubfile"
         ],
+        "features_optional": [
+          "explore"
+        ],
         "env_vars": [],
         "signals": [
           "hubfile-created"
         ],
         "feature_versions": {
           "dataset": ">=0.4.0",
+          "explore": ">=0.4.0",
           "hubfile": ">=0.5.0"
         }
       },
@@ -3322,7 +3325,6 @@
       ],
       "source": "github",
       "used_by": [
-        "explore",
         "statistics"
       ],
       "pypi": {
