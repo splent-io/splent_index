@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T07:27:07+00:00",
+  "generated_at": "2026-10-24T09:16:20+00:00",
   "generator": "splent_cli/1.41.0",
   "sources": {
     "orgs": [
@@ -1264,8 +1264,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
@@ -3769,9 +3769,9 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
-      "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
+      "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -3785,8 +3785,6 @@
           "/hubfile/clear_temp",
           "/hubfile/delete",
           "/hubfile/list-github-files",
-          "/hubfile/to_latex/<int:file_id>",
-          "/hubfile/to_latex_zip/<int:file_id>",
           "/hubfile/upload",
           "/hubfile/upload-github",
           "/hubfiles/<int:file_id>/workbench-content",
@@ -3892,8 +3890,11 @@
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
+          "hubfile.workbench.actions",
+          "hubfile.workbench.dialogs",
           "hubfile.workbench.export_items",
           "hubfile.workbench.file_urls",
+          "hubfile.workbench.scripts",
           "hubfile.workbench.side_panel",
           "hubfile.workbench.uvl_actions"
         ],
@@ -3928,7 +3929,7 @@
           "key": "HUBFILE_FILE_EXTENSIONS",
           "default": "",
           "required": false,
-          "help": "The generic file type, for a hub without the UVL layer: the extensions it takes, whatever their case ([\"*\"] takes any file), and how big a file of it may be. Empty takes nothing, so only the types other features register (featuremodel's UVL models) are taken."
+          "help": "The generic file type, for a hub without the UVL layer: the extensions it takes, whatever their case ([\"*\"] takes any file), and how big a file of it may be. Empty takes nothing, so only the types other features register (uvl's UVL models) are taken."
         },
         {
           "key": "HUBFILE_FILE_MAX_SIZE",
