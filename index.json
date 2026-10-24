@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T05:11:34+00:00",
+  "generated_at": "2026-10-24T05:43:25+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -382,8 +382,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -396,12 +396,15 @@
       "env": null,
       "provides": {
         "routes": [
+          "/admin/tokens",
+          "/admin/tokens/<int:user_id>/revoke-all",
           "/api/v1/auth/tokens",
           "/api/v1/auth/tokens/current",
           "/api/v1/auth/whoami",
           "/developer/tokens",
           "/developer/tokens/<int:token_id>/revoke",
-          "/developer/tokens/new"
+          "/developer/tokens/new",
+          "/developer/tokens/revoke-all"
         ],
         "blueprints": [
           "apikeys_bp"
@@ -409,7 +412,11 @@
         "models": [
           "ApiToken"
         ],
-        "commands": [],
+        "commands": [
+          "notify-expiring",
+          "purge",
+          "revoke-all"
+        ],
         "hooks": [
           "layout.authenticated_sidebar"
         ],
@@ -420,23 +427,48 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "notify-expiring": {
+            "usage": "",
+            "help": "Mail the owners of tokens about to expire (APIKEYS_EXPIRY_NOTICE_DAYS)."
+          },
+          "purge": {
+            "usage": "",
+            "help": "Remove the tokens revoked or expired more than APIKEYS_PURGE_AFTER_DAYS ago."
+          },
+          "revoke-all": {
+            "usage": "EMAIL",
+            "help": "Revoke every token of ANY account, by email."
+          }
+        }
       },
       "requires": {
         "features": [
           "auth"
         ],
+        "features_optional": [
+          "mail"
+        ],
         "env_vars": [
+          "APIKEYS_ALLOW_NO_EXPIRY",
           "APIKEYS_DEFAULT_SCOPES",
           "APIKEYS_DEFAULT_TTL_DAYS",
+          "APIKEYS_EXPIRY_NOTICE_DAYS",
           "APIKEYS_HEADER_ALIASES",
           "APIKEYS_LOGIN_WINDOW_SECONDS",
           "APIKEYS_MAX_ACCOUNT_ATTEMPTS",
+          "APIKEYS_MAX_ACTIVE_TOKENS",
           "APIKEYS_MAX_ADDRESS_ATTEMPTS",
           "APIKEYS_MAX_BODY_BYTES",
           "APIKEYS_MAX_LOGIN_ATTEMPTS",
+          "APIKEYS_MAX_TTL_DAYS",
+          "APIKEYS_PURGE_AFTER_DAYS",
+          "APIKEYS_REVOKE_ON",
           "APIKEYS_SCOPES",
-          "APIKEYS_THROTTLE_MAX_KEYS"
+          "APIKEYS_THROTTLE_MAX_KEYS",
+          "PREFERRED_URL_SCHEME",
+          "SERVER_NAME"
         ],
         "signals": [
           "user-deleting"
@@ -450,8 +482,10 @@
           "ApiTokenService"
         ],
         "templates": [
+          "apikeys/admin.html",
           "apikeys/created.html",
           "apikeys/index.html",
+          "apikeys/macros.html",
           "apikeys/new.html",
           "hooks/sidebar_tokens.html"
         ],
@@ -470,6 +504,42 @@
           "default": "90",
           "required": false,
           "help": "How long a key issued without an explicit expiry is good for."
+        },
+        {
+          "key": "APIKEYS_MAX_TTL_DAYS",
+          "default": "365",
+          "required": false,
+          "help": "The longest life a token may be given, on the form and on the API."
+        },
+        {
+          "key": "APIKEYS_ALLOW_NO_EXPIRY",
+          "default": "false",
+          "required": false,
+          "help": "Every token expires. A product whose clients need tokens that never do allows them here, and then an empty life on the form, or \"ttl_days\": null on the API, issues one."
+        },
+        {
+          "key": "APIKEYS_EXPIRY_NOTICE_DAYS",
+          "default": "30,7",
+          "required": false,
+          "help": "The owner is mailed this many days before a token expires, once for each threshold, by `splent feature:apikeys notify-expiring`, which the product schedules (README, Lifecycle). Empty mails nothing."
+        },
+        {
+          "key": "APIKEYS_MAX_ACTIVE_TOKENS",
+          "default": "50",
+          "required": false,
+          "help": "Tokens one account may hold that are neither revoked nor expired. A token asked for past it is refused until the owner revokes one. 0 turns it off."
+        },
+        {
+          "key": "APIKEYS_PURGE_AFTER_DAYS",
+          "default": "90",
+          "required": false,
+          "help": "Days a revoked or expired token is kept, so a client that presents it is told why it stopped working, before `splent feature:apikeys purge` removes it."
+        },
+        {
+          "key": "APIKEYS_REVOKE_ON",
+          "default": "password_changed,account_disabled",
+          "required": false,
+          "help": "What happening to an account revokes its tokens: a new password (a reset link, My account, an administrator, the terminal) and the account being switched off. Deleting an account always deletes its tokens."
         },
         {
           "key": "APIKEYS_MAX_LOGIN_ATTEMPTS",
@@ -542,7 +612,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
