@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T01:51:42+00:00",
+  "generated_at": "2026-10-24T02:03:55+00:00",
   "generator": "splent_cli/1.38.0",
   "sources": {
     "orgs": [
@@ -1552,8 +1552,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -3815,9 +3815,9 @@
       "org": "splent-io",
       "repo": "splent_feature_legal",
       "short": "legal",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
-      "description": "Legal pages (privacy policy, terms, cookies) with public pages, footer links and admin CRUD",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -3825,16 +3825,29 @@
       "provides": {
         "routes": [
           "/admin/legal",
-          "/admin/legal/<int:page_id>/delete",
-          "/admin/legal/<int:page_id>/edit",
+          "/admin/legal/<int:document_id>",
+          "/admin/legal/<int:document_id>/delete",
+          "/admin/legal/<int:document_id>/edit",
+          "/admin/legal/<int:document_id>/versions/<int:version_id>",
+          "/admin/legal/<int:document_id>/versions/<int:version_id>/delete",
+          "/admin/legal/<int:document_id>/versions/<int:version_id>/edit",
+          "/admin/legal/<int:document_id>/versions/<int:version_id>/publish",
+          "/admin/legal/<int:document_id>/versions/new",
           "/admin/legal/new",
-          "/legal/<slug>"
+          "/legal/<slug>",
+          "/legal/<slug>/versions",
+          "/legal/<slug>/versions/<int:number>",
+          "/legal/accept",
+          "/legal/accepted"
         ],
         "blueprints": [
           "legal_bp"
         ],
         "models": [
-          "LegalPage"
+          "LegalAcceptance",
+          "LegalDocument",
+          "LegalDocumentText",
+          "LegalDocumentVersion"
         ],
         "commands": [
           "hello"
@@ -3846,7 +3859,9 @@
         "services": [
           "LegalService"
         ],
-        "signals": [],
+        "signals": [
+          "legal-document-published"
+        ],
         "translations": [
           "es"
         ],
@@ -3860,8 +3875,18 @@
       },
       "requires": {
         "features": [],
-        "env_vars": [],
-        "signals": []
+        "features_optional": [
+          "auth",
+          "signup"
+        ],
+        "env_vars": [
+          "LEGAL_ACCEPTANCE_GATE",
+          "LEGAL_GATE_OPEN_ENDPOINTS"
+        ],
+        "signals": [
+          "user-deleting",
+          "user-registered"
+        ]
       },
       "extensible": {
         "services": [
@@ -3869,12 +3894,21 @@
         ],
         "templates": [
           "hooks/footer_links.html",
+          "legal/accept.html",
+          "legal/accepted.html",
+          "legal/admin/document.html",
           "legal/admin/form.html",
           "legal/admin/list.html",
-          "legal/page.html"
+          "legal/admin/version.html",
+          "legal/admin/version_form.html",
+          "legal/page.html",
+          "legal/versions.html"
         ],
         "models": [
-          "LegalPage"
+          "LegalAcceptance",
+          "LegalDocument",
+          "LegalDocumentText",
+          "LegalDocumentVersion"
         ],
         "hooks": [
           "layout.authenticated_sidebar",
@@ -3882,7 +3916,20 @@
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "LEGAL_ACCEPTANCE_GATE",
+          "default": "true",
+          "required": false,
+          "help": "A signed-in account with a required text to accept (one it never accepted, or a version that asks again) is sent to /legal/accept before any other page. false asks only at sign-up."
+        },
+        {
+          "key": "LEGAL_GATE_OPEN_ENDPOINTS",
+          "default": "",
+          "required": false,
+          "help": "Endpoints such an account may still open, besides legal's own pages and the ones the features keep open themselves (register_gate_exemption): a page where it deletes its account or exports its data, say."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -3895,7 +3942,7 @@
       "pypi": {
         "published": true,
         "latest": "0.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -5522,8 +5569,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
