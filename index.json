@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T06:36:59+00:00",
+  "generated_at": "2026-10-24T06:48:15+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -721,8 +721,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.24.0",
-      "project_version": "1.24.0",
+      "version": "v1.25.0",
+      "project_version": "1.25.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -754,7 +754,8 @@
           "list-users",
           "purge-tokens",
           "set-password",
-          "set-role"
+          "set-role",
+          "set-service-account"
         ],
         "hooks": [
           "admin.bar.context",
@@ -772,6 +773,9 @@
         ],
         "signals": [
           "user-deleting",
+          "user-disabled",
+          "user-enabled",
+          "user-password-changed",
           "user-registered"
         ],
         "translations": [
@@ -798,6 +802,10 @@
           "set-role": {
             "usage": "EMAIL ROLE",
             "help": "Change ANY user's role, by email. ROLE is one of admin, staff, user."
+          },
+          "set-service-account": {
+            "usage": "EMAIL [OPTIONS]",
+            "help": "Mark ANY account as one a program signs in with, by email."
           }
         }
       },
@@ -821,9 +829,6 @@
           "AUTH_REAUTH_SECONDS",
           "AUTH_REMEMBER_DAYS",
           "AUTH_REQUIRE_VERIFIED_EMAIL"
-        ],
-        "config_keys": [
-          "AUTH_LANDING_ENDPOINT"
         ],
         "signals": []
       },
@@ -894,6 +899,18 @@
           "default": "",
           "required": false,
           "help": "Read once, by the migration that introduced roles, as the role every existing account is given when the column appears. Empty lets the migration decide only when there is nothing to decide (no accounts, or a single one, which stays admin). With several accounts it fails and says what to set. Declare it in the product's [tool.splent.config], \"user\" where people can sign up, \"admin\" to keep every existing account as an administrator, then bring it into the environment the migration reads. In development run splent product:env --merge --dev and then splent db:upgrade. In production splent product:build writes it to docker/.env.deploy.example, splent product:deploy brings it into docker/.env.deploy, and the container applies the migration when it starts. Changing it afterwards changes nothing, since that migration has already run."
+        },
+        {
+          "key": "AUTH_MIGRATION_INACTIVE_ACCOUNTS",
+          "default": "",
+          "required": false,
+          "help": "Read once, by the migration that split active into switched off and verified (auth0004_account_state), as what an inactive account was: \"pending\", waiting for its confirmation link, or \"disabled\", switched off by an administrator. Empty lets the migration decide, from whether the product confirms addresses. Brought into the environment the migration reads like AUTH_MIGRATION_LEGACY_ROLE above, and changing it afterwards changes nothing."
+        },
+        {
+          "key": "AUTH_LANDING_ENDPOINT",
+          "default": "public.index",
+          "required": false,
+          "help": "Where logging in and out sends a reader who asked for no page in particular. A product without the public feature (a storefront that owns \"/\") names its own home; an endpoint the product does not have sends the reader to \"/\"."
         },
         {
           "key": "AUTH_LOGIN_MAX_ATTEMPTS",
@@ -1001,7 +1018,7 @@
       "pypi": {
         "published": true,
         "latest": "1.24.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -4250,33 +4267,51 @@
       "org": "splent-io",
       "repo": "splent_feature_mail",
       "short": "mail",
-      "version": "v1.4.4",
-      "project_version": "1.4.4",
+      "version": "v1.5.0",
+      "project_version": "1.5.0",
       "description": "Transactional email delivery via SMTP (MailService for other features)",
-      "archetype": "service",
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
-        "routes": [],
+        "routes": [
+          "/admin/mail",
+          "/admin/mail/<int:mail_id>/discard",
+          "/admin/mail/<int:mail_id>/retry"
+        ],
         "blueprints": [
           "mail_bp"
         ],
-        "models": [],
+        "models": [
+          "MailOutbox"
+        ],
         "commands": [
-          "hello"
+          "purge",
+          "retry",
+          "test"
         ],
         "hooks": [],
         "services": [
           "MailService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
-          "hello": {
+          "purge": {
             "usage": "",
-            "help": "Example command — replace with your own."
+            "help": "Delete the mails sent or given up on long ago."
+          },
+          "retry": {
+            "usage": "[OPTIONS]",
+            "help": "Send the mails still waiting whose retries were lost."
+          },
+          "test": {
+            "usage": "EMAIL",
+            "help": "Send a test mail to EMAIL now, and say what the server answered."
           }
         }
       },
@@ -4288,9 +4323,13 @@
         "env_vars": [
           "MAIL_FROM",
           "MAIL_HOST",
+          "MAIL_OUTBOX_KEEP_DAYS",
           "MAIL_PASSWORD",
           "MAIL_PORT",
+          "MAIL_TIMEOUT",
+          "MAIL_TLS_VERIFY",
           "MAIL_USERNAME",
+          "MAIL_USE_SSL",
           "MAIL_USE_TLS"
         ],
         "signals": []
@@ -4299,8 +4338,12 @@
         "services": [
           "MailService"
         ],
-        "templates": [],
-        "models": [],
+        "templates": [
+          "mail/admin/outbox.html"
+        ],
+        "models": [
+          "MailOutbox"
+        ],
         "hooks": [],
         "routes": true
       },
@@ -4309,25 +4352,37 @@
           "key": "MAIL_HOST",
           "default": "localhost",
           "required": false,
-          "help": ""
+          "help": "The SMTP server. In development splent_feature_mailhog points it at its container."
         },
         {
           "key": "MAIL_PORT",
           "default": "1025",
           "required": false,
-          "help": ""
+          "help": "587 with MAIL_USE_TLS, 465 with MAIL_USE_SSL, 25 or 1025 with neither."
         },
         {
           "key": "MAIL_USE_TLS",
-          "default": "0",
+          "default": "false",
           "required": false,
-          "help": ""
+          "help": "STARTTLS on a plain connection, the submission port 587. The server's certificate and name are checked."
+        },
+        {
+          "key": "MAIL_USE_SSL",
+          "default": "false",
+          "required": false,
+          "help": "TLS from the first byte, port 465, the certificate checked as well. Not together with MAIL_USE_TLS: the start refuses both."
+        },
+        {
+          "key": "MAIL_TLS_VERIFY",
+          "default": "true",
+          "required": false,
+          "help": "Whether either TLS checks the server's certificate and name. false is only accepted in development with MailHog; anywhere else the start refuses it."
         },
         {
           "key": "MAIL_USERNAME",
           "default": "",
           "required": false,
-          "help": ""
+          "help": "The account the app signs in to the server with. Empty sends without signing in. In production the start refuses a login with neither TLS nor SSL, since the password would cross the network in clear."
         },
         {
           "key": "MAIL_PASSWORD",
@@ -4339,14 +4394,28 @@
           "key": "MAIL_FROM",
           "default": "no-reply@localhost",
           "required": false,
-          "help": "The address a recipient sees and may reply to. A product that sends real mail sets this to one that exists."
+          "help": "The address a recipient sees and may reply to. A product that sends real mail sets this to one that exists. The admin panel's Sender setting, when filled in, is used instead."
+        },
+        {
+          "key": "MAIL_TIMEOUT",
+          "default": "10",
+          "required": false,
+          "help": "Seconds each exchange with the server may take: connecting, the TLS handshake, the login, the message."
+        },
+        {
+          "key": "MAIL_OUTBOX_KEEP_DAYS",
+          "default": "30",
+          "required": false,
+          "help": "Days a mail that was sent, or given up on, stays in the outbox before splent feature:mail purge deletes it. The ones still on their way stay."
         }
       ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.22.0"
+      ],
       "source": "github",
       "used_by": [
         "confirmemail",
@@ -4355,7 +4424,7 @@
       "pypi": {
         "published": true,
         "latest": "1.4.4",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
