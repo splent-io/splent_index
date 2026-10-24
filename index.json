@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T03:43:39+00:00",
+  "generated_at": "2026-10-24T03:50:51+00:00",
   "generator": "splent_cli/1.39.0",
   "sources": {
     "orgs": [
@@ -264,8 +264,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.8.0",
-        "has_current": false
+        "latest": "1.9.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -541,8 +541,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -3492,8 +3492,8 @@
       "org": "splent-io",
       "repo": "splent_feature_github",
       "short": "github",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
       "archetype": "light",
       "category": null,
@@ -3540,7 +3540,11 @@
           "GITHUB_CLIENT_SECRET",
           "GITHUB_SCOPE"
         ],
-        "signals": []
+        "signals": [],
+        "feature_versions": {
+          "auth": ">=1.23.0",
+          "identities": ">=0.3.0"
+        }
       },
       "extensible": {
         "services": [],
@@ -3586,7 +3590,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
+        "latest": "0.3.0",
         "has_current": true
       },
       "github": {
@@ -3883,8 +3887,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -4737,8 +4741,8 @@
       "org": "splent-io",
       "repo": "splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
       "archetype": "light",
       "category": null,
@@ -4789,7 +4793,11 @@
           "ORCID_CLIENT_SECRET",
           "ORCID_SCOPE"
         ],
-        "signals": []
+        "signals": [],
+        "feature_versions": {
+          "auth": ">=1.23.0",
+          "identities": ">=0.3.0"
+        }
       },
       "extensible": {
         "services": [
@@ -4853,7 +4861,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
+        "latest": "0.3.0",
         "has_current": true
       },
       "github": {
@@ -6417,8 +6425,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
