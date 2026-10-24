@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T03:50:51+00:00",
+  "generated_at": "2026-10-24T04:13:47+00:00",
   "generator": "splent_cli/1.39.0",
   "sources": {
     "orgs": [
@@ -2231,8 +2231,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2269,7 +2269,10 @@
           "DataSet",
           "DatasetTransferRequest"
         ],
-        "commands": [],
+        "commands": [
+          "purge",
+          "withdraw"
+        ],
         "hooks": [
           "home.section",
           "layout.head.css",
@@ -2282,19 +2285,31 @@
           "DSDownloadRecordService",
           "DSMetaDataService",
           "DSViewRecordService",
-          "DataSetService"
+          "DataSetService",
+          "DatasetAccessPolicy"
         ],
         "signals": [
           "dataset-deleted",
           "dataset-downloaded",
           "dataset-published",
           "dataset-updated",
-          "dataset-viewed"
+          "dataset-viewed",
+          "dataset-withdrawn"
         ],
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "purge": {
+            "usage": "DATASET_ID [OPTIONS]",
+            "help": "Take away the files of a withdrawn dataset, keeping its tombstone."
+          },
+          "withdraw": {
+            "usage": "DATASET_ID [OPTIONS]",
+            "help": "Withdraw a published dataset: its DOI answers with a tombstone."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -2318,7 +2333,10 @@
         ],
         "signals": [
           "user-deleting"
-        ]
+        ],
+        "feature_versions": {
+          "auth": ">=1.23.0"
+        }
       },
       "extensible": {
         "services": [
@@ -2327,12 +2345,14 @@
           "DSDownloadRecordService",
           "DSMetaDataService",
           "DSViewRecordService",
-          "DataSetService"
+          "DataSetService",
+          "DatasetAccessPolicy"
         ],
         "templates": [
           "dataset/create_and_edit_dataset.html",
           "dataset/list_datasets.html",
           "dataset/profile_summary.html",
+          "dataset/tombstone.html",
           "dataset/view_dataset.html",
           "hooks/dataset_layout_scripts.html",
           "hooks/home_datasets.html",
@@ -2406,6 +2426,7 @@
       "used_by": [
         "explore",
         "featuremodel",
+        "flamapy",
         "hubfile",
         "rating",
         "statistics",
@@ -3295,8 +3316,8 @@
       "org": "splent-io",
       "repo": "splent_feature_flamapy",
       "short": "flamapy",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "UVL analysis with flamapy: validation, the Glencoe, DIMACS and SPLOT exports of every model, and the Flamapy IDE link of the file workbench",
       "archetype": "light",
       "category": null,
@@ -3342,12 +3363,16 @@
       },
       "requires": {
         "features": [
+          "dataset",
           "hubfile"
         ],
         "env_vars": [],
         "signals": [
           "hubfile-created"
-        ]
+        ],
+        "feature_versions": {
+          "dataset": ">=0.4.0"
+        }
       },
       "extensible": {
         "services": [
@@ -3606,8 +3631,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "The files of a uvlhub dataset: storage, upload staging, view, raw and download, LaTeX export and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -3675,7 +3700,7 @@
           "user-deleting"
         ],
         "feature_versions": {
-          "dataset": ">=0.1.1"
+          "dataset": ">=0.4.0"
         }
       },
       "extensible": {
