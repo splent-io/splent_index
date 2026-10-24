@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T00:02:29+00:00",
+  "generated_at": "2026-10-24T01:38:37+00:00",
   "generator": "splent_cli/1.37.0",
   "sources": {
     "orgs": [
@@ -5275,8 +5275,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.10.0",
-      "project_version": "1.10.0",
+      "version": "v1.11.0",
+      "project_version": "1.11.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -5305,6 +5305,7 @@
       "requires": {
         "features": [],
         "env_vars": [
+          "PUBLIC_HOME_TITLE",
           "PUBLIC_SIDEBAR_HOME_LINK"
         ],
         "signals": []
@@ -5329,6 +5330,12 @@
           "default": "true",
           "required": false,
           "help": "The \"Home\" entry at the top of the product sidebar. A product whose logo already leads to the home page turns it off. Deprecated, and 2.0 removes it: once the product's shell draws the menu registry, hide = [\"home\"] in its [tool.splent.layout.menu] does the same. Until then keep the setting."
+        },
+        {
+          "key": "PUBLIC_HOME_TITLE",
+          "default": "",
+          "required": false,
+          "help": "The home page's title, in the browser tab and in the heading a shell draws for the page. Empty keeps the site's name and tagline (SITE_NAME and SITE_TAGLINE, or what the Appearance panel says), as before the setting."
         }
       ],
       "docker": null,
@@ -5343,7 +5350,7 @@
       "pypi": {
         "published": true,
         "latest": "1.10.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_public",
@@ -7133,8 +7140,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -7188,6 +7195,7 @@
           "media"
         ],
         "env_vars": [
+          "TEAM_CARD_EMAIL_ADDRESS",
           "TEAM_SHOW_EMPTY_ROLES"
         ],
         "signals": []
@@ -7219,6 +7227,12 @@
           "default": "false",
           "required": false,
           "help": "Whether /team also lists the roles with no published member. A product whose roles stand for organisations turns it on, so each one keeps its heading, logo and description."
+        },
+        {
+          "key": "TEAM_CARD_EMAIL_ADDRESS",
+          "default": "false",
+          "required": false,
+          "help": "What a member's card on /team shows for the member's address: false the word \"Email\", which keeps the card's row of links short, true the address itself."
         }
       ],
       "docker": null,
@@ -7233,7 +7247,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
