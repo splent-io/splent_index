@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T04:53:25+00:00",
+  "generated_at": "2026-10-24T04:58:55+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -382,8 +382,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -542,7 +542,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -930,8 +930,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.23.0",
-        "has_current": false
+        "latest": "1.24.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -1819,8 +1819,8 @@
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v2.1.0",
-      "project_version": "2.1.0",
+      "version": "v2.2.0",
+      "project_version": "2.2.0",
       "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, the link that moves an account to a new address, and the link an account carried over from an older site is mailed at its first sign-in",
       "archetype": "full",
       "category": null,
@@ -1901,7 +1901,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.1.0",
+        "latest": "2.2.0",
         "has_current": true
       },
       "github": {
@@ -3825,8 +3825,8 @@
       "org": "splent-io",
       "repo": "splent_feature_identities",
       "short": "identities",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -3943,7 +3943,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -4519,8 +4519,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.11.0",
-      "project_version": "0.11.0",
+      "version": "v0.11.1",
+      "project_version": "0.11.1",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -4689,7 +4689,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.0",
+        "latest": "0.11.1",
         "has_current": true
       },
       "github": {
@@ -5463,8 +5463,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.11.0",
-      "project_version": "1.11.0",
+      "version": "v1.12.0",
+      "project_version": "1.12.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -5537,7 +5537,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.11.0",
+        "latest": "1.12.0",
         "has_current": true
       },
       "github": {
@@ -5950,8 +5950,8 @@
       "org": "splent-io",
       "repo": "splent_feature_reset",
       "short": "reset",
-      "version": "v2.1.0",
-      "project_version": "2.1.0",
+      "version": "v2.2.0",
+      "project_version": "2.2.0",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -6040,7 +6040,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.1.0",
+        "latest": "2.2.0",
         "has_current": true
       },
       "github": {
@@ -7331,8 +7331,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -7438,7 +7438,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
@@ -7594,8 +7594,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.14.0",
-        "has_current": false
+        "latest": "0.15.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
