@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T06:33:22+00:00",
+  "generated_at": "2026-10-24T06:36:59+00:00",
   "generator": "splent_cli/1.40.0",
   "sources": {
     "orgs": [
@@ -3202,8 +3202,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard",
       "archetype": "full",
       "category": null,
@@ -3266,7 +3266,8 @@
           "hubfile-created"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.4.0",
+          "hubfile": ">=0.5.0"
         }
       },
       "extensible": {
@@ -3431,8 +3432,8 @@
       "org": "splent-io",
       "repo": "splent_feature_flamapy",
       "short": "flamapy",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "UVL analysis with flamapy: validation, the Glencoe, DIMACS and SPLOT exports of every model, and the Flamapy IDE link of the file workbench",
       "archetype": "light",
       "category": null,
@@ -3486,7 +3487,8 @@
           "hubfile-created"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.4.0",
+          "hubfile": ">=0.5.0"
         }
       },
       "extensible": {
