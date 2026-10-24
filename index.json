@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T02:10:47+00:00",
+  "generated_at": "2026-10-24T02:53:47+00:00",
   "generator": "splent_cli/1.38.0",
   "sources": {
     "orgs": [
@@ -3164,8 +3164,8 @@
       "org": "splent-io",
       "repo": "splent_feature_featuremodel",
       "short": "featuremodel",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "uvlhub feature models: one per UVL file of a dataset, grouping its hubfiles (adds Hubfile.feature_model_id)",
       "archetype": "full",
       "category": null,
