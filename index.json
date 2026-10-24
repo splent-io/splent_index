@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T07:17:42+00:00",
+  "generated_at": "2026-10-24T07:24:59+00:00",
   "generator": "splent_cli/1.41.0",
   "sources": {
     "orgs": [
@@ -3753,8 +3753,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
@@ -4113,8 +4113,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -4129,8 +4129,8 @@
       "org": "splent-io",
       "repo": "splent_feature_legal",
       "short": "legal",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -4255,7 +4255,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "has_current": true
       },
       "github": {
@@ -5139,8 +5139,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
