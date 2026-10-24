@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T19:33:57+00:00",
+  "generated_at": "2026-10-24T20:35:34+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -9243,9 +9243,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23614354",
+        "doi": "10.5281/zenodo.23626373",
         "concept_doi": "",
-        "version": "4",
+        "version": "5",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -9323,6 +9323,13 @@
           "autodeploy": {
             "org": "splent-io",
             "package": "splent_feature_autodeploy",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "backup": {
+            "org": "splent-io",
+            "package": "splent_feature_backup",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -9453,6 +9460,20 @@
             "group": null,
             "group_kind": null
           },
+          "zenodo": {
+            "org": "splent-io",
+            "package": "splent_feature_zenodo",
+            "presence": "mandatory",
+            "group": "publicacion",
+            "group_kind": "or"
+          },
+          "local_publication": {
+            "org": "splent-io",
+            "package": "splent_feature_local_publication",
+            "presence": "mandatory",
+            "group": "publicacion",
+            "group_kind": "or"
+          },
           "uvl": {
             "org": "splent-io",
             "package": "splent_feature_uvl",
@@ -9473,13 +9494,6 @@
             "presence": "mandatory",
             "group": null,
             "group_kind": null
-          },
-          "zenodo": {
-            "org": "splent-io",
-            "package": "splent_feature_zenodo",
-            "presence": "mandatory",
-            "group": "publicacion",
-            "group_kind": "or"
           },
           "apidocs": {
             "org": "splent-io",
@@ -9572,17 +9586,18 @@
             ]
           },
           {
+            "owner": "publicacion",
+            "kind": "or",
+            "members": [
+              "zenodo",
+              "local_publication"
+            ]
+          },
+          {
             "owner": "tipo_artefacto",
             "kind": "or",
             "members": [
               "uvl"
-            ]
-          },
-          {
-            "owner": "publicacion",
-            "kind": "or",
-            "members": [
-              "zenodo"
             ]
           }
         ],
@@ -9745,6 +9760,10 @@
           ],
           [
             "zenodo",
+            "dataset"
+          ],
+          [
+            "local_publication",
             "dataset"
           ],
           [
