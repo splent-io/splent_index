@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T13:30:32+00:00",
+  "generated_at": "2026-10-25T14:06:46+00:00",
   "generator": "splent_cli/1.45.0",
   "sources": {
     "orgs": [
@@ -1911,8 +1911,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -8339,8 +8339,8 @@
       "org": "splent-io",
       "repo": "splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -8369,6 +8369,7 @@
           "pending"
         ],
         "hooks": [
+          "dataset.files.nouns",
           "dataset.form.scripts",
           "hubfile.workbench.actions",
           "hubfile.workbench.content",
@@ -8443,6 +8444,7 @@
           "FeatureModel"
         ],
         "hooks": [
+          "dataset.files.nouns",
           "dataset.form.scripts",
           "hubfile.workbench.actions",
           "hubfile.workbench.content",
