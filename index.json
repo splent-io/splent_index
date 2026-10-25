@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T12:23:21+00:00",
+  "generated_at": "2026-10-25T12:48:37+00:00",
   "generator": "splent_cli/1.44.0",
   "sources": {
     "orgs": [
@@ -4075,8 +4075,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -4095,7 +4095,9 @@
           "/hubfile/upload-github",
           "/hubfiles/<int:file_id>/workbench-content",
           "/hubfiles/download/<int:file_id>",
-          "/hubfiles/raw/<int:file_id>/<path:filename>"
+          "/hubfiles/raw/<int:file_id>/<path:filename>",
+          "/records/<string:public_id>/files/<string:filename>",
+          "/records/<string:public_id>/files/raw/<path:filename>"
         ],
         "blueprints": [
           "hubfile_bp"
@@ -4159,6 +4161,7 @@
           "HUBFILE_STORAGE_BACKEND",
           "HUBFILE_STORAGE_ROOT",
           "HUBFILE_TASKS_MODE",
+          "HUBFILE_UNPACK_ARCHIVES",
           "HUBFILE_UPLOAD_EXPIRY_HOURS",
           "HUBFILE_ZIP_MAX_SIZE"
         ],
@@ -4166,7 +4169,7 @@
           "user-deleting"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.10.0"
         }
       },
       "extensible": {
@@ -4244,6 +4247,12 @@
           "default": "20M",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "HUBFILE_UNPACK_ARCHIVES",
+          "default": "true",
+          "required": false,
+          "help": "Whether a ZIP that comes in is unpacked into the files it holds, its folders kept. False keeps a ZIP as a file, which a type has to take ([\"*\"] does), within that type's largest file."
         },
         {
           "key": "HUBFILE_ZIP_MAX_SIZE",
@@ -8346,8 +8355,8 @@
       "org": "splent-io",
       "repo": "splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -8383,6 +8392,7 @@
           "hubfile.workbench.export_items",
           "hubfile.workbench.file_urls",
           "hubfile.workbench.file_view",
+          "hubfile.workbench.panel",
           "hubfile.workbench.scripts"
         ],
         "services": [
@@ -8456,6 +8466,7 @@
           "hubfile.workbench.export_items",
           "hubfile.workbench.file_urls",
           "hubfile.workbench.file_view",
+          "hubfile.workbench.panel",
           "hubfile.workbench.scripts"
         ],
         "routes": true
