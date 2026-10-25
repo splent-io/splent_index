@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T09:54:57+00:00",
+  "generated_at": "2026-10-25T10:00:31+00:00",
   "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
@@ -2111,10 +2111,10 @@
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v2.2.0",
-      "project_version": "2.2.0",
+      "version": "v2.3.0",
+      "project_version": "2.3.0",
       "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, the link that moves an account to a new address, and the link an account carried over from an older site is mailed at its first sign-in",
-      "archetype": "full",
+      "archetype": "light",
       "category": null,
       "tags": [],
       "env": null,
@@ -2127,9 +2127,7 @@
         "blueprints": [
           "confirmemail_bp"
         ],
-        "models": [
-          "Confirmemail"
-        ],
+        "models": [],
         "commands": [],
         "hooks": [],
         "services": [
@@ -2164,9 +2162,7 @@
           "confirmemail/link_invalid.html",
           "confirmemail/resend.html"
         ],
-        "models": [
-          "Confirmemail"
-        ],
+        "models": [],
         "hooks": [],
         "routes": true
       },
@@ -2193,7 +2189,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.2.0",
+        "latest": "2.3.0",
         "has_current": true
       },
       "github": {
@@ -4062,8 +4058,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -4089,6 +4085,7 @@
         ],
         "models": [
           "Hubfile",
+          "HubfileAlias",
           "HubfileDownloadRecord",
           "HubfileViewRecord",
           "StagedFile",
@@ -4172,6 +4169,7 @@
         ],
         "models": [
           "Hubfile",
+          "HubfileAlias",
           "HubfileDownloadRecord",
           "HubfileViewRecord",
           "StagedFile",
@@ -4640,8 +4638,8 @@
       "org": "splent-io",
       "repo": "splent_feature_mail",
       "short": "mail",
-      "version": "v1.5.0",
-      "project_version": "1.5.0",
+      "version": "v1.6.0",
+      "project_version": "1.6.0",
       "description": "Transactional email delivery via SMTP (MailService for other features)",
       "archetype": "full",
       "category": null,
@@ -4661,6 +4659,7 @@
         ],
         "commands": [
           "purge",
+          "release",
           "retry",
           "test"
         ],
@@ -4677,6 +4676,10 @@
           "purge": {
             "usage": "",
             "help": "Delete the mails sent or given up on long ago."
+          },
+          "release": {
+            "usage": "[OPTIONS]",
+            "help": "Send the mails held under a tag."
           },
           "retry": {
             "usage": "[OPTIONS]",
@@ -4796,7 +4799,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.5.0",
+        "latest": "1.6.0",
         "has_current": true
       },
       "github": {
@@ -5942,8 +5945,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.7.2",
-        "has_current": false
+        "latest": "1.8.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_profile",
@@ -6564,8 +6567,8 @@
       "org": "splent-io",
       "repo": "splent_feature_reset",
       "short": "reset",
-      "version": "v2.2.0",
-      "project_version": "2.2.0",
+      "version": "v2.3.0",
+      "project_version": "2.3.0",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -6623,8 +6626,7 @@
           "forgot/forgot.html",
           "forgot/link_invalid.html",
           "forgot/reset_password.html",
-          "hooks/reset_link.html",
-          "reset/index.html"
+          "hooks/reset_link.html"
         ],
         "models": [
           "ResetToken"
@@ -6654,7 +6656,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.2.0",
+        "latest": "2.3.0",
         "has_current": true
       },
       "github": {
