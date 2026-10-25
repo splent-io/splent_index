@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T14:41:23+00:00",
+  "generated_at": "2026-10-25T14:47:25+00:00",
   "generator": "splent_cli/1.46.0",
   "sources": {
     "orgs": [
@@ -280,8 +280,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apidocs",
       "short": "apidocs",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "REST API documentation: an OpenAPI 3.1 document generated from the product's routes and what their views declare, read in a Swagger UI at /apidocs",
       "archetype": "config",
       "category": null,
@@ -7749,8 +7749,8 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history carried over from uvlhub 2.12 with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at uvlhub 2.12's addresses",
       "archetype": "full",
       "category": null,
