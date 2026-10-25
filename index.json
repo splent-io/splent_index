@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T13:24:55+00:00",
+  "generated_at": "2026-10-25T13:30:32+00:00",
   "generator": "splent_cli/1.45.0",
   "sources": {
     "orgs": [
@@ -1834,8 +1834,8 @@
       "org": "splent-io",
       "repo": "splent_feature_cloudflare",
       "short": "cloudflare",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "Cloudflare Turnstile as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -1849,9 +1849,7 @@
           "cloudflare_bp"
         ],
         "models": [],
-        "commands": [
-          "hello"
-        ],
+        "commands": [],
         "hooks": [
           "layout.authenticated_sidebar"
         ],
@@ -1862,13 +1860,7 @@
         "translations": [
           "es"
         ],
-        "docker": [],
-        "commands_help": {
-          "hello": {
-            "usage": "",
-            "help": "Example command, replace it with your own."
-          }
-        }
+        "docker": []
       },
       "requires": {
         "features": [
@@ -1920,7 +1912,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -6279,8 +6271,8 @@
       "org": "splent-io",
       "repo": "splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -6294,9 +6286,7 @@
           "recaptcha_bp"
         ],
         "models": [],
-        "commands": [
-          "hello"
-        ],
+        "commands": [],
         "hooks": [
           "layout.authenticated_sidebar"
         ],
@@ -6305,13 +6295,7 @@
         ],
         "signals": [],
         "translations": [],
-        "docker": [],
-        "commands_help": {
-          "hello": {
-            "usage": "",
-            "help": "Example command — replace with your own."
-          }
-        }
+        "docker": []
       },
       "requires": {
         "features": [
@@ -6362,7 +6346,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "has_current": true
       },
       "github": {
@@ -8643,8 +8627,8 @@
       "org": "splent-io",
       "repo": "splent_feature_zenodo",
       "short": "zenodo",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Zenodo as a publication provider of dataset: deposits a hub's datasets and gets their DOIs (the sandbox outside production)",
       "archetype": "light",
       "category": null,
@@ -8661,6 +8645,7 @@
         "commands": [],
         "hooks": [],
         "services": [
+          "ZenodoProvider",
           "ZenodoService"
         ],
         "signals": [],
@@ -8691,6 +8676,7 @@
       },
       "extensible": {
         "services": [
+          "ZenodoProvider",
           "ZenodoService"
         ],
         "templates": [],
