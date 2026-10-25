@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T12:13:35+00:00",
+  "generated_at": "2026-10-25T12:20:31+00:00",
   "generator": "splent_cli/1.44.0",
   "sources": {
     "orgs": [
@@ -624,13 +624,12 @@
       ],
       "source": "github",
       "used_by": [
-        "dataset",
         "spl_registry"
       ],
       "pypi": {
         "published": true,
-        "latest": "0.9.0",
-        "has_current": false
+        "latest": "0.10.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -2559,8 +2558,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2657,10 +2656,10 @@
       },
       "requires": {
         "features": [
-          "apikeys",
           "auth"
         ],
         "features_optional": [
+          "apikeys",
           "curation",
           "hubfile",
           "orcid",
