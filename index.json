@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T02:12:45+00:00",
-  "generator": "splent_cli/1.42.0",
+  "generated_at": "2026-10-25T03:51:28+00:00",
+  "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -5098,8 +5098,8 @@
       "org": "splent-io",
       "repo": "splent_feature_media",
       "short": "media",
-      "version": "v0.11.1",
-      "project_version": "0.11.1",
+      "version": "v0.11.2",
+      "project_version": "0.11.2",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -5268,7 +5268,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.1",
+        "latest": "0.11.2",
         "has_current": true
       },
       "github": {
@@ -5843,8 +5843,8 @@
       "org": "splent-io",
       "repo": "splent_feature_profile",
       "short": "profile",
-      "version": "v1.7.1",
-      "project_version": "1.7.1",
+      "version": "v1.7.2",
+      "project_version": "1.7.2",
       "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
       "archetype": "full",
       "category": null,
@@ -5929,7 +5929,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.7.1",
+        "latest": "1.7.2",
         "has_current": true
       },
       "github": {
@@ -6932,8 +6932,8 @@
       "org": "splent-io",
       "repo": "splent_feature_settings",
       "short": "settings",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -7000,7 +7000,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.5.1",
         "has_current": true
       },
       "github": {
@@ -7938,8 +7938,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.9.1",
+      "project_version": "0.9.1",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -8044,7 +8044,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.9.0",
+        "latest": "0.9.1",
         "has_current": true
       },
       "github": {
@@ -8314,8 +8314,8 @@
       "org": "splent-io",
       "repo": "splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
