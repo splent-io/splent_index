@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T09:51:26+00:00",
+  "generated_at": "2026-10-25T09:54:57+00:00",
   "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
@@ -723,8 +723,8 @@
       "org": "splent-io",
       "repo": "splent_feature_auth",
       "short": "auth",
-      "version": "v1.26.0",
-      "project_version": "1.26.0",
+      "version": "v1.27.0",
+      "project_version": "1.27.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -734,6 +734,8 @@
         "routes": [
           "/account",
           "/account/confirm-email",
+          "/account/delete",
+          "/account/export",
           "/account/reauthenticate",
           "/account/sign-out-everywhere",
           "/admin/users",
@@ -818,6 +820,9 @@
       },
       "requires": {
         "features": [],
+        "features_optional": [
+          "legal"
+        ],
         "env_vars": [
           "AUTH_FOOTER_LOGIN",
           "AUTH_LOGIN_LAYOUT",
@@ -835,7 +840,8 @@
           "AUTH_PASSWORD_MIN_LENGTH",
           "AUTH_REAUTH_SECONDS",
           "AUTH_REMEMBER_DAYS",
-          "AUTH_REQUIRE_VERIFIED_EMAIL"
+          "AUTH_REQUIRE_VERIFIED_EMAIL",
+          "AUTH_SELF_DELETION"
         ],
         "signals": []
       },
@@ -848,6 +854,7 @@
           "auth/admin/user_form.html",
           "auth/admin/users.html",
           "auth/confirm_email.html",
+          "auth/delete_account.html",
           "auth/login_form.html",
           "auth/logout.html",
           "auth/my_account.html",
@@ -990,6 +997,12 @@
           "default": "true",
           "required": false,
           "help": "Whether a plain GET of /logout still signs out. On for one minor, for the links that are not forms yet (a shell's menu entry, another feature's link, a test that GETs /logout). Off, the GET shows a page with a button that signs out by POST, so a link or an image on another site cannot sign anyone out. auth 2.0 turns it off."
+        },
+        {
+          "key": "AUTH_SELF_DELETION",
+          "default": "true",
+          "required": false,
+          "help": "Whether a person may delete their own account from My account. The features that keep something of the account remove it, or keep it without the account, as it goes (the user-deleting signal). A product whose accounts an institution hands out and takes back turns it off, and an administrator deletes them from the accounts screen."
         }
       ],
       "docker": null,
@@ -1025,7 +1038,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.26.0",
+        "latest": "1.27.0",
         "has_current": true
       },
       "github": {
@@ -5843,8 +5856,8 @@
       "org": "splent-io",
       "repo": "splent_feature_profile",
       "short": "profile",
-      "version": "v1.7.2",
-      "project_version": "1.7.2",
+      "version": "v1.8.0",
+      "project_version": "1.8.0",
       "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
       "archetype": "full",
       "category": null,
@@ -5930,7 +5943,7 @@
       "pypi": {
         "published": true,
         "latest": "1.7.2",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_profile",
