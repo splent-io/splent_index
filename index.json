@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T20:35:05+00:00",
+  "generated_at": "2026-10-25T20:38:47+00:00",
   "generator": "splent_cli/1.49.0",
   "sources": {
     "orgs": [
@@ -9370,9 +9370,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23639256",
+        "doi": "10.5281/zenodo.23649960",
         "concept_doi": "",
-        "version": "9",
+        "version": "10",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -9394,6 +9394,13 @@
           "public": {
             "org": "splent-io",
             "package": "splent_feature_public",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "hub_shell": {
+            "org": "splent-io",
+            "package": "splent_feature_hub_shell",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -9657,6 +9664,20 @@
             "group": null,
             "group_kind": null
           },
+          "dataset_transfer": {
+            "org": "splent-io",
+            "package": "splent_feature_dataset_transfer",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "dataset_api": {
+            "org": "splent-io",
+            "package": "splent_feature_dataset_api",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
           "apidocs": {
             "org": "splent-io",
             "package": "splent_feature_apidocs",
@@ -9774,6 +9795,14 @@
           [
             "theme",
             "settings"
+          ],
+          [
+            "hub_shell",
+            "theme"
+          ],
+          [
+            "hub_shell",
+            "auth"
           ],
           [
             "session_redis",
@@ -9904,8 +9933,16 @@
             "auth"
           ],
           [
-            "dataset",
+            "dataset_api",
             "apikeys"
+          ],
+          [
+            "dataset_api",
+            "auth"
+          ],
+          [
+            "dataset_api",
+            "dataset"
           ],
           [
             "home_most_rated",
@@ -9968,6 +10005,18 @@
             "auth"
           ],
           [
+            "dataset_transfer",
+            "dataset"
+          ],
+          [
+            "dataset_transfer",
+            "auth"
+          ],
+          [
+            "dataset_transfer",
+            "mail"
+          ],
+          [
             "rating",
             "auth"
           ],
@@ -9984,10 +10033,6 @@
             "hubfile"
           ],
           [
-            "explore",
-            "elasticsearch"
-          ],
-          [
             "search",
             "elasticsearch"
           ],
@@ -9998,6 +10043,10 @@
           [
             "citation",
             "dataset"
+          ],
+          [
+            "citation",
+            "auth"
           ],
           [
             "media",
