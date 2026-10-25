@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T20:41:01+00:00",
+  "generated_at": "2026-10-25T23:17:01+00:00",
   "generator": "splent_cli/1.49.0",
   "sources": {
     "orgs": [
@@ -270,6 +270,117 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_analytics",
+      "org": "splent-io",
+      "repo": "splent_feature_analytics",
+      "short": "analytics",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Cookieless analytics (Plausible or Matomo): no consent banner, the script with the request's CSP nonce, never on a page that holds a token nor on the sensitive routes",
+      "archetype": "config",
+      "category": "site",
+      "tags": [
+        "analytics",
+        "plausible",
+        "matomo",
+        "privacy",
+        "cookieless"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "analytics_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.scripts"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "legal"
+        ],
+        "env_vars": [
+          "ANALYTICS_PROVIDER",
+          "ANALYTICS_SCRIPT_URL",
+          "ANALYTICS_SIGNED_IN",
+          "ANALYTICS_SITE_ID"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.scripts"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "ANALYTICS_PROVIDER",
+          "default": "plausible",
+          "required": false,
+          "help": "plausible or matomo. Both count without cookies, so no consent banner is needed (decision D11)."
+        },
+        {
+          "key": "ANALYTICS_SCRIPT_URL",
+          "default": "",
+          "required": false,
+          "help": "The provider's script: https://plausible.io/js/script.js, or the address of matomo.js on the Matomo server (the tracker is matomo.php next to it). Empty loads nothing."
+        },
+        {
+          "key": "ANALYTICS_SITE_ID",
+          "default": "",
+          "required": false,
+          "help": "The site as the provider knows it: the domain registered in Plausible (uvlhub.io), or the numeric id of the site in Matomo."
+        },
+        {
+          "key": "ANALYTICS_EXCLUDED_PATHS",
+          "default": "/admin,/account,/login,/logout,/signup,/reset,/confirmemail,/confirm_email_change,/confirm_user,/developer,/api,/orcid,/github,/legal/accept",
+          "required": false,
+          "help": "The paths, and everything under them, that are never counted: the accounts, the tokens, the administration and the API."
+        },
+        {
+          "key": "ANALYTICS_SIGNED_IN",
+          "default": "false",
+          "required": false,
+          "help": "Whether the pages a signed-in account sees are counted too. Their addresses are about the account, so they are not by default."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.22.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_analytics",
+        "description": "Cookieless visit analytics (Plausible or Matomo) for a hub, without a consent banner",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -624,6 +735,7 @@
       ],
       "source": "github",
       "used_by": [
+        "dataset_api",
         "spl_registry"
       ],
       "pypi": {
@@ -728,6 +840,132 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_archive",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_audit",
+      "org": "splent-io",
+      "repo": "splent_feature_audit",
+      "short": "audit",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "An append-only audit trail: who did what, to what, from where and when, written by any feature through the framework's record_event, with an administrators' screen and retention",
+      "archetype": "full",
+      "category": "governance",
+      "tags": [
+        "audit",
+        "governance",
+        "security",
+        "retention"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/audit"
+        ],
+        "blueprints": [
+          "audit_bp"
+        ],
+        "models": [
+          "AuditEvent"
+        ],
+        "commands": [
+          "purge"
+        ],
+        "hooks": [],
+        "services": [
+          "AuditService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "purge": {
+            "usage": "",
+            "help": "Delete the events past retention and blur the old addresses."
+          }
+        }
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "auth",
+          "dataset",
+          "identities"
+        ],
+        "env_vars": [
+          "AUDIT_PSEUDONYMIZE_AFTER_DAYS",
+          "AUDIT_RETENTION_DAYS",
+          "AUDIT_SIGN_INS"
+        ],
+        "signals": [
+          "dataset-deleted",
+          "dataset-published",
+          "dataset-withdrawn",
+          "identity-disconnected",
+          "identity-linked",
+          "user-deleting",
+          "user-disabled",
+          "user-enabled",
+          "user-password-changed",
+          "user-registered"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "AuditService"
+        ],
+        "templates": [
+          "audit/admin/events.html"
+        ],
+        "models": [
+          "AuditEvent"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "AUDIT_RETENTION_DAYS",
+          "default": "90",
+          "required": false,
+          "help": "Days an event is kept before splent feature:audit purge deletes it. 90 is what decision D19 sets for raw records."
+        },
+        {
+          "key": "AUDIT_PSEUDONYMIZE_AFTER_DAYS",
+          "default": "0",
+          "required": false,
+          "help": "Days after which the purge blurs an event's address (to its /24 or /48 network) and drops its user agent, keeping the rest until retention. 0 keeps them whole until the event is deleted."
+        },
+        {
+          "key": "AUDIT_SIGN_INS",
+          "default": "true",
+          "required": false,
+          "help": "Whether every sign-in and sign-out is an event. They are most of a busy site's trail."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.25.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_audit",
+        "description": "An audit trail of who did what on a hub, stored and queryable",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -1034,10 +1272,15 @@
         "admin",
         "apikeys",
         "autodeploy",
+        "citation",
         "confirmemail",
+        "curation",
         "dataset",
+        "dataset_api",
+        "dataset_transfer",
         "edition_staff",
         "github",
+        "hub_shell",
         "hubfile",
         "identities",
         "media",
@@ -1830,6 +2073,164 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_citation",
+      "org": "splent-io",
+      "repo": "splent_feature_citation",
+      "short": "citation",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "How a hub's datasets are cited and described: BibTeX, RIS, APA, text and CSL-JSON, DataCite JSON, JSON-LD, Turtle and RDF/XML from one record with real dates and version relations, the signposting of the landing, cached QR codes with ETags, the canonical identity of a dataset and its concept DOI, the hub's own Cite us as data, and a sitemap of the landings",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/cite-us",
+          "/cite-us/<key>/<fmt>",
+          "/datasets/<int:dataset_id>/cite/<fmt>",
+          "/datasets/<int:dataset_id>/cite/qr.<ext>",
+          "/datasets/<int:dataset_id>/qr",
+          "/datasets/<int:dataset_id>/qr/",
+          "/datasets/export-bibtex-content/<int:dataset_id>",
+          "/datasets/export-bibtex/<int:dataset_id>",
+          "/doi/<path:doi>/bibtex",
+          "/doi/<path:doi>/bibtex/",
+          "/doi/<path:doi>/qr",
+          "/doi/<path:doi>/qr/",
+          "/sitemap/datasets.xml"
+        ],
+        "routes_manual": [
+          "/datasets/<int:dataset_id>/qr",
+          "/datasets/<int:dataset_id>/qr/",
+          "/datasets/export-bibtex-content/<int:dataset_id>",
+          "/datasets/export-bibtex/<int:dataset_id>",
+          "/doi/<path:doi>/bibtex",
+          "/doi/<path:doi>/bibtex/",
+          "/doi/<path:doi>/qr",
+          "/doi/<path:doi>/qr/"
+        ],
+        "blueprints": [
+          "citation_bp"
+        ],
+        "models": [
+          "Reference"
+        ],
+        "commands": [
+          "references-load"
+        ],
+        "hooks": [
+          "dataset.view.actions",
+          "dataset.view.head",
+          "dataset.view.scripts",
+          "home.aside"
+        ],
+        "services": [
+          "CitationService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "references-load": {
+            "usage": "[FILE]",
+            "help": "Load the hub's references, its 'Cite us', from a TOML file (FILE, or the one CITATION_REFERENCES_FILE names), updating each by its key."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset"
+        ],
+        "features_optional": [
+          "public"
+        ],
+        "env_vars": [],
+        "signals": [],
+        "feature_versions": {
+          "dataset": ">=0.8.0"
+        }
+      },
+      "extensible": {
+        "services": [
+          "CitationService"
+        ],
+        "templates": [
+          "citation/cite_us.html",
+          "hooks/citation_dataset_button.html",
+          "hooks/citation_dataset_dialog.html",
+          "hooks/citation_dataset_head.html",
+          "hooks/citation_home_card.html"
+        ],
+        "models": [
+          "Reference"
+        ],
+        "hooks": [
+          "dataset.view.actions",
+          "dataset.view.head",
+          "dataset.view.scripts",
+          "home.aside"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "CITATION_QR_LOGO",
+          "default": "",
+          "required": false,
+          "help": "An image in the product's static folder for the middle of the QR codes. Empty takes dataset's DATASET_QR_LOGO, and with neither the QR has none."
+        },
+        {
+          "key": "CITATION_QR_CACHE_SECONDS",
+          "default": "86400",
+          "required": false,
+          "help": "How long a browser may keep a QR code before asking again, in seconds. A DOI's QR never changes, and the ETag makes a second ask a 304."
+        },
+        {
+          "key": "CITATION_REFERENCES_FILE",
+          "default": "",
+          "required": false,
+          "help": "A TOML file of the hub's own references, its \"Cite us\", from the product's package (references.py says its shape). Empty seeds none."
+        },
+        {
+          "key": "CITATION_HOME_CARD",
+          "default": "true",
+          "required": false,
+          "help": "Whether the home page has the \"Cite us!\" card, when the hub has references."
+        },
+        {
+          "key": "CITATION_COSTLY_PER_MINUTE",
+          "default": "60",
+          "required": false,
+          "help": "The answers that cost the most one address may have a minute (CT-3): a QR code drawn, and a dataset's Turtle or RDF/XML. Past it, a 429 with Retry-After; what a cache holds is answered whatever the count. 0 for no limit."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.22.0",
+        "rdflib==7.1.4",
+        "qrcode[pil]==7.4.2"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_citation",
+        "description": "How a hub cites what it holds: FAIR serializations, BibTeX, QR and the canonical identity of a record",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_cloudflare",
       "org": "splent-io",
       "repo": "splent_feature_cloudflare",
@@ -2546,6 +2947,130 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_curation",
+      "org": "splent-io",
+      "repo": "splent_feature_curation",
+      "short": "curation",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "The review queue of a hub (GV-2): the datasets a curated policy sends to review before they are published, and the withdrawals their owners ask for, approved or rejected with a note the owner is mailed; and the rule of which accounts publish without review",
+      "archetype": "full",
+      "category": "governance",
+      "tags": [
+        "curation",
+        "review",
+        "publication",
+        "withdrawal",
+        "governance"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/curation",
+          "/admin/curation/<int:request_id>",
+          "/admin/curation/<int:request_id>/approve",
+          "/admin/curation/<int:request_id>/reject",
+          "/datasets/<int:dataset_id>/withdrawal-request",
+          "/datasets/<int:dataset_id>/withdrawal-request/cancel"
+        ],
+        "blueprints": [
+          "curation_bp"
+        ],
+        "models": [
+          "CurationRequest"
+        ],
+        "commands": [],
+        "hooks": [
+          "dataset.view.actions"
+        ],
+        "services": [
+          "CurationService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset"
+        ],
+        "features_optional": [
+          "mail"
+        ],
+        "env_vars": [
+          "CURATION_NOTIFY_REVIEWERS",
+          "CURATION_REVIEWER_ROLES",
+          "CURATION_TRUSTED_ACCOUNTS"
+        ],
+        "signals": [
+          "dataset-submission-cancelled",
+          "dataset-submitted"
+        ],
+        "feature_versions": {
+          "dataset": ">=0.8.0"
+        }
+      },
+      "extensible": {
+        "services": [
+          "CurationService"
+        ],
+        "templates": [
+          "curation/admin/queue.html",
+          "curation/admin/request.html",
+          "hooks/withdrawal_request.html"
+        ],
+        "models": [
+          "CurationRequest"
+        ],
+        "hooks": [
+          "dataset.view.actions"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "CURATION_TRUSTED_ACCOUNTS",
+          "default": "published",
+          "required": false,
+          "help": "Which accounts publish without review where dataset's DATASET_PUBLISH_POLICY is curated (D4): \"none\", no account, every publication is reviewed; \"published\", an account with a dataset published on the hub; \"carried_over\", an account carried over from an older site (auth's account_origin) with a dataset published, the history uvlhub 2.12 gave it. An account one of whose datasets was withdrawn as spam or malware is never trusted, and a reviewer always is."
+        },
+        {
+          "key": "CURATION_REVIEWER_ROLES",
+          "default": "admin",
+          "required": false,
+          "help": "The roles of the accounts that review: they see the queue in the panel, read what waits for review, and approve or reject it."
+        },
+        {
+          "key": "CURATION_NOTIFY_REVIEWERS",
+          "default": "true",
+          "required": false,
+          "help": "Whether the reviewers are mailed when something new waits for them. The owner is mailed every decision either way, when the product has mail."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.21.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_curation",
+        "description": "Curation of what a hub publishes: review queues, trusted accounts and decisions with their reasons",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_dataset",
       "org": "splent-io",
       "repo": "splent_feature_dataset",
@@ -2828,10 +3353,12 @@
       ],
       "source": "github",
       "used_by": [
+        "citation",
+        "curation",
+        "dataset_api",
+        "dataset_transfer",
         "explore",
         "factlabel",
-        "featuremodel",
-        "flamapy",
         "hubfile",
         "local_publication",
         "rating",
@@ -2847,6 +3374,237 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_dataset_api",
+      "org": "splent-io",
+      "repo": "splent_feature_dataset_api",
+      "short": "dataset_api",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
+      "description": "REST API v1 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write",
+      "archetype": "light",
+      "category": "api",
+      "tags": [
+        "api",
+        "datasets",
+        "rest",
+        "openapi"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/v1/datasets",
+          "/api/v1/datasets/<int:dataset_id>",
+          "/api/v1/datasets/<int:dataset_id>/files",
+          "/api/v1/datasets/<int:dataset_id>/new-version",
+          "/api/v1/datasets/<int:dataset_id>/publish",
+          "/api/v1/datasets/<int:dataset_id>/summary",
+          "/api/v1/datasets/<int:dataset_id>/transfer",
+          "/api/v1/datasets/<int:dataset_id>/versions",
+          "/api/v1/datasets/concept-doi/<path:concept_doi>",
+          "/api/v1/datasets/doi/<path:doi>",
+          "/api/v1/datasets/transfers",
+          "/api/v1/datasets/transfers/<int:transfer_id>/accept",
+          "/api/v1/datasets/transfers/<int:transfer_id>/cancel",
+          "/api/v1/datasets/transfers/<int:transfer_id>/decline",
+          "/api/v1/datasets/upload",
+          "/api/v1/files/<int:file_id>",
+          "/api/v1/files/<int:file_id>/metadata",
+          "/api/v1/files/<int:file_id>/raw",
+          "/api/v1/me/datasets"
+        ],
+        "routes_manual": [
+          "/api/v1/datasets/<int:dataset_id>/transfer",
+          "/api/v1/datasets/transfers",
+          "/api/v1/datasets/transfers/<int:transfer_id>/accept",
+          "/api/v1/datasets/transfers/<int:transfer_id>/cancel",
+          "/api/v1/datasets/transfers/<int:transfer_id>/decline"
+        ],
+        "blueprints": [
+          "dataset_api_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "apikeys",
+          "auth",
+          "dataset"
+        ],
+        "features_manual": [
+          "auth"
+        ],
+        "features_optional": [
+          "dataset_transfer",
+          "hubfile"
+        ],
+        "env_vars": [],
+        "signals": [],
+        "feature_versions": {
+          "apikeys": ">=0.10.0",
+          "dataset": ">=0.13.0",
+          "dataset_transfer": ">=0.1.0"
+        }
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.43.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.25.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_dataset_api",
+        "description": "The REST API of the datasets of a hub, with versioned schemas, fine-grained token scopes and pagination",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_dataset_transfer",
+      "org": "splent-io",
+      "repo": "splent_feature_dataset_transfer",
+      "short": "dataset_transfer",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Offers of a dataset and its versions to another account (DL-17): an inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that lapse, locked answers, one live offer per lineage and a daily limit per account",
+      "archetype": "full",
+      "category": "governance",
+      "tags": [
+        "datasets",
+        "transfers",
+        "ownership",
+        "governance"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/datasets/<int:dataset_id>/transfer",
+          "/transfers",
+          "/transfers/<int:transfer_id>/accept",
+          "/transfers/<int:transfer_id>/cancel",
+          "/transfers/<int:transfer_id>/decline",
+          "/transfers/offers/<token>"
+        ],
+        "blueprints": [
+          "dataset_transfer_bp"
+        ],
+        "models": [
+          "DatasetTransferRequest"
+        ],
+        "commands": [],
+        "hooks": [
+          "dataset.view.actions"
+        ],
+        "services": [
+          "TransferService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "dataset",
+          "mail"
+        ],
+        "features_manual": [
+          "mail"
+        ],
+        "env_vars": [
+          "DATASET_TRANSFER_EXPIRY_DAYS",
+          "DATASET_TRANSFER_MAX_OFFERS_PER_DAY"
+        ],
+        "signals": [
+          "user-deleting"
+        ],
+        "feature_versions": {
+          "auth": ">=1.23.0",
+          "dataset": ">=0.14.0",
+          "mail": ">=1.5.0"
+        }
+      },
+      "extensible": {
+        "services": [
+          "TransferService"
+        ],
+        "templates": [
+          "dataset_transfer/inbox.html",
+          "dataset_transfer/offer.html",
+          "dataset_transfer/offer_page.html",
+          "hooks/transfer_action.html"
+        ],
+        "models": [
+          "DatasetTransferRequest"
+        ],
+        "hooks": [
+          "dataset.view.actions"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "DATASET_TRANSFER_EXPIRY_DAYS",
+          "default": "14",
+          "required": false,
+          "help": "Days an offer waits for its answer. Past them it lapses: it is cancelled, it can no longer be accepted, and its lineage can be offered again."
+        },
+        {
+          "key": "DATASET_TRANSFER_MAX_OFFERS_PER_DAY",
+          "default": "10",
+          "required": false,
+          "help": "Offers an account makes in a day, whether or not they reach an account; one more is refused (429 in API v1). 0 for no limit."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.46.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.26.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_dataset_transfer",
+        "description": "Transferring a dataset lineage from one account to another: offers, an inbox, signed links and limits",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -3642,226 +4400,6 @@
       }
     },
     {
-      "id": "splent-io/splent_feature_featuremodel",
-      "org": "splent-io",
-      "repo": "splent_feature_featuremodel",
-      "short": "featuremodel",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
-      "description": "uvlhub feature models: one per UVL file of a dataset, grouping its hubfiles (adds Hubfile.feature_model_id)",
-      "archetype": "full",
-      "category": null,
-      "tags": [],
-      "env": null,
-      "provides": {
-        "routes": [
-          "/api/v1/auth/status",
-          "/featuremodel"
-        ],
-        "blueprints": [
-          "featuremodel_bp"
-        ],
-        "models": [
-          "FeatureModel"
-        ],
-        "commands": [],
-        "hooks": [],
-        "services": [
-          "FeatureModelService"
-        ],
-        "signals": [],
-        "translations": [],
-        "docker": []
-      },
-      "requires": {
-        "features": [
-          "dataset",
-          "hubfile"
-        ],
-        "features_optional": [
-          "academic_profile",
-          "orcid",
-          "profile"
-        ],
-        "env_vars": [
-          "FLAMAPY_IDE_ORIGINS",
-          "UVL_EXTENSIONS",
-          "UVL_MAX_SIZE"
-        ],
-        "signals": [],
-        "feature_versions": {
-          "dataset": ">=0.4.0",
-          "hubfile": ">=0.5.0"
-        }
-      },
-      "extensible": {
-        "services": [
-          "FeatureModelService"
-        ],
-        "templates": [
-          "featuremodel/index.html"
-        ],
-        "models": [
-          "FeatureModel"
-        ],
-        "hooks": [],
-        "routes": true
-      },
-      "config": [
-        {
-          "key": "FLAMAPY_IDE_ORIGINS",
-          "default": "https://ide.flamapy.org",
-          "required": false,
-          "help": "The flamapyIDE sites, comma separated, that may ask /api/v1/auth/status who is signed in and post a model to dataset's /api/v1/datasets/upload, both with the user's cookies. Exact origins only: a \"*\" or another pattern is left out."
-        },
-        {
-          "key": "UVL_EXTENSIONS",
-          "default": ".uvl",
-          "required": false,
-          "help": "The extensions of a UVL model, whatever their case, and the largest one the hub takes: the uvl type of hubfile's registry, which the upload zone, its help text and the upload's request cap read. The names have no prefix of this feature's: they go with the UVL layer when it becomes one feature."
-        },
-        {
-          "key": "UVL_MAX_SIZE",
-          "default": "10M",
-          "required": false,
-          "help": ""
-        }
-      ],
-      "docker": null,
-      "refinement": null,
-      "cli_version": "1.25.1",
-      "requires_python": ">=3.13",
-      "dependencies": [
-        "flask-cors==6.0.2"
-      ],
-      "source": "github",
-      "used_by": [],
-      "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
-      },
-      "github": {
-        "url": "https://git.splent.io/splent-io/splent_feature_featuremodel",
-        "description": "",
-        "pushed_at": null,
-        "stars": 0,
-        "private": false
-      }
-    },
-    {
-      "id": "splent-io/splent_feature_flamapy",
-      "org": "splent-io",
-      "repo": "splent_feature_flamapy",
-      "short": "flamapy",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
-      "description": "UVL analysis with flamapy: validation, the Glencoe, DIMACS and SPLOT exports of every model, and the Flamapy IDE link of the file workbench",
-      "archetype": "light",
-      "category": null,
-      "tags": [],
-      "env": null,
-      "provides": {
-        "routes": [
-          "/flamapy/to_cnf/<int:file_id>",
-          "/flamapy/to_glencoe/<int:file_id>",
-          "/flamapy/to_splot/<int:file_id>",
-          "/flamapy/valid/<int:file_id>"
-        ],
-        "blueprints": [
-          "flamapy_bp"
-        ],
-        "models": [],
-        "commands": [
-          "generate",
-          "pending"
-        ],
-        "hooks": [
-          "hubfile.workbench.content",
-          "hubfile.workbench.export_items",
-          "hubfile.workbench.file_urls",
-          "hubfile.workbench.uvl_actions"
-        ],
-        "services": [
-          "FlamapyService"
-        ],
-        "signals": [],
-        "translations": [],
-        "docker": [],
-        "commands_help": {
-          "generate": {
-            "usage": "[OPTIONS]",
-            "help": "Generate the missing download formats (Glencoe, DIMACS, SPLOT) of the UVL models."
-          },
-          "pending": {
-            "usage": "[OPTIONS]",
-            "help": "Show how many hubfiles are missing at least one download format."
-          }
-        }
-      },
-      "requires": {
-        "features": [
-          "dataset",
-          "hubfile"
-        ],
-        "env_vars": [],
-        "signals": [
-          "hubfile-created"
-        ],
-        "feature_versions": {
-          "dataset": ">=0.4.0",
-          "hubfile": ">=0.5.0"
-        }
-      },
-      "extensible": {
-        "services": [
-          "FlamapyService"
-        ],
-        "templates": [
-          "hooks/flamapy_export_items.html",
-          "hooks/flamapy_ide_link.html"
-        ],
-        "models": [],
-        "hooks": [
-          "hubfile.workbench.content",
-          "hubfile.workbench.export_items",
-          "hubfile.workbench.file_urls",
-          "hubfile.workbench.uvl_actions"
-        ],
-        "routes": true
-      },
-      "config": [],
-      "docker": null,
-      "refinement": null,
-      "cli_version": "1.25.1",
-      "requires_python": ">=3.13",
-      "dependencies": [
-        "flamapy==2.5.0",
-        "flamapy-fw==2.5.0",
-        "flamapy-fm==2.5.0",
-        "flamapy-sat==2.5.0",
-        "flamapy-bdd==2.5.0",
-        "uvlparser==2.5.0",
-        "antlr4-python3-runtime==4.13.1",
-        "python-sat==0.1.8.dev17",
-        "dd==0.6.0"
-      ],
-      "source": "github",
-      "used_by": [],
-      "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
-      },
-      "github": {
-        "url": "https://git.splent.io/splent-io/splent_feature_flamapy",
-        "description": "",
-        "pushed_at": null,
-        "stars": 0,
-        "private": false
-      }
-    },
-    {
       "id": "splent-io/splent_feature_generator",
       "org": "splent-io",
       "repo": "splent_feature_generator",
@@ -4059,6 +4597,125 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_hub_shell",
+      "org": "splent-io",
+      "repo": "splent_feature_hub_shell",
+      "short": "hub_shell",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "The shell every hub of the OpenHubs line shares: the application and public layouts (shell('app'), shell('public')), the sidebar drawn from the menu registry, the header with its search slot, the footer, the flashed messages and the 400, 401, 403, 404 and 500 pages, on theme's site object and tokens, with AdminKit's Bootstrap, Inter and the chrome's icons from npm",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "hub_shell_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "theme"
+        ],
+        "features_manual": [
+          "auth",
+          "theme"
+        ],
+        "features_optional": [
+          "citation"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "400.html",
+          "401.html",
+          "403.html",
+          "500.html",
+          "base_template.html",
+          "hub_shell/app.html",
+          "hub_shell/errors/400.html",
+          "hub_shell/errors/401.html",
+          "hub_shell/errors/500.html",
+          "hub_shell/public.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.anonymous_sidebar",
+          "layout.authenticated_sidebar",
+          "layout.footer",
+          "layout.head.css",
+          "layout.header.menu",
+          "layout.navbar.anonymous",
+          "layout.navbar.authenticated",
+          "layout.navbar.items",
+          "layout.navbar.user",
+          "layout.scripts",
+          "layout.sidebar.authenticated.items",
+          "layout.sidebar.top"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "HUB_SHELL_LOGO_COMPACT",
+          "default": "",
+          "required": false,
+          "help": "The hub's name, logo, tagline, icons and brand colours are theme's (SITE_NAME, SITE_LOGO, SITE_TAGLINE, THEME_TOKENS); these are what theme has no key for. Each is empty by default, and the shell then draws nothing in its place. The small logo of a phone's header, where the sidebar is a drawer: a path inside the product's static folder. Empty draws the site's name."
+        },
+        {
+          "key": "HUB_SHELL_FOOTER_YEAR",
+          "default": "",
+          "required": false,
+          "help": "The year of the footer's copyright, as in \"2025©\"."
+        },
+        {
+          "key": "HUB_SHELL_FOOTER_CREDITS",
+          "default": "",
+          "required": false,
+          "help": "Who the footer credits, after the year."
+        },
+        {
+          "key": "HUB_SHELL_REPOSITORY_URL",
+          "default": "",
+          "required": false,
+          "help": "The repository of the hub's source code. The footer links it, and the sidebar links the release the site runs to its notes there."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.46.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.22.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_hub_shell",
+        "description": "The shell every hub of the OpenHubs line shares: layout, header, sidebar, footer, error pages and styles",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -4299,8 +4956,6 @@
       "used_by": [
         "explore",
         "factlabel",
-        "featuremodel",
-        "flamapy",
         "uvl"
       ],
       "pypi": {
@@ -4444,6 +5099,94 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_legacy_urls",
+      "org": "splent-io",
+      "repo": "splent_feature_legacy_urls",
+      "short": "legacy_urls",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Permanent redirects (301, 308) and gone answers (410) for the addresses a hub used to answer, imported from rows of path, target, status and ref, answered where the hub would answer 404, with an administrators' list",
+      "archetype": "full",
+      "category": "platform",
+      "tags": [
+        "urls",
+        "redirects",
+        "migration",
+        "legacy"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/legacy-urls"
+        ],
+        "blueprints": [
+          "legacy_urls_bp"
+        ],
+        "models": [
+          "LegacyUrl"
+        ],
+        "commands": [
+          "import"
+        ],
+        "hooks": [],
+        "services": [
+          "LegacyUrlService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "import": {
+            "usage": "SOURCE [OPTIONS]",
+            "help": "Import the old addresses of a file: path, target, status and ref."
+          }
+        }
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "LegacyUrlService"
+        ],
+        "templates": [
+          "legacy_urls/admin/urls.html",
+          "legacy_urls/gone.html"
+        ],
+        "models": [
+          "LegacyUrl"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.20.0"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_legacy_urls",
+        "description": "Permanent redirects for the addresses a hub used to answer: old routes, renamed files and superseded identifiers",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -4826,6 +5569,7 @@
       "source": "github",
       "used_by": [
         "confirmemail",
+        "dataset_transfer",
         "reset"
       ],
       "pypi": {
@@ -5419,6 +6163,219 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_observability",
+      "org": "splent-io",
+      "repo": "splent_feature_observability",
+      "short": "observability",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Errors to GlitchTip, Sentry or email, and alerts by email, Matrix or Telegram on unhandled errors, failed readiness and degraded services",
+      "archetype": "service",
+      "category": "operations",
+      "tags": [
+        "observability",
+        "errors",
+        "alerts",
+        "glitchtip",
+        "sentry",
+        "matrix",
+        "telegram"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "observability_bp"
+        ],
+        "models": [],
+        "commands": [
+          "status",
+          "test"
+        ],
+        "hooks": [],
+        "services": [
+          "ObservabilityService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": [],
+        "commands_help": {
+          "status": {
+            "usage": "",
+            "help": "Where the errors go and who the alerts reach."
+          },
+          "test": {
+            "usage": "",
+            "help": "Send a test alert to every channel and a test error to the backend."
+          }
+        }
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [
+          "OBSERVABILITY_ALERT_DEDUP_MINUTES",
+          "OBSERVABILITY_BACKEND",
+          "OBSERVABILITY_DSN",
+          "OBSERVABILITY_ENVIRONMENT",
+          "OBSERVABILITY_HTTP_TIMEOUT",
+          "OBSERVABILITY_MATRIX_HOMESERVER",
+          "OBSERVABILITY_MATRIX_ROOM_ID",
+          "OBSERVABILITY_MATRIX_TOKEN",
+          "OBSERVABILITY_READINESS_GRACE_SECONDS",
+          "OBSERVABILITY_RELEASE",
+          "OBSERVABILITY_SAMPLE_RATE",
+          "OBSERVABILITY_STATE_DIR",
+          "OBSERVABILITY_TELEGRAM_BOT_TOKEN",
+          "OBSERVABILITY_TELEGRAM_CHAT_ID",
+          "OBSERVABILITY_TRACES_SAMPLE_RATE",
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "ObservabilityService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "OBSERVABILITY_BACKEND",
+          "default": "none",
+          "required": false,
+          "help": "Where the errors go: glitchtip or sentry (both through the Sentry SDK and OBSERVABILITY_DSN), email (one mail per kind of error to OBSERVABILITY_EMAIL_TO, through splent_feature_mail), or none (the log)."
+        },
+        {
+          "key": "OBSERVABILITY_DSN",
+          "default": "",
+          "required": false,
+          "help": "The DSN of the GlitchTip or Sentry project, https://<key>@<host>/<id>."
+        },
+        {
+          "key": "OBSERVABILITY_ENVIRONMENT",
+          "default": "",
+          "required": false,
+          "help": "The environment the reports are filed under. Empty means production, development or testing, after the app's profile."
+        },
+        {
+          "key": "OBSERVABILITY_RELEASE",
+          "default": "",
+          "required": false,
+          "help": "The release the reports are filed under. Empty means <product>@<version>, the version the image was built with."
+        },
+        {
+          "key": "OBSERVABILITY_SAMPLE_RATE",
+          "default": "1.0",
+          "required": false,
+          "help": "The share of errors sent to GlitchTip or Sentry, from 0 to 1."
+        },
+        {
+          "key": "OBSERVABILITY_TRACES_SAMPLE_RATE",
+          "default": "0.0",
+          "required": false,
+          "help": "The share of requests traced for performance, from 0 to 1. Off by default: a trace carries every query of the request."
+        },
+        {
+          "key": "OBSERVABILITY_ALERT_CHANNELS",
+          "default": "",
+          "required": false,
+          "help": "Who is told when something breaks: email, matrix and telegram, any of them. Empty alerts nobody; the backend still gets the errors."
+        },
+        {
+          "key": "OBSERVABILITY_ALERT_ON",
+          "default": "errors,readiness,degraded",
+          "required": false,
+          "help": "What is alerted on: errors (an unhandled error in a request), readiness (a check of /readyz failing, and recovering) and degraded (what a feature reports with report_degraded)."
+        },
+        {
+          "key": "OBSERVABILITY_ALERT_DEDUP_MINUTES",
+          "default": "60",
+          "required": false,
+          "help": "Minutes during which the same alert is not sent again. The next one says how many were held back."
+        },
+        {
+          "key": "OBSERVABILITY_READINESS_GRACE_SECONDS",
+          "default": "60",
+          "required": false,
+          "help": "Seconds a readiness check fails before it is alerted on, so a deploy that waits a few seconds for its database alerts nobody."
+        },
+        {
+          "key": "OBSERVABILITY_EMAIL_TO",
+          "default": "",
+          "required": false,
+          "help": "The addresses of the email backend and of the email channel."
+        },
+        {
+          "key": "OBSERVABILITY_MATRIX_HOMESERVER",
+          "default": "",
+          "required": false,
+          "help": "The Matrix homeserver of the account that posts the alerts."
+        },
+        {
+          "key": "OBSERVABILITY_MATRIX_ROOM_ID",
+          "default": "",
+          "required": false,
+          "help": "The room the alerts go to, !id:server, and the access token of that account. Both in the deployment's .env."
+        },
+        {
+          "key": "OBSERVABILITY_MATRIX_TOKEN",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "OBSERVABILITY_TELEGRAM_BOT_TOKEN",
+          "default": "",
+          "required": false,
+          "help": "The bot that posts the alerts, and the chat they go to. Both in the deployment's .env."
+        },
+        {
+          "key": "OBSERVABILITY_TELEGRAM_CHAT_ID",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "OBSERVABILITY_HTTP_TIMEOUT",
+          "default": "5",
+          "required": false,
+          "help": "Seconds a Matrix or Telegram request may take."
+        },
+        {
+          "key": "OBSERVABILITY_STATE_DIR",
+          "default": "",
+          "required": false,
+          "help": "Where the processes of a container agree on what was alerted. Empty means a directory in the system's temporary directory."
+        }
+      ],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.42.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.25.0",
+        "sentry-sdk[flask]>=2.20,<3",
+        "requests>=2.33,<3"
+      ],
+      "source": "github",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_observability",
+        "description": "Error reporting and alerting for a hub, with the backend and the channels as typed parameters",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -8241,6 +9198,7 @@
       ],
       "source": "github",
       "used_by": [
+        "hub_shell",
         "skin_lab",
         "skin_terminal"
       ],
@@ -10467,62 +11425,6 @@
       ]
     },
     {
-      "kind": "route",
-      "item": "/api/v1/auth/status",
-      "features": [
-        "featuremodel",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "route",
-      "item": "/flamapy/to_cnf/<int:file_id>",
-      "features": [
-        "flamapy",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "route",
-      "item": "/flamapy/to_glencoe/<int:file_id>",
-      "features": [
-        "flamapy",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "route",
-      "item": "/flamapy/to_splot/<int:file_id>",
-      "features": [
-        "flamapy",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "route",
-      "item": "/flamapy/valid/<int:file_id>",
-      "features": [
-        "flamapy",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "service",
-      "item": "FeatureModelService",
-      "features": [
-        "featuremodel",
-        "uvl"
-      ]
-    },
-    {
-      "kind": "service",
-      "item": "FlamapyService",
-      "features": [
-        "flamapy",
-        "uvl"
-      ]
-    },
-    {
       "kind": "service",
       "item": "SearchService",
       "features": [
@@ -10536,14 +11438,6 @@
       "features": [
         "courses",
         "post"
-      ]
-    },
-    {
-      "kind": "model",
-      "item": "FeatureModel",
-      "features": [
-        "featuremodel",
-        "uvl"
       ]
     }
   ]
