@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T12:48:37+00:00",
+  "generated_at": "2026-10-25T12:52:22+00:00",
   "generator": "splent_cli/1.44.0",
   "sources": {
     "orgs": [
@@ -3408,8 +3408,8 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "The hub's search: an Elasticsearch index with one document per dataset lineage and the files of the version it shows, ordered by relevance and narrowed by the facets and orders the features that know the files register, the /explore page, /api/v1/search with its declared schema, the header search box, and the datasets as a source of the catalog's search",
       "archetype": "light",
       "category": null,
@@ -3436,6 +3436,7 @@
           "layout.scripts"
         ],
         "services": [
+          "SearchService",
           "UvlhubSearchService"
         ],
         "signals": [],
@@ -3472,11 +3473,12 @@
           "dataset-withdrawn"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.10.0"
         }
       },
       "extensible": {
         "services": [
+          "SearchService",
           "UvlhubSearchService"
         ],
         "templates": [
@@ -4589,10 +4591,10 @@
       "org": "splent-io",
       "repo": "splent_feature_local_publication",
       "short": "local_publication",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
-      "description": "Publishing on the hub itself, under an identifier of its own (no DOI), with its landing at /records/<pid>: the publication provider of a hub without Zenodo",
-      "archetype": "light",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Publishing on the hub itself, under an identifier of its own (no DOI), the dataset's public id, with its landing at dataset's /records/<public_id>: the publication provider of a hub without Zenodo",
+      "archetype": "service",
       "category": "publication",
       "tags": [
         "publication",
@@ -4601,17 +4603,16 @@
       ],
       "env": null,
       "provides": {
-        "routes": [
-          "/records/<string:pid>",
-          "/records/<string:pid>/"
-        ],
+        "routes": [],
         "blueprints": [
           "local_publication_bp"
         ],
         "models": [],
         "commands": [],
         "hooks": [],
-        "services": [],
+        "services": [
+          "LocalPublicationProvider"
+        ],
         "signals": [],
         "translations": [],
         "docker": []
@@ -4620,17 +4621,16 @@
         "features": [
           "dataset"
         ],
-        "env_vars": [
-          "PREFERRED_URL_SCHEME",
-          "SERVER_NAME"
-        ],
+        "env_vars": [],
         "signals": [],
         "feature_versions": {
-          "dataset": ">=0.7.0"
+          "dataset": ">=0.10.0"
         }
       },
       "extensible": {
-        "services": [],
+        "services": [
+          "LocalPublicationProvider"
+        ],
         "templates": [],
         "models": [],
         "hooks": [],
@@ -10450,22 +10450,6 @@
       ]
     },
     {
-      "kind": "route",
-      "item": "/records/<string:pid>",
-      "features": [
-        "dataset",
-        "local_publication"
-      ]
-    },
-    {
-      "kind": "route",
-      "item": "/records/<string:pid>/",
-      "features": [
-        "dataset",
-        "local_publication"
-      ]
-    },
-    {
       "kind": "service",
       "item": "FeatureModelService",
       "features": [
@@ -10479,6 +10463,14 @@
       "features": [
         "flamapy",
         "uvl"
+      ]
+    },
+    {
+      "kind": "service",
+      "item": "SearchService",
+      "features": [
+        "explore",
+        "search"
       ]
     },
     {
