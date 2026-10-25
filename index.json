@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T18:48:42+00:00",
-  "generator": "splent_cli/1.48.1",
+  "generated_at": "2026-10-25T19:11:04+00:00",
+  "generator": "splent_cli/1.48.2",
   "sources": {
     "orgs": [
       "splent-io"
@@ -3866,8 +3866,8 @@
       "org": "splent-io",
       "repo": "splent_feature_generator",
       "short": "generator",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
       "archetype": "light",
       "category": null,
@@ -3877,7 +3877,6 @@
         "routes": [
           "/generator",
           "/generator/",
-          "/generator/js/<path:filename>",
           "/generator/llm",
           "/generator/llm/",
           "/generator/random",
@@ -3934,7 +3933,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.28.0"
       ],
       "source": "github",
       "used_by": [],
