@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T16:01:33+00:00",
+  "generated_at": "2026-10-25T16:05:20+00:00",
   "generator": "splent_cli/1.46.0",
   "sources": {
     "orgs": [
@@ -3405,8 +3405,8 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "The hub's search: an Elasticsearch index with one document per dataset lineage and the files of the version it shows, ordered by relevance and narrowed by the facets and orders the features that know the files register, or the same answer from the database on a hub without Elasticsearch, the /explore page, /api/v1/search with its declared schema, the header search box, and the datasets as a source of the catalog's search",
       "archetype": "light",
       "category": null,
