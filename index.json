@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T10:08:59+00:00",
+  "generated_at": "2026-10-25T10:12:42+00:00",
   "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
@@ -9343,9 +9343,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23631098",
+        "doi": "10.5281/zenodo.23639256",
         "concept_doi": "",
-        "version": "8",
+        "version": "9",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -9619,6 +9619,13 @@
           "curation": {
             "org": "splent-io",
             "package": "splent_feature_curation",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "legacy_urls": {
+            "org": "splent-io",
+            "package": "splent_feature_legacy_urls",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -9928,6 +9935,10 @@
           [
             "curation",
             "dataset"
+          ],
+          [
+            "legacy_urls",
+            "auth"
           ],
           [
             "rating",
