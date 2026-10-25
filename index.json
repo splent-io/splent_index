@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T10:00:31+00:00",
+  "generated_at": "2026-10-25T10:04:56+00:00",
   "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
@@ -2543,8 +2543,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2567,7 +2567,9 @@
           "/doi/<path:doi>/bibtex/",
           "/doi/<path:doi>/qr",
           "/doi/<path:doi>/qr/",
-          "/profile/summary"
+          "/profile/summary",
+          "/records/<string:pid>",
+          "/records/<string:pid>/"
         ],
         "blueprints": [
           "dataset_bp"
@@ -10408,6 +10410,22 @@
       "features": [
         "flamapy",
         "uvl"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/records/<string:pid>",
+      "features": [
+        "dataset",
+        "local_publication"
+      ]
+    },
+    {
+      "kind": "route",
+      "item": "/records/<string:pid>/",
+      "features": [
+        "dataset",
+        "local_publication"
       ]
     },
     {
