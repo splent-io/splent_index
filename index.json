@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T20:35:34+00:00",
+  "generated_at": "2026-10-25T02:12:45+00:00",
   "generator": "splent_cli/1.42.0",
   "sources": {
     "orgs": [
@@ -2534,8 +2534,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2543,6 +2543,7 @@
       "env": null,
       "provides": {
         "routes": [
+          "/datasets/<int:dataset_id>/authorship-claim",
           "/datasets/<int:dataset_id>/qr",
           "/datasets/<int:dataset_id>/qr/",
           "/datasets/download/<int:dataset_id>",
@@ -2571,7 +2572,8 @@
           "DSViewRecord",
           "DataSet",
           "DatasetTransferRequest",
-          "IdempotencyKey"
+          "IdempotencyKey",
+          "OrcidCheck"
         ],
         "commands": [
           "publication-reconcile",
@@ -2591,12 +2593,18 @@
           "DSMetaDataService",
           "DSViewRecordService",
           "DataSetService",
-          "DatasetAccessPolicy"
+          "DatasetAccessPolicy",
+          "DatasetCommands",
+          "LineageService",
+          "TransferService"
         ],
         "signals": [
+          "dataset-credits-changed",
           "dataset-deleted",
           "dataset-downloaded",
           "dataset-published",
+          "dataset-submission-cancelled",
+          "dataset-submitted",
           "dataset-updated",
           "dataset-viewed",
           "dataset-withdrawn"
@@ -2626,6 +2634,7 @@
           "auth"
         ],
         "features_optional": [
+          "curation",
           "hubfile",
           "orcid",
           "profile",
@@ -2637,15 +2646,20 @@
           "DATASET_DEPOSIT_CONTENT",
           "DATASET_HOME_ORDER",
           "DATASET_LICENSE",
+          "DATASET_ORCID_CHECK_URL",
           "DATASET_PUBLICATION_PROVIDER",
           "DATASET_PUBLISHER_NAME",
           "DATASET_PUBLISH_MAX_IN_FLIGHT",
+          "DATASET_PUBLISH_PAUSED",
+          "DATASET_PUBLISH_PAUSED_RETRY_AFTER",
+          "DATASET_PUBLISH_POLICY",
           "DATASET_PUBLISH_WAIT",
           "DATASET_QR_LOGO",
           "PREFERRED_URL_SCHEME",
           "SERVER_NAME"
         ],
         "signals": [
+          "dataset-published",
           "user-deleting"
         ],
         "feature_versions": {
@@ -2661,9 +2675,13 @@
           "DSMetaDataService",
           "DSViewRecordService",
           "DataSetService",
-          "DatasetAccessPolicy"
+          "DatasetAccessPolicy",
+          "DatasetCommands",
+          "LineageService",
+          "TransferService"
         ],
         "templates": [
+          "dataset/authorship_claim.html",
           "dataset/create_and_edit_dataset.html",
           "dataset/list_datasets.html",
           "dataset/profile_summary.html",
@@ -2682,12 +2700,14 @@
           "DSViewRecord",
           "DataSet",
           "DatasetTransferRequest",
-          "IdempotencyKey"
+          "IdempotencyKey",
+          "OrcidCheck"
         ],
         "hooks": [
           "dataset.form.scripts",
           "dataset.form.upload",
           "dataset.home.actions",
+          "dataset.view.actions",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
@@ -2752,6 +2772,30 @@
           "default": "sources",
           "required": false,
           "help": "What a deposit carries: \"sources\", the dataset's files, or \"sources_and_derived\", the files and what is derived from them (uvl's Glencoe, DIMACS and SPLOT), waiting for what is still being made at most DATASET_PUBLISH_WAIT seconds."
+        },
+        {
+          "key": "DATASET_PUBLISH_POLICY",
+          "default": "open",
+          "required": false,
+          "help": "Who publishes (PB-8, D4). \"open\": any owner, as before; the web asks an account carried over from an older site to confirm its address first. \"verified\": an owner whose address is confirmed, on the web and in API v1. \"curated\": as verified, and an owner the reviewer does not trust sends the dataset to review instead, published once a reviewer approves it; it needs a reviewer (splent_feature_curation), or the product does not start."
+        },
+        {
+          "key": "DATASET_PUBLISH_PAUSED",
+          "default": "false",
+          "required": false,
+          "help": "Every publication held, whatever the policy: the cutover of a hub to a new version. The web sends what it is asked to publish to review, when there is a reviewer; API v1's publish and new-version answer 423 publication_paused, with Retry-After, and change nothing."
+        },
+        {
+          "key": "DATASET_PUBLISH_PAUSED_RETRY_AFTER",
+          "default": "3600",
+          "required": false,
+          "help": "The seconds that Retry-After says while publication is paused."
+        },
+        {
+          "key": "DATASET_ORCID_CHECK_URL",
+          "default": "https://pub.orcid.org/v3.0",
+          "required": false,
+          "help": "orcid.org's public API: whether an ORCID iD a dataset credits exists is asked there once the credit is saved, in the background, and the edit form warns about one it does not know; a credit is never refused for it (DL-5). Empty asks nothing, for a deployment that cannot reach it."
         }
       ],
       "docker": null,
@@ -3338,9 +3382,9 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
-      "description": "The hub's search: an Elasticsearch index of datasets and their files, narrowed by the facets the features that know the files register, the /explore page, /api/v1/search and the header search box",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
+      "description": "The hub's search: an Elasticsearch index with one document per dataset lineage and the files of the version it shows, ordered by relevance and narrowed by the facets and orders the features that know the files register, the /explore page, /api/v1/search with its declared schema, the header search box, and the datasets as a source of the catalog's search",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -3388,7 +3432,9 @@
         "features": [
           "dataset",
           "elasticsearch",
-          "hubfile",
+          "hubfile"
+        ],
+        "features_optional": [
           "rating"
         ],
         "env_vars": [],
@@ -3421,13 +3467,20 @@
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "EXPLORE_HEADER_SEARCH",
+          "default": "true",
+          "required": false,
+          "help": "The header's search box, which asks /search as the reader types. A product whose header has the catalog's search (splent_feature_search), which finds the datasets through the source explore registers, turns it off."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.22.0"
       ],
       "source": "github",
       "used_by": [],
@@ -3449,9 +3502,9 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
-      "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
+      "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -3509,7 +3562,8 @@
           "hubfile"
         ],
         "features_optional": [
-          "explore"
+          "explore",
+          "statistics"
         ],
         "env_vars": [],
         "signals": [
@@ -3528,7 +3582,8 @@
         "templates": [
           "hooks/factlabel_modal.html",
           "hooks/factlabel_panel.html",
-          "hooks/factlabel_scripts.html"
+          "hooks/factlabel_scripts.html",
+          "hooks/factlabel_statistics_corpus.html"
         ],
         "models": [
           "FactLabel",
@@ -3551,9 +3606,7 @@
         "beautifulsoup4==4.14.3"
       ],
       "source": "github",
-      "used_by": [
-        "statistics"
-      ],
+      "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
@@ -3996,8 +4049,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -4204,7 +4257,6 @@
         "factlabel",
         "featuremodel",
         "flamapy",
-        "statistics",
         "uvl"
       ],
       "pypi": {
@@ -6080,8 +6132,8 @@
       "org": "splent-io",
       "repo": "splent_feature_rating",
       "short": "rating",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -6115,6 +6167,10 @@
           "auth",
           "dataset"
         ],
+        "features_optional": [
+          "explore",
+          "statistics"
+        ],
         "env_vars": [],
         "signals": [],
         "feature_versions": {
@@ -6134,17 +6190,35 @@
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "RATING_ALLOW_DISLIKE",
+          "default": "true",
+          "required": false,
+          "help": "Whether a reader may dislike a dataset, besides liking it (D17: yes). Without it the widget has no dislike and the API refuses one; the votes already cast stay counted."
+        },
+        {
+          "key": "RATING_WORST_RATED_PANEL",
+          "default": "false",
+          "required": false,
+          "help": "The worst rated datasets on statistics' dashboard (D17: off). A public ranking of the worst rated reads as a judgement of their authors; a product turns it on deliberately, and never without dislikes."
+        },
+        {
+          "key": "RATING_PANEL_MIN_VOTES",
+          "default": "3",
+          "required": false,
+          "help": "How many votes a dataset needs to stand in the best and the worst rated panels, so one vote does not make a ranking (DC-9)."
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
-      "source": "github",
-      "used_by": [
-        "explore",
-        "statistics"
+      "dependencies": [
+        "splent_framework>=1.22.0"
       ],
+      "source": "github",
+      "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
@@ -7636,9 +7710,9 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
-      "description": "Hub statistics: counters, the /statistics dashboard (usage and corpus metrics), CSV/JSON corpus exports and the home statistics card",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
+      "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history carried over from uvlhub 2.12 with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at uvlhub 2.12's addresses",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -7653,17 +7727,20 @@
           "statistics_bp"
         ],
         "models": [
-          "Statistics"
+          "UsageDaily",
+          "UsageEvent",
+          "UsageNote",
+          "UsageSalt"
         ],
         "commands": [
-          "counters-sync"
+          "usage-note",
+          "usage-rollup"
         ],
         "hooks": [
           "home.aside"
         ],
         "services": [
-          "DashboardService",
-          "StatisticsService"
+          "DashboardService"
         ],
         "signals": [],
         "translations": [
@@ -7671,24 +7748,22 @@
         ],
         "docker": [],
         "commands_help": {
-          "counters-sync": {
-            "usage": "[OPTIONS]",
-            "help": "Recompute hub counters (datasets, feature models, views, downloads) from the record tables. Use --dry-run to preview drift without writing; the dashboard cache is invalidated on a successful commit."
+          "usage-note": {
+            "usage": "SOURCE [NOTE] [OPTIONS]",
+            "help": "Set what the dashboard says next to the figures of SOURCE (legacy_v2, the use carried over from uvlhub 2.12), and until which day they go."
+          },
+          "usage-rollup": {
+            "usage": "",
+            "help": "Roll the days of use that are over up into their daily figures, and delete their raw events and salts. The first visit of a day does it too, so this is for a hub nobody visited today."
           }
         }
       },
       "requires": {
         "features": [
-          "dataset",
-          "factlabel",
-          "hubfile",
-          "rating",
-          "uvl"
-        ],
-        "features_manual": [
-          "uvl"
+          "dataset"
         ],
         "features_optional": [
+          "hubfile",
           "public"
         ],
         "env_vars": [],
@@ -7704,15 +7779,17 @@
       },
       "extensible": {
         "services": [
-          "DashboardService",
-          "StatisticsService"
+          "DashboardService"
         ],
         "templates": [
           "hooks/home_statistics.html",
           "statistics/index.html"
         ],
         "models": [
-          "Statistics"
+          "UsageDaily",
+          "UsageEvent",
+          "UsageNote",
+          "UsageSalt"
         ],
         "hooks": [
           "home.aside"
@@ -8237,8 +8314,8 @@
       "org": "splent-io",
       "repo": "splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -8301,7 +8378,8 @@
           "hubfile"
         ],
         "features_optional": [
-          "explore"
+          "explore",
+          "statistics"
         ],
         "env_vars": [
           "FLAMAPY_IDE_ORIGINS",
@@ -8427,9 +8505,7 @@
         "flask-cors==6.0.2"
       ],
       "source": "github",
-      "used_by": [
-        "statistics"
-      ],
+      "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
@@ -9243,9 +9319,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23626373",
+        "doi": "10.5281/zenodo.23631098",
         "concept_doi": "",
-        "version": "5",
+        "version": "8",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -9330,6 +9406,27 @@
           "backup": {
             "org": "splent-io",
             "package": "splent_feature_backup",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "observability": {
+            "org": "splent-io",
+            "package": "splent_feature_observability",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "audit": {
+            "org": "splent-io",
+            "package": "splent_feature_audit",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "analytics": {
+            "org": "splent-io",
+            "package": "splent_feature_analytics",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -9495,6 +9592,13 @@
             "group": null,
             "group_kind": null
           },
+          "curation": {
+            "org": "splent-io",
+            "package": "splent_feature_curation",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
           "apidocs": {
             "org": "splent-io",
             "package": "splent_feature_apidocs",
@@ -9526,6 +9630,13 @@
           "statistics": {
             "org": "splent-io",
             "package": "splent_feature_statistics",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "citation": {
+            "org": "splent-io",
+            "package": "splent_feature_citation",
             "presence": "mandatory",
             "group": null,
             "group_kind": null
@@ -9625,6 +9736,18 @@
           [
             "mailhog",
             "mail"
+          ],
+          [
+            "errors_email",
+            "mail"
+          ],
+          [
+            "alerts_email",
+            "mail"
+          ],
+          [
+            "audit",
+            "auth"
           ],
           [
             "profile",
@@ -9731,6 +9854,10 @@
             "rating"
           ],
           [
+            "publish_curated",
+            "curation"
+          ],
+          [
             "hubfile",
             "auth"
           ],
@@ -9755,6 +9882,10 @@
             "hubfile"
           ],
           [
+            "factlabel",
+            "dataset"
+          ],
+          [
             "zenodo",
             "auth"
           ],
@@ -9767,6 +9898,14 @@
             "dataset"
           ],
           [
+            "curation",
+            "auth"
+          ],
+          [
+            "curation",
+            "dataset"
+          ],
+          [
             "rating",
             "auth"
           ],
@@ -9787,10 +9926,6 @@
             "elasticsearch"
           ],
           [
-            "explore",
-            "rating"
-          ],
-          [
             "search",
             "elasticsearch"
           ],
@@ -9799,20 +9934,8 @@
             "dataset"
           ],
           [
-            "statistics",
-            "hubfile"
-          ],
-          [
-            "statistics",
-            "factlabel"
-          ],
-          [
-            "statistics",
-            "uvl"
-          ],
-          [
-            "statistics",
-            "rating"
+            "citation",
+            "dataset"
           ],
           [
             "media",
