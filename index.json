@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T10:07:02+00:00",
+  "generated_at": "2026-10-25T10:08:59+00:00",
   "generator": "splent_cli/1.43.0",
   "sources": {
     "orgs": [
@@ -280,9 +280,9 @@
       "org": "splent-io",
       "repo": "splent_feature_apidocs",
       "short": "apidocs",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
-      "description": "REST API documentation: a Swagger UI at /apidocs built from the OpenAPI docstrings of the product's views, titled from the product's settings",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
+      "description": "REST API documentation: an OpenAPI 3.1 document generated from the product's routes and what their views declare, read in a Swagger UI at /apidocs",
       "archetype": "config",
       "category": null,
       "tags": [],
@@ -352,6 +352,12 @@
           "default": "1.0.0",
           "required": false,
           "help": "Version of the API the docs describe, as the spec's info.version."
+        },
+        {
+          "key": "APIDOCS_PATHS",
+          "default": "/api/",
+          "required": false,
+          "help": "The paths that are the API. Every rule under one of them is documented, from its route alone when its view declares nothing; a rule elsewhere only when its view declares a spec."
         }
       ],
       "docker": null,
@@ -360,6 +366,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "flasgger==0.9.7.2.dev2",
+        "PyYAML>=6.0",
         "splent_framework>=1.21.0"
       ],
       "source": "github",
