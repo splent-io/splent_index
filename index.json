@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T14:47:25+00:00",
+  "generated_at": "2026-10-25T16:01:33+00:00",
   "generator": "splent_cli/1.46.0",
   "sources": {
     "orgs": [
@@ -2550,8 +2550,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.12.0",
-      "project_version": "0.12.0",
+      "version": "v0.13.0",
+      "project_version": "0.13.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2561,21 +2561,13 @@
         "routes": [
           "/datasets/<int:dataset_id>/authorship-claim",
           "/datasets/<int:dataset_id>/draft/",
-          "/datasets/<int:dataset_id>/qr",
-          "/datasets/<int:dataset_id>/qr/",
           "/datasets/download/<int:dataset_id>",
           "/datasets/download/all",
-          "/datasets/export-bibtex-content/<int:dataset_id>",
-          "/datasets/export-bibtex/<int:dataset_id>",
           "/datasets/list",
           "/datasets/providers/<string:name>/health",
           "/datasets/unsynchronized/<int:dataset_id>/",
           "/doi/<path:doi>",
           "/doi/<path:doi>/",
-          "/doi/<path:doi>/bibtex",
-          "/doi/<path:doi>/bibtex/",
-          "/doi/<path:doi>/qr",
-          "/doi/<path:doi>/qr/",
           "/profile/summary",
           "/records/<string:pid>",
           "/records/<string:pid>/"
@@ -2654,6 +2646,7 @@
         ],
         "features_optional": [
           "apikeys",
+          "citation",
           "curation",
           "hubfile",
           "orcid",
@@ -2664,6 +2657,7 @@
         "env_vars": [
           "DATASET_CATALOG_URL",
           "DATASET_DEPOSIT_CONTENT",
+          "DATASET_DESCRIPTION_ALLOWED_TAGS",
           "DATASET_HOME_ORDER",
           "DATASET_LICENSE",
           "DATASET_ORCID_CHECK_URL",
@@ -2724,10 +2718,12 @@
           "OrcidCheck"
         ],
         "hooks": [
+          "dataset.files.nouns",
           "dataset.form.scripts",
           "dataset.form.upload",
           "dataset.home.actions",
           "dataset.view.actions",
+          "dataset.view.head",
           "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
@@ -2812,6 +2808,12 @@
           "help": "The seconds that Retry-After says while publication is paused."
         },
         {
+          "key": "DATASET_DESCRIPTION_ALLOWED_TAGS",
+          "default": "p,br,hr,h4,h5,h6,blockquote,pre,ul,ol,li,table,thead,tbody,tr,th,td,a,strong,em,b,i,u,s,del,code",
+          "required": false,
+          "help": "The elements a description keeps (D21, DS-1), whether it is Markdown or the HTML of uvlhub 2.12: what its editor wrote and what Markdown writes for prose, no image. A product names others among the safe ones (the schema's choices); everything else goes, and a script or a style with its content."
+        },
+        {
           "key": "DATASET_ORCID_CHECK_URL",
           "default": "https://pub.orcid.org/v3.0",
           "required": false,
@@ -2824,7 +2826,9 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "splent_framework>=1.21.0",
-        "qrcode==7.4.2"
+        "qrcode==7.4.2",
+        "markdown-it-py[linkify]>=3.0",
+        "nh3>=0.3"
       ],
       "source": "github",
       "used_by": [
