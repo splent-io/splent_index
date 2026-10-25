@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-25T14:06:46+00:00",
+  "generated_at": "2026-10-25T14:12:27+00:00",
   "generator": "splent_cli/1.45.0",
   "sources": {
     "orgs": [
@@ -2550,8 +2550,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.11.0",
-      "project_version": "0.11.0",
+      "version": "v0.12.0",
+      "project_version": "0.12.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -2560,6 +2560,7 @@
       "provides": {
         "routes": [
           "/datasets/<int:dataset_id>/authorship-claim",
+          "/datasets/<int:dataset_id>/draft/",
           "/datasets/<int:dataset_id>/qr",
           "/datasets/<int:dataset_id>/qr/",
           "/datasets/download/<int:dataset_id>",
@@ -2567,6 +2568,7 @@
           "/datasets/export-bibtex-content/<int:dataset_id>",
           "/datasets/export-bibtex/<int:dataset_id>",
           "/datasets/list",
+          "/datasets/providers/<string:name>/health",
           "/datasets/unsynchronized/<int:dataset_id>/",
           "/doi/<path:doi>",
           "/doi/<path:doi>/",
