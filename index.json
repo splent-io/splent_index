@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:04:16+00:00",
+  "generated_at": "2026-11-01T11:10:10+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -856,8 +856,8 @@
       "org": "splent-io",
       "repo": "splent_feature_audit",
       "short": "audit",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "An append-only audit trail: who did what, to what, from where and when, written by any feature through the framework's record_event, with an administrators' screen and retention",
       "archetype": "full",
       "category": "governance",
@@ -960,7 +960,7 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.25.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -3092,8 +3092,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.15.0",
-      "project_version": "0.15.0",
+      "version": "v0.16.0",
+      "project_version": "0.16.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -3129,14 +3129,15 @@
           "OrcidCheck"
         ],
         "commands": [
+          "dump",
           "publication-reconcile",
           "purge",
           "withdraw"
         ],
         "hooks": [
+          "explore.aside",
           "home.section",
           "layout.head.css",
-          "layout.navbar.items",
           "layout.scripts"
         ],
         "services": [
@@ -3166,6 +3167,10 @@
         ],
         "docker": [],
         "commands_help": {
+          "dump": {
+            "usage": "",
+            "help": "Bring the ZIP of every public dataset in step now: append what is"
+          },
           "publication-reconcile": {
             "usage": "[OPTIONS]",
             "help": "Settle the publications that did not end, and list what is left."
@@ -3182,20 +3187,27 @@
       },
       "requires": {
         "features": [
-          "auth"
+          "auth",
+          "icons"
+        ],
+        "features_manual": [
+          "icons"
         ],
         "features_optional": [
           "apikeys",
           "citation",
           "curation",
+          "explore",
           "hubfile",
           "orcid",
           "profile",
           "public",
+          "rating",
           "signup"
         ],
         "env_vars": [
           "DATASET_CATALOG_URL",
+          "DATASET_CREATE_IN_BACKGROUND_FROM",
           "DATASET_DEPOSIT_CONTENT",
           "DATASET_DESCRIPTION_ALLOWED_TAGS",
           "DATASET_HOME_ORDER",
@@ -3213,7 +3225,11 @@
           "SERVER_NAME"
         ],
         "signals": [
+          "dataset-deleted",
           "dataset-published",
+          "dataset-rated",
+          "dataset-updated",
+          "dataset-withdrawn",
           "user-deleting"
         ],
         "feature_versions": {
@@ -3237,12 +3253,11 @@
           "dataset/authorship_claim.html",
           "dataset/create_and_edit_dataset.html",
           "dataset/list_datasets.html",
-          "dataset/profile_summary.html",
           "dataset/tombstone.html",
           "dataset/view_dataset.html",
           "hooks/dataset_layout_scripts.html",
-          "hooks/home_datasets.html",
-          "hooks/navbar_download_all.html"
+          "hooks/explore_download_all.html",
+          "hooks/home_datasets.html"
         ],
         "models": [
           "Author",
@@ -3263,11 +3278,13 @@
           "dataset.view.actions",
           "dataset.view.head",
           "dataset.view.meta",
+          "dataset.view.primary_actions",
           "dataset.view.scripts",
+          "dataset.view.sections",
           "dataset.view.workbench",
+          "explore.aside",
           "home.section",
           "layout.head.css",
-          "layout.navbar.items",
           "layout.scripts"
         ],
         "routes": true
@@ -3290,6 +3307,12 @@
           "default": "",
           "required": false,
           "help": "An image in the product's static folder drawn in the middle of the PNG and JPG QR codes, for example \"media/logos/logo.png\". Empty draws none."
+        },
+        {
+          "key": "DATASET_CREATE_IN_BACKGROUND_FROM",
+          "default": "300",
+          "required": false,
+          "help": ""
         },
         {
           "key": "DATASET_LICENSE",
@@ -3363,7 +3386,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0",
+        "splent_framework>=1.30.0",
         "qrcode==7.4.2",
         "markdown-it-py[linkify]>=3.0",
         "nh3>=0.3"
@@ -6530,8 +6553,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
