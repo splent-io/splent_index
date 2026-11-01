@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:21:27+00:00",
+  "generated_at": "2026-11-01T12:28:23+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -6647,8 +6647,8 @@
       "org": "splent-io",
       "repo": "splent_feature_phpmyadmin",
       "short": "phpmyadmin",
-      "version": "v1.1.0",
-      "project_version": "1.1.0",
+      "version": "v1.2.0",
+      "project_version": "1.2.0",
       "description": "phpMyAdmin database management UI for development",
       "archetype": "config",
       "category": null,
@@ -6715,7 +6715,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.1.0",
+        "latest": "1.2.0",
         "has_current": true
       },
       "github": {
@@ -7170,8 +7170,8 @@
       "org": "splent-io",
       "repo": "splent_feature_rating",
       "short": "rating",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -7197,7 +7197,9 @@
         "signals": [
           "dataset-rated"
         ],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": []
       },
       "requires": {
@@ -7209,7 +7211,11 @@
           "explore",
           "statistics"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "RATING_ALLOW_DISLIKE",
+          "RATING_PANEL_MIN_VOTES",
+          "RATING_WORST_RATED_PANEL"
+        ],
         "signals": [],
         "feature_versions": {
           "dataset": ">=0.4.0"
@@ -7253,7 +7259,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.22.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
