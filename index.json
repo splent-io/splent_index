@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:25:11+00:00",
+  "generated_at": "2026-11-01T10:28:48+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -7941,8 +7941,8 @@
       "org": "splent-io",
       "repo": "splent_feature_settings",
       "short": "settings",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -7999,7 +7999,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -8010,7 +8010,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_settings",
