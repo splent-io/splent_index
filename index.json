@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:16:11+00:00",
+  "generated_at": "2026-11-01T12:21:27+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -6180,8 +6180,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.6.0",
-        "has_current": false
+        "latest": "1.7.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
@@ -6196,8 +6196,8 @@
       "org": "splent-io",
       "repo": "splent_feature_observability",
       "short": "observability",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Errors to GlitchTip, Sentry or email, and alerts by email, Matrix or Telegram on unhandled errors, failed readiness and degraded services",
       "archetype": "service",
       "category": "operations",
@@ -6242,9 +6242,12 @@
       "requires": {
         "features": [],
         "env_vars": [
+          "OBSERVABILITY_ALERT_CHANNELS",
           "OBSERVABILITY_ALERT_DEDUP_MINUTES",
+          "OBSERVABILITY_ALERT_ON",
           "OBSERVABILITY_BACKEND",
           "OBSERVABILITY_DSN",
+          "OBSERVABILITY_EMAIL_TO",
           "OBSERVABILITY_ENVIRONMENT",
           "OBSERVABILITY_HTTP_TIMEOUT",
           "OBSERVABILITY_MATRIX_HOMESERVER",
@@ -6385,7 +6388,7 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.25.0",
+        "splent_framework>=1.30.0",
         "sentry-sdk[flask]>=2.20,<3",
         "requests>=2.33,<3"
       ],
