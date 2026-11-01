@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:48:54+00:00",
+  "generated_at": "2026-11-01T10:56:38+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -4743,8 +4743,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.12.0",
-      "project_version": "0.12.0",
+      "version": "v0.13.0",
+      "project_version": "0.13.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -4789,7 +4789,6 @@
         "hooks": [
           "dataset.form.scripts",
           "dataset.form.upload",
-          "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench"
         ],
@@ -4806,7 +4805,9 @@
           "hubfile-downloaded",
           "hubfile-viewed"
         ],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "storage-migrate": {
@@ -4839,6 +4840,10 @@
           "HUBFILE_ZIP_MAX_SIZE"
         ],
         "signals": [
+          "dataset-deleted",
+          "dataset-published",
+          "dataset-updated",
+          "dataset-withdrawn",
           "user-deleting"
         ],
         "feature_versions": {
@@ -4855,7 +4860,6 @@
           "UploadSessionService"
         ],
         "templates": [
-          "hooks/file_tree.html",
           "hooks/upload_zone.html",
           "hooks/workbench.html",
           "hooks/workbench_scripts.html"
@@ -4871,7 +4875,6 @@
         "hooks": [
           "dataset.form.scripts",
           "dataset.form.upload",
-          "dataset.view.meta",
           "dataset.view.scripts",
           "dataset.view.workbench",
           "hubfile.workbench.actions",
@@ -4883,7 +4886,8 @@
           "hubfile.workbench.panel",
           "hubfile.workbench.scripts",
           "hubfile.workbench.side_panel",
-          "hubfile.workbench.uvl_actions"
+          "hubfile.workbench.uvl_actions",
+          "hubfile.workbench.views"
         ],
         "routes": true
       },
@@ -4966,7 +4970,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.27.0",
+        "splent_framework>=1.30.0",
         "requests"
       ],
       "source": "github",
