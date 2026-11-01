@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:29:20+00:00",
+  "generated_at": "2026-11-01T11:33:49+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3457,8 +3457,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset_transfer",
       "short": "dataset_transfer",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Offers of a dataset and its versions to another account (DL-17): an inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that lapse, locked answers, one live offer per lineage and a daily limit per account",
       "archetype": "full",
       "category": "governance",
@@ -3501,9 +3501,11 @@
         "features": [
           "auth",
           "dataset",
+          "icons",
           "mail"
         ],
         "features_manual": [
+          "icons",
           "mail"
         ],
         "env_vars": [
@@ -3556,7 +3558,7 @@
       "cli_version": "1.46.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.26.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
