@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:38:55+00:00",
+  "generated_at": "2026-11-01T10:42:10+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -746,8 +746,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
-        "has_current": false
+        "latest": "0.11.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -7062,8 +7062,8 @@
       "org": "splent-io",
       "repo": "splent_feature_public",
       "short": "public",
-      "version": "v1.12.0",
-      "project_version": "1.12.0",
+      "version": "v1.13.0",
+      "project_version": "1.13.0",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -7130,14 +7130,14 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.12.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_public",
