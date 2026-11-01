@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:37:40+00:00",
+  "generated_at": "2026-11-01T11:44:08+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3977,8 +3977,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.2",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_elasticsearch",
@@ -8705,8 +8705,8 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history carried over from uvlhub 2.12 with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at uvlhub 2.12's addresses",
       "archetype": "full",
       "category": null,
@@ -8797,7 +8797,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
