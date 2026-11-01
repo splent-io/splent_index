@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:22:00+00:00",
+  "generated_at": "2026-11-01T10:25:11+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -267,8 +267,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.9.0",
-        "has_current": false
+        "latest": "1.10.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -283,8 +283,8 @@
       "org": "splent-io",
       "repo": "splent_feature_analytics",
       "short": "analytics",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Cookieless analytics (Plausible or Matomo): no consent banner, the script with the request's CSP nonce, never on a page that holds a token nor on the sensitive routes",
       "archetype": "config",
       "category": "site",
@@ -319,6 +319,7 @@
           "legal"
         ],
         "env_vars": [
+          "ANALYTICS_EXCLUDED_PATHS",
           "ANALYTICS_PROVIDER",
           "ANALYTICS_SCRIPT_URL",
           "ANALYTICS_SIGNED_IN",
@@ -372,14 +373,14 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.22.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_analytics",
