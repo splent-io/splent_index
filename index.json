@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T19:36:04+00:00",
-  "generator": "splent_cli/1.50.1",
+  "generated_at": "2026-11-01T20:37:37+00:00",
+  "generator": "splent_cli/1.51.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -2153,8 +2153,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_citation",
