@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:25:31+00:00",
+  "generated_at": "2026-11-01T11:29:20+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -2453,10 +2453,10 @@
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v2.3.0",
-      "project_version": "2.3.0",
+      "version": "v2.4.0",
+      "project_version": "2.4.0",
       "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, the link that moves an account to a new address, and the link an account carried over from an older site is mailed at its first sign-in",
-      "archetype": "light",
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
@@ -2526,12 +2526,14 @@
       "refinement": null,
       "cli_version": null,
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.3.0",
+        "latest": "2.4.0",
         "has_current": true
       },
       "github": {
