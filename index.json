@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:42:10+00:00",
+  "generated_at": "2026-11-01T10:45:35+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -1282,7 +1282,6 @@
         "admin",
         "apikeys",
         "autodeploy",
-        "citation",
         "confirmemail",
         "curation",
         "dataset",
@@ -2087,8 +2086,8 @@
       "org": "splent-io",
       "repo": "splent_feature_citation",
       "short": "citation",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "How a hub's datasets are cited and described: BibTeX, RIS, APA, text and CSL-JSON, DataCite JSON, JSON-LD, Turtle and RDF/XML from one record with real dates and version relations, the signposting of the landing, cached QR codes with ETags, the canonical identity of a dataset and its concept DOI, the hub's own Cite us as data, and a sitemap of the landings",
       "archetype": "full",
       "category": null,
@@ -2107,8 +2106,7 @@
           "/doi/<path:doi>/bibtex",
           "/doi/<path:doi>/bibtex/",
           "/doi/<path:doi>/qr",
-          "/doi/<path:doi>/qr/",
-          "/sitemap/datasets.xml"
+          "/doi/<path:doi>/qr/"
         ],
         "routes_manual": [
           "/datasets/<int:dataset_id>/qr",
@@ -2130,8 +2128,8 @@
           "references-load"
         ],
         "hooks": [
-          "dataset.view.actions",
           "dataset.view.head",
+          "dataset.view.primary_actions",
           "dataset.view.scripts",
           "home.aside"
         ],
@@ -2150,13 +2148,18 @@
       },
       "requires": {
         "features": [
-          "auth",
           "dataset"
         ],
         "features_optional": [
           "public"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "CITATION_COSTLY_PER_MINUTE",
+          "CITATION_HOME_CARD",
+          "CITATION_QR_CACHE_SECONDS",
+          "CITATION_QR_LOGO",
+          "CITATION_REFERENCES_FILE"
+        ],
         "signals": [],
         "feature_versions": {
           "dataset": ">=0.8.0"
@@ -2177,8 +2180,8 @@
           "Reference"
         ],
         "hooks": [
-          "dataset.view.actions",
           "dataset.view.head",
+          "dataset.view.primary_actions",
           "dataset.view.scripts",
           "home.aside"
         ],
@@ -2221,16 +2224,16 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.22.0",
+        "splent_framework>=1.30.0",
         "rdflib==7.1.4",
         "qrcode[pil]==7.4.2"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_citation",
