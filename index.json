@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:10:34+00:00",
+  "generated_at": "2026-11-01T12:16:11+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -6081,8 +6081,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.12.0",
-        "has_current": false
+        "latest": "0.13.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -6097,8 +6097,8 @@
       "org": "splent-io",
       "repo": "splent_feature_nginx",
       "short": "nginx",
-      "version": "v1.6.0",
-      "project_version": "1.6.0",
+      "version": "v1.7.0",
+      "project_version": "1.7.0",
       "description": "Nginx reverse proxy — routes traffic to the product web service",
       "archetype": "config",
       "category": null,
@@ -6127,7 +6127,8 @@
         "env_vars": [
           "NGINX_HTTPS_HOST_PORT",
           "NGINX_HTTP_HOST_PORT",
-          "NGINX_SERVER_NAME"
+          "NGINX_SERVER_NAME",
+          "SPLENT_TRUSTED_PROXIES"
         ],
         "signals": []
       },
@@ -6180,7 +6181,7 @@
       "pypi": {
         "published": true,
         "latest": "1.6.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
