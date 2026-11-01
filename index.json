@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:56:12+00:00",
+  "generated_at": "2026-11-01T12:01:48+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -4613,8 +4613,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hub_shell",
       "short": "hub_shell",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "The shell every hub of the OpenHubs line shares: the application and public layouts (shell('app'), shell('public')), the sidebar drawn from the menu registry, the header with its search slot, the footer, the flashed messages and the 400, 401, 403, 404 and 500 pages, on theme's site object and tokens, with AdminKit's Bootstrap, Inter and the chrome's icons from npm",
       "archetype": "config",
       "category": null,
@@ -4636,16 +4636,23 @@
       "requires": {
         "features": [
           "auth",
+          "icons",
           "theme"
         ],
         "features_manual": [
           "auth",
+          "icons",
           "theme"
         ],
         "features_optional": [
           "citation"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "HUB_SHELL_FOOTER_CREDITS",
+          "HUB_SHELL_FOOTER_YEAR",
+          "HUB_SHELL_LOGO_COMPACT",
+          "HUB_SHELL_REPOSITORY_URL"
+        ],
         "signals": []
       },
       "extensible": {
@@ -4710,7 +4717,7 @@
       "cli_version": "1.46.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.22.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -5119,8 +5126,8 @@
       "org": "splent-io",
       "repo": "splent_feature_legacy_urls",
       "short": "legacy_urls",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Permanent redirects (301, 308) and gone answers (410) for the addresses a hub used to answer, imported from rows of path, target, status and ref, answered where the hub would answer 404, with an administrators' list",
       "archetype": "full",
       "category": "platform",
@@ -5185,7 +5192,7 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -9226,8 +9233,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.16.0",
-        "has_current": false
+        "latest": "0.17.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
