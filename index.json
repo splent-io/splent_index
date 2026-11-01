@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:28:23+00:00",
+  "generated_at": "2026-11-01T12:35:35+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -7372,8 +7372,8 @@
       "org": "splent-io",
       "repo": "splent_feature_redis",
       "short": "redis",
-      "version": "v1.6.0",
-      "project_version": "1.6.0",
+      "version": "v1.7.0",
+      "project_version": "1.7.0",
       "description": "Redis server and connection settings: password, and a logical database each for sessions, tasks and caches",
       "archetype": "config",
       "category": null,
@@ -7455,14 +7455,16 @@
       "refinement": null,
       "cli_version": null,
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
       "source": "github",
       "used_by": [
         "session_redis"
       ],
       "pypi": {
         "published": true,
-        "latest": "1.6.0",
+        "latest": "1.7.0",
         "has_current": true
       },
       "github": {
@@ -7904,8 +7906,8 @@
       "org": "splent-io",
       "repo": "splent_feature_session_redis",
       "short": "session_redis",
-      "version": "v1.2.0",
-      "project_version": "1.2.0",
+      "version": "v1.3.0",
+      "project_version": "1.3.0",
       "description": "Redis-backed session storage via Flask-Session",
       "archetype": "config",
       "category": null,
@@ -7954,7 +7956,7 @@
       "pypi": {
         "published": true,
         "latest": "1.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_session_redis",
