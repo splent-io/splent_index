@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:35:35+00:00",
+  "generated_at": "2026-11-01T12:41:37+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -7955,8 +7955,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.2.0",
-        "has_current": false
+        "latest": "1.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_session_redis",
@@ -8986,8 +8986,8 @@
       "org": "splent-io",
       "repo": "splent_feature_team",
       "short": "team",
-      "version": "v0.9.1",
-      "project_version": "0.9.1",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -9086,14 +9086,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.9.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
