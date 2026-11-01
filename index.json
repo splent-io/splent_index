@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:10:10+00:00",
+  "generated_at": "2026-11-01T11:13:59+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -262,9 +262,7 @@
         "splent_framework>=1.30.0"
       ],
       "source": "github",
-      "used_by": [
-        "autodeploy"
-      ],
+      "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.10.0",
@@ -1321,8 +1319,8 @@
       "org": "splent-io",
       "repo": "splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -1390,7 +1388,6 @@
       },
       "requires": {
         "features": [
-          "admin",
           "auth"
         ],
         "features_manual": [
@@ -1439,82 +1436,10 @@
           "help": "Daily UTC span in which a deploy may start, like 02:00-05:00. It may wrap past midnight (22:00-04:00). Empty means any time."
         },
         {
-          "key": "AUTODEPLOY_HEALTH_TIMEOUT",
-          "default": "600",
-          "required": false,
-          "help": "Seconds the migrations get, and then the new web container to answer its readiness probe."
-        },
-        {
-          "key": "AUTODEPLOY_MIGRATE_COMMAND",
-          "default": "splent db:upgrade",
-          "required": false,
-          "help": "What a one-off container of the new image runs, once, between stopping the old version and starting the new one. off leaves the migrations to the new container's start, and then a failed deploy always restores the database."
-        },
-        {
-          "key": "AUTODEPLOY_READY_PATH",
-          "default": "/readyz",
-          "required": false,
-          "help": "The new version is ready when this answers 200, asked by the web container's name on its AUTODEPLOY_WEB_PORT. off waits for Docker's healthcheck alone. An image whose framework has no /readyz (before 1.22.0) answers 404, and the healthcheck decides for it."
-        },
-        {
-          "key": "AUTODEPLOY_WEB_PORT",
-          "default": "5000",
-          "required": false,
-          "help": ""
-        },
-        {
-          "key": "AUTODEPLOY_BACKUP_COMMAND",
-          "default": "auto",
-          "required": false,
-          "help": "The off-host backup taken in the web container before anything changes. auto runs splent_feature_backup's (splent feature:backup run --tag pre-deploy-<image>) when the product has that feature; off runs none; any other value is the command to run. It failing stops the deploy."
-        },
-        {
-          "key": "AUTODEPLOY_APP_USER",
-          "default": "splent",
-          "required": false,
-          "help": "The user the migrations and the backup command run as: the one the production image runs the app as, so what they write belongs to the app."
-        },
-        {
-          "key": "AUTODEPLOY_KEEP_BACKUPS",
-          "default": "5",
-          "required": false,
-          "help": "Database dumps kept in the agent's volume, one per deploy, newest first. They are the rollback's, on this host; the off-host copy is the backup feature's."
-        },
-        {
-          "key": "AUTODEPLOY_WEB_CONTAINER",
-          "default": "__PRODUCT___web",
-          "required": false,
-          "help": "The web container the agent replaces, as the production compose names it."
-        },
-        {
-          "key": "AUTODEPLOY_DB_CONTAINER",
-          "default": "__PRODUCT___db_deploy",
-          "required": false,
-          "help": "The database container the agent backs up before a deploy and restores when it rolls one back."
-        },
-        {
-          "key": "AUTODEPLOY_AGENT_CONTAINER",
-          "default": "__PRODUCT___autodeploy",
-          "required": false,
-          "help": "The agent's own container. No port is published on the host."
-        },
-        {
           "key": "AUTODEPLOY_URL",
           "default": "http://__PRODUCT___autodeploy:8080",
           "required": false,
           "help": "Where the web side finds the agent's API, on the product network."
-        },
-        {
-          "key": "AUTODEPLOY_REGISTRY_USER",
-          "default": "",
-          "required": false,
-          "help": "The registry account, for a private channel. Empty for a public one."
-        },
-        {
-          "key": "AUTODEPLOY_REGISTRY_TOKEN",
-          "default": "",
-          "required": false,
-          "help": "Its token, for a private channel. Read access to packages is enough."
         },
         {
           "key": "AUTODEPLOY_SECRET",
@@ -1544,13 +1469,13 @@
       "cli_version": "1.28.2",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.5.0",
         "has_current": true
       },
       "github": {
