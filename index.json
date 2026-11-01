@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T13:04:05+00:00",
+  "generated_at": "2026-11-01T13:19:55+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3346,8 +3346,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset_api",
       "short": "dataset_api",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "REST API v1 and v2 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write; v2 with public ids, cursor pages, problem+json, ETags and publication as a resource",
       "archetype": "light",
       "category": "api",
@@ -7889,8 +7889,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_search",
