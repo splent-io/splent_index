@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:56:38+00:00",
+  "generated_at": "2026-11-01T11:04:16+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -4997,8 +4997,8 @@
       "org": "splent-io",
       "repo": "splent_feature_identities",
       "short": "identities",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -5105,7 +5105,8 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "Authlib==1.6.12"
+        "Authlib==1.6.12",
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -5114,7 +5115,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.6.0",
         "has_current": true
       },
       "github": {
@@ -6407,10 +6408,10 @@
       "org": "splent-io",
       "repo": "splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
-      "archetype": "light",
+      "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
@@ -6522,13 +6523,15 @@
       },
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
