@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:20:18+00:00",
+  "generated_at": "2026-11-01T11:25:31+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -1680,8 +1680,8 @@
       "org": "splent-io",
       "repo": "splent_feature_captcha",
       "short": "captcha",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "The captcha every form shares: the CaptchaService interface its providers implement, the forms it protects and their checks, wired once",
       "archetype": "service",
       "category": "security",
@@ -1723,14 +1723,7 @@
         "env_vars": [
           "CAPTCHA_PROTECTED_FORMS"
         ],
-        "signals": [
-          "careers-submitting",
-          "comment-submitting",
-          "contact-submitting",
-          "login-submitting",
-          "reset-submitting",
-          "signup-submitting"
-        ]
+        "signals": []
       },
       "extensible": {
         "services": [
@@ -1782,8 +1775,8 @@
       "org": "splent-io",
       "repo": "splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
@@ -1819,9 +1812,6 @@
         "features": [
           "captcha"
         ],
-        "features_optional": [
-          "auth"
-        ],
         "env_vars": [
           "CAPTCHA_IMAGE_ALTERNATIVE",
           "CAPTCHA_IMAGE_MAX_AGE",
@@ -1854,7 +1844,7 @@
           "key": "CAPTCHA_IMAGE_MAX_IMAGES",
           "default": "300",
           "required": false,
-          "help": "The forms that ask for an answer are captcha's choice now, CAPTCHA_PROTECTED_FORMS. CAPTCHA_IMAGE_FORMS, which chose them before, is not declared here any more, so no merge writes it again. While a product still sets it, it is read as CAPTCHA_PROTECTED_FORMS with a warning, until the next minor version. How many images one address can have drawn in CAPTCHA_IMAGE_WINDOW_SECONDS, counting the widget's first image, every \"New image\" and every recording. Past it /captcha/image and /captcha/audio answer 429 and the widget says why. It is far above what a classroom or an office behind one address needs, because a spent budget refuses everyone behind it. 0 turns it off. Needs splent_feature_auth 1.19.0 or later, which keeps the count."
+          "help": "The forms that ask for an answer are captcha's choice now, CAPTCHA_PROTECTED_FORMS. CAPTCHA_IMAGE_FORMS, which chose them before, is not declared here any more, so no merge writes it again. While a product still sets it, it is read as CAPTCHA_PROTECTED_FORMS with a warning, until the next minor version. How many images one address can have drawn in CAPTCHA_IMAGE_WINDOW_SECONDS, counting the widget's first image, every \"New image\" and every recording. Past it /captcha/image and /captcha/audio answer 429 and the widget says why. It is far above what a classroom or an office behind one address needs, because a spent budget refuses everyone behind it. 0 turns it off."
         },
         {
           "key": "CAPTCHA_IMAGE_WINDOW_SECONDS",
@@ -1874,7 +1864,8 @@
       "cli_version": "1.35.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "captcha==0.7.1"
+        "captcha==0.7.1",
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -7619,8 +7610,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.3.0",
-        "has_current": false
+        "latest": "2.4.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
