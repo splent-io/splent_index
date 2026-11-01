@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:44:08+00:00",
+  "generated_at": "2026-11-01T11:48:43+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3442,7 +3442,9 @@
         "splent_framework>=1.25.0"
       ],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "factlabel"
+      ],
       "pypi": {
         "published": false,
         "latest": null,
@@ -4258,8 +4260,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard",
       "archetype": "full",
       "category": null,
@@ -4267,6 +4269,7 @@
       "env": null,
       "provides": {
         "routes": [
+          "/factlabel/dataset/<int:dataset_id>.json",
           "/factlabel/view/<int:file_id>"
         ],
         "blueprints": [
@@ -4284,14 +4287,17 @@
         ],
         "hooks": [
           "dataset.view.scripts",
+          "dataset.view.sections",
           "hubfile.workbench.content",
-          "hubfile.workbench.side_panel"
+          "hubfile.workbench.views"
         ],
         "services": [
           "FactlabelService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "generate": {
@@ -4315,20 +4321,24 @@
       "requires": {
         "features": [
           "dataset",
+          "dataset_api",
           "hubfile"
         ],
         "features_optional": [
           "explore",
           "statistics"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "FACTLABEL_ANALYSIS_MEMORY_MB",
+          "FACTLABEL_ANALYSIS_TIMEOUT"
+        ],
         "signals": [
           "hubfile-created"
         ],
         "feature_versions": {
           "dataset": ">=0.4.0",
           "explore": ">=0.4.0",
-          "hubfile": ">=0.5.0"
+          "hubfile": ">=0.13.0"
         }
       },
       "extensible": {
@@ -4336,6 +4346,8 @@
           "FactlabelService"
         ],
         "templates": [
+          "hooks/factlabel_actions.html",
+          "hooks/factlabel_dataset_section.html",
           "hooks/factlabel_modal.html",
           "hooks/factlabel_panel.html",
           "hooks/factlabel_scripts.html",
@@ -4347,19 +4359,34 @@
         ],
         "hooks": [
           "dataset.view.scripts",
+          "dataset.view.sections",
           "hubfile.workbench.content",
-          "hubfile.workbench.side_panel"
+          "hubfile.workbench.views"
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "FACTLABEL_ANALYSIS_TIMEOUT",
+          "default": "300",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "FACTLABEL_ANALYSIS_MEMORY_MB",
+          "default": "1536",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
         "fmfactlabel==1.8.2",
-        "beautifulsoup4==4.14.3"
+        "beautifulsoup4==4.14.3",
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -4381,8 +4408,8 @@
       "org": "splent-io",
       "repo": "splent_feature_generator",
       "short": "generator",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
       "archetype": "light",
       "category": null,
@@ -4448,7 +4475,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.28.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
