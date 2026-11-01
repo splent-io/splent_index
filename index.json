@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T12:51:03+00:00",
+  "generated_at": "2026-11-01T13:00:13+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -4982,6 +4982,80 @@
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_icons",
+      "org": "splent-io",
+      "repo": "splent_feature_icons",
+      "short": "icons",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/icons/svg"
+        ],
+        "blueprints": [
+          "icons_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.scripts"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "hooks/icons_scripts.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.scripts"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.49.0",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
+      "source": "github",
+      "used_by": [
+        "curation",
+        "dataset",
+        "dataset_transfer",
+        "explore",
+        "hub_shell"
+      ],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "github": {
+        "url": "https://git.splent.io/splent-io/splent_feature_icons",
+        "description": "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()",
         "pushed_at": null,
         "stars": 0,
         "private": false
