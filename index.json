@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T11:33:49+00:00",
+  "generated_at": "2026-11-01T11:37:40+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3320,7 +3320,6 @@
         "curation",
         "dataset_api",
         "dataset_transfer",
-        "explore",
         "factlabel",
         "hubfile",
         "local_publication",
@@ -3347,9 +3346,9 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset_api",
       "short": "dataset_api",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
-      "description": "REST API v1 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
+      "description": "REST API v1 and v2 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write; v2 with public ids, cursor pages, problem+json, ETags and publication as a resource",
       "archetype": "light",
       "category": "api",
       "tags": [
@@ -3379,14 +3378,18 @@
           "/api/v1/files/<int:file_id>",
           "/api/v1/files/<int:file_id>/metadata",
           "/api/v1/files/<int:file_id>/raw",
-          "/api/v1/me/datasets"
+          "/api/v1/me/datasets",
+          "/api/v2/transfers",
+          "/api/v2/transfers/<int:transfer_id>"
         ],
         "routes_manual": [
           "/api/v1/datasets/<int:dataset_id>/transfer",
           "/api/v1/datasets/transfers",
           "/api/v1/datasets/transfers/<int:transfer_id>/accept",
           "/api/v1/datasets/transfers/<int:transfer_id>/cancel",
-          "/api/v1/datasets/transfers/<int:transfer_id>/decline"
+          "/api/v1/datasets/transfers/<int:transfer_id>/decline",
+          "/api/v2/transfers",
+          "/api/v2/transfers/<int:transfer_id>"
         ],
         "blueprints": [
           "dataset_api_bp"
@@ -3405,13 +3408,14 @@
         "features": [
           "apikeys",
           "auth",
-          "dataset"
+          "dataset",
+          "dataset_transfer"
         ],
         "features_manual": [
           "auth"
         ],
         "features_optional": [
-          "dataset_transfer",
+          "explore",
           "hubfile"
         ],
         "env_vars": [],
@@ -3561,7 +3565,9 @@
         "splent_framework>=1.30.0"
       ],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "dataset_api"
+      ],
       "pypi": {
         "published": false,
         "latest": null,
@@ -3862,8 +3868,8 @@
       "org": "splent-io",
       "repo": "splent_feature_elasticsearch",
       "short": "elasticsearch",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Generic Elasticsearch infrastructure, secured in production, with an ElasticsearchService (index, search, aliases) that degrades gracefully",
       "archetype": "service",
       "category": null,
@@ -3962,6 +3968,7 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.30.0",
         "elasticsearch>=8,<9"
       ],
       "source": "github",
@@ -4124,9 +4131,9 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
-      "description": "The hub's search: an Elasticsearch index with one document per dataset lineage and the files of the version it shows, ordered by relevance and narrowed by the facets and orders the features that know the files register, or the same answer from the database on a hub without Elasticsearch, the /explore page, /api/v1/search with its declared schema, the header search box, and the datasets as a source of the catalog's search",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
+      "description": "The page of a hub's search: /explore, /api/v1/search with its declared schema and the header search box, over the public sources the features register in the framework's search registry (a hub's datasets and files, their facets and orders), which the search feature browses with Elasticsearch or in memory. It names no kind of material, so another hub explores its own.",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -4135,6 +4142,7 @@
         "routes": [
           "/api/v1/search",
           "/explore",
+          "/explore/admin/reindex",
           "/search"
         ],
         "blueprints": [
@@ -4146,13 +4154,14 @@
           "reset"
         ],
         "hooks": [
+          "admin.dashboard.cards",
           "dataset.home.actions",
           "layout.head.css",
           "layout.header.menu",
           "layout.scripts"
         ],
         "services": [
-          "SearchService",
+          "ExploreService",
           "UvlhubSearchService"
         ],
         "signals": [],
@@ -4163,48 +4172,51 @@
         "commands_help": {
           "reindex": {
             "usage": "",
-            "help": "Reindexes all datasets and hubfiles into the search index."
+            "help": "Builds again what the search holds of every public source."
           },
           "reset": {
             "usage": "",
-            "help": "Deletes and recreates the search index, then reindexes all documents."
+            "help": "The same as reindex: every source's index is dropped and built again."
           }
         }
       },
       "requires": {
         "features": [
-          "dataset",
-          "hubfile"
+          "icons",
+          "search"
+        ],
+        "features_manual": [
+          "icons"
         ],
         "features_optional": [
-          "elasticsearch",
-          "rating"
+          "admin",
+          "apikeys",
+          "dataset"
         ],
-        "env_vars": [],
-        "signals": [
-          "dataset-deleted",
-          "dataset-published",
-          "dataset-rated",
-          "dataset-updated",
-          "dataset-withdrawn"
+        "env_vars": [
+          "EXPLORE_HEADER_SEARCH"
         ],
+        "signals": [],
         "feature_versions": {
-          "dataset": ">=0.10.0"
+          "search": ">=0.5.0"
         }
       },
       "extensible": {
         "services": [
-          "SearchService",
+          "ExploreService",
           "UvlhubSearchService"
         ],
         "templates": [
           "explore/index.html",
+          "hooks/admin_index_card.html",
           "hooks/header_search.html",
           "hooks/home_explore_more.html"
         ],
         "models": [],
         "hooks": [
+          "admin.dashboard.cards",
           "dataset.home.actions",
+          "explore.aside",
           "layout.head.css",
           "layout.header.menu",
           "layout.scripts"
@@ -4224,7 +4236,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.22.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
@@ -4923,7 +4935,6 @@
       ],
       "source": "github",
       "used_by": [
-        "explore",
         "factlabel",
         "uvl"
       ],
@@ -7731,7 +7742,9 @@
         "splent_framework>=1.9.0"
       ],
       "source": "github",
-      "used_by": [],
+      "used_by": [
+        "explore"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
@@ -11402,14 +11415,6 @@
       "features": [
         "cloudflare",
         "recaptcha"
-      ]
-    },
-    {
-      "kind": "service",
-      "item": "SearchService",
-      "features": [
-        "explore",
-        "search"
       ]
     },
     {
