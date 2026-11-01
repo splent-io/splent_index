@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T13:00:13+00:00",
+  "generated_at": "2026-11-01T13:04:05+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -3974,9 +3974,7 @@
         "elasticsearch>=8,<9"
       ],
       "source": "github",
-      "used_by": [
-        "search"
-      ],
+      "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
@@ -7768,9 +7766,9 @@
       "org": "splent-io",
       "repo": "splent_feature_search",
       "short": "search",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
-      "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
+      "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit, and a faceted browse of the public sources (words as they are typed, facets with their counts, orders, pages) answered from Elasticsearch when the product has it and from the sources' documents in memory when it does not",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -7784,7 +7782,9 @@
           "/<SEARCH_PATH>",
           "/<SEARCH_PATH>/results.json"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "search_bp"
+        ],
         "models": [],
         "commands": [
           "reindex",
@@ -7800,20 +7800,35 @@
         "translations": [
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "reindex": {
+            "usage": "[OPTIONS]",
+            "help": "Copy every searchable document into the index again."
+          },
+          "status": {
+            "usage": "",
+            "help": "Say whether search works right now, and how much of it is built."
+          }
+        }
       },
       "requires": {
-        "features": [
+        "features": [],
+        "features_optional": [
           "elasticsearch"
         ],
         "env_vars": [
           "SEARCH_LIMIT",
           "SEARCH_MIN_CHARS",
           "SEARCH_NAV",
+          "SEARCH_PAGE",
           "SEARCH_PATH",
           "SEARCH_PLACEHOLDER"
         ],
-        "signals": []
+        "signals": [],
+        "feature_versions": {
+          "elasticsearch": ">=0.3.0"
+        }
       },
       "extensible": {
         "services": [
@@ -7827,7 +7842,7 @@
         "hooks": [
           "layout.nav"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -7866,7 +7881,7 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.9.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -7875,7 +7890,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_search",
