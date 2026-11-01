@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-01T10:18:41+00:00",
+  "generated_at": "2026-11-01T10:22:00+00:00",
   "generator": "splent_cli/1.50.0",
   "sources": {
     "orgs": [
@@ -175,8 +175,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_academic_profile",
@@ -191,8 +191,8 @@
       "org": "splent-io",
       "repo": "splent_feature_admin",
       "short": "admin",
-      "version": "v1.9.0",
-      "project_version": "1.9.0",
+      "version": "v1.10.0",
+      "project_version": "1.10.0",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -245,6 +245,8 @@
         ],
         "models": [],
         "hooks": [
+          "admin.bar.context",
+          "admin.dashboard.cards",
           "layout.authenticated_sidebar",
           "layout.body_start",
           "layout.head.css"
@@ -257,7 +259,7 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -266,7 +268,7 @@
       "pypi": {
         "published": true,
         "latest": "1.9.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
