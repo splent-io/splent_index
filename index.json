@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-02T20:32:12+00:00",
+  "generated_at": "2026-11-02T20:49:05+00:00",
   "generator": "splent_cli/1.54.0",
   "sources": {
     "orgs": [
@@ -504,8 +504,8 @@
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.12.0",
-      "project_version": "0.12.0",
+      "version": "v0.12.1",
+      "project_version": "0.12.1",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -753,7 +753,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.12.0",
+        "latest": "0.12.1",
         "has_current": true
       },
       "github": {
@@ -6167,8 +6167,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.13.0",
-        "has_current": false
+        "latest": "0.13.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
