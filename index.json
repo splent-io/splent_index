@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-02T10:46:46+00:00",
+  "generated_at": "2026-11-02T11:00:56+00:00",
   "generator": "splent_cli/1.52.0",
   "sources": {
     "orgs": [
@@ -7896,8 +7896,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.5.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_search",
