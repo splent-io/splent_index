@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-02T06:02:31+00:00",
+  "generated_at": "2026-11-02T10:46:46+00:00",
   "generator": "splent_cli/1.52.0",
   "sources": {
     "orgs": [
@@ -7767,8 +7767,8 @@
       "org": "splent-io",
       "repo": "splent_feature_search",
       "short": "search",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit, and a faceted browse of the public sources (words as they are typed, facets with their counts, orders, pages) answered from Elasticsearch when the product has it and from the sources' documents in memory when it does not",
       "archetype": "light",
       "category": null,
@@ -7875,6 +7875,12 @@
           "default": "",
           "required": false,
           "help": "What the empty box invites a reader to do. Empty means the feature's own translated default; a product with more than one language writes a variant per language, \"es:Buscar aquí|en:Search here\"."
+        },
+        {
+          "key": "SEARCH_PAGE",
+          "default": "true",
+          "required": false,
+          "help": "Whether the feature serves its own page and box. A hub whose explore draws the search takes this feature as its engine only."
         }
       ],
       "docker": null,
@@ -7891,7 +7897,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_search",
