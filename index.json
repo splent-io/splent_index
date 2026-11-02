@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-02T14:14:14+00:00",
+  "generated_at": "2026-11-02T14:20:08+00:00",
   "generator": "splent_cli/1.53.0",
   "sources": {
     "orgs": [
@@ -753,8 +753,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.0",
-        "has_current": false
+        "latest": "0.12.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -2016,8 +2016,8 @@
       "org": "splent-io",
       "repo": "splent_feature_citation",
       "short": "citation",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "How a hub's datasets are cited and described: BibTeX, RIS, APA, text and CSL-JSON, DataCite JSON, JSON-LD, Turtle and RDF/XML from one record with real dates and version relations, the signposting of the landing, cached QR codes with ETags, the canonical identity of a dataset and its concept DOI, the hub's own Cite us as data, and a sitemap of the landings",
       "archetype": "full",
       "category": null,
@@ -2092,7 +2092,7 @@
         ],
         "signals": [],
         "feature_versions": {
-          "dataset": ">=0.8.0"
+          "dataset": ">=0.17.0"
         }
       },
       "extensible": {
@@ -2163,7 +2163,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_citation",
@@ -3360,8 +3360,8 @@
       "org": "splent-io",
       "repo": "splent_feature_dataset_api",
       "short": "dataset_api",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "REST API v1 and v2 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write; v2 with public ids, cursor pages, problem+json, ETags and publication as a resource",
       "archetype": "light",
       "category": "api",
@@ -3436,7 +3436,7 @@
         "signals": [],
         "feature_versions": {
           "apikeys": ">=0.10.0",
-          "dataset": ">=0.13.0",
+          "dataset": ">=0.17.0",
           "dataset_transfer": ">=0.1.0"
         }
       },
@@ -4143,8 +4143,8 @@
       "org": "splent-io",
       "repo": "splent_feature_explore",
       "short": "explore",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "The page of a hub's search: /explore, /api/v1/search with its declared schema and the header search box, over the public sources the features register in the framework's search registry (a hub's datasets and files, their facets and orders), which the search feature browses with Elasticsearch or in memory. It names no kind of material, so another hub explores its own.",
       "archetype": "light",
       "category": null,
@@ -4270,8 +4270,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.8.2",
-      "project_version": "0.8.2",
+      "version": "v0.8.3",
+      "project_version": "0.8.3",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard",
       "archetype": "full",
       "category": null,
@@ -4346,7 +4346,7 @@
           "hubfile-created"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0",
+          "dataset": ">=0.17.0",
           "explore": ">=0.4.0",
           "hubfile": ">=0.13.0",
           "statistics": ">=0.7.1"
@@ -4624,8 +4624,8 @@
       "org": "splent-io",
       "repo": "splent_feature_hub_shell",
       "short": "hub_shell",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
       "description": "The shell every hub of the OpenHubs line shares: the application and public layouts (shell('app'), shell('public')), the sidebar drawn from the menu registry, the header with its search slot, the footer, the flashed messages and the 400, 401, 403, 404 and 500 pages, on theme's site object and tokens, with AdminKit's Bootstrap, Inter and the chrome's icons from npm",
       "archetype": "config",
       "category": null,
@@ -7256,8 +7256,8 @@
       "org": "splent-io",
       "repo": "splent_feature_rating",
       "short": "rating",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -7304,7 +7304,7 @@
         ],
         "signals": [],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.17.0"
         }
       },
       "extensible": {
@@ -8867,8 +8867,8 @@
       "org": "splent-io",
       "repo": "splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.7.1",
-      "project_version": "0.7.1",
+      "version": "v0.7.2",
+      "project_version": "0.7.2",
       "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history carried over from uvlhub 2.12 with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at uvlhub 2.12's addresses",
       "archetype": "full",
       "category": null,
@@ -8931,7 +8931,7 @@
           "hubfile-viewed"
         ],
         "feature_versions": {
-          "dataset": ">=0.4.0"
+          "dataset": ">=0.17.0"
         }
       },
       "extensible": {
