@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-02T20:11:45+00:00",
+  "generated_at": "2026-11-02T20:15:39+00:00",
   "generator": "splent_cli/1.54.0",
   "sources": {
     "orgs": [
@@ -4419,8 +4419,8 @@
       "org": "splent-io",
       "repo": "splent_feature_generator",
       "short": "generator",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
       "archetype": "light",
       "category": null,
@@ -4508,8 +4508,8 @@
       "org": "splent-io",
       "repo": "splent_feature_github",
       "short": "github",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
       "archetype": "full",
       "category": null,
@@ -4609,7 +4609,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
@@ -6498,8 +6498,8 @@
       "org": "splent-io",
       "repo": "splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
       "archetype": "full",
       "category": null,
@@ -6620,7 +6620,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.5.1",
         "has_current": true
       },
       "github": {
