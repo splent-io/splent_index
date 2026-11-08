@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:19:36+00:00",
+  "generated_at": "2026-11-08T11:33:57+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -6010,8 +6010,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -6192,7 +6192,6 @@
       "used_by": [
         "editions",
         "partners",
-        "research_projects",
         "slider",
         "team",
         "tools",
@@ -6669,8 +6668,8 @@
       "org": "splent-io",
       "repo": "splent_feature_partners",
       "short": "partners",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -6714,6 +6713,9 @@
         "features": [
           "media"
         ],
+        "features_optional": [
+          "public"
+        ],
         "env_vars": [],
         "signals": []
       },
@@ -6742,7 +6744,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.19.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -6750,7 +6752,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.6.0",
         "has_current": true
       },
       "github": {
@@ -6850,8 +6852,8 @@
       "org": "splent-io",
       "repo": "splent_feature_post",
       "short": "post",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -6976,7 +6978,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -6985,7 +6987,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
+        "latest": "0.8.0",
         "has_current": true
       },
       "github": {
@@ -7102,8 +7104,8 @@
       "org": "splent-io",
       "repo": "splent_feature_projects",
       "short": "projects",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -7175,7 +7177,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -7183,7 +7185,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -7599,8 +7601,8 @@
       "org": "splent-io",
       "repo": "splent_feature_research_projects",
       "short": "research_projects",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "Research projects extending projects with academic metadata",
       "archetype": "full",
       "category": null,
@@ -7633,8 +7635,10 @@
       },
       "requires": {
         "features": [
-          "media",
           "projects"
+        ],
+        "features_optional": [
+          "media"
         ],
         "env_vars": [],
         "signals": []
@@ -7686,14 +7690,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
@@ -7958,8 +7962,8 @@
       "org": "splent-io",
       "repo": "splent_feature_session_filesystem",
       "short": "session_filesystem",
-      "version": "v1.2.0",
-      "project_version": "1.2.0",
+      "version": "v1.3.0",
+      "project_version": "1.3.0",
       "description": "Filesystem-backed session storage via Flask-Session",
       "archetype": "config",
       "category": null,
@@ -8026,13 +8030,14 @@
       "cli_version": "1.1.1",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.30.0",
         "cachelib>=0.13"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.2.0",
+        "latest": "1.3.0",
         "has_current": true
       },
       "github": {
