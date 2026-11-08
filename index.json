@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:50:48+00:00",
+  "generated_at": "2026-11-08T11:53:19+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -8699,8 +8699,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
@@ -8715,8 +8715,8 @@
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -8833,7 +8833,7 @@
           "key": "UVLHUB_API_KEY",
           "default": "",
           "required": false,
-          "help": "The instance's publishing credential, so the default is empty. The real value belongs in the deployment's .env, which is not committed. The code reads it from the environment at call time and never copies it into app.config, so config dumps and debug pages cannot leak it."
+          "help": "The instance's publishing credential, so the default is empty. The real value belongs in the deployment's .env, which is not committed."
         },
         {
           "key": "SPL_REGISTRY_PUBLISHING_ENABLED",
@@ -8901,6 +8901,7 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.30.0",
         "requests>=2.31"
       ],
       "source": "github",
@@ -8908,7 +8909,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
