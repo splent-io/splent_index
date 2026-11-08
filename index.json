@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T18:02:29+00:00",
-  "generator": "splent_cli/1.61.0",
+  "generated_at": "2026-11-08T20:29:34+00:00",
+  "generator": "splent_cli/1.62.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -93,6 +93,7 @@
           "help": "Main-nav label. Empty keeps the default \"About\"."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -160,6 +161,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": {
         "refines": "splent_feature_profile",
@@ -260,6 +262,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.4.5",
@@ -374,6 +377,59 @@
           "help": "Whether the pages a signed-in account sees are counted too. Their addresses are about the account, so they are not by default."
         }
       ],
+      "schema": {
+        "ANALYTICS_PROVIDER": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "plausible",
+          "help": "Who counts the visits.",
+          "choices": [
+            "plausible",
+            "matomo"
+          ]
+        },
+        "ANALYTICS_SCRIPT_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "",
+          "help": "The provider's script. Empty loads nothing."
+        },
+        "ANALYTICS_SITE_ID": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "[A-Za-z0-9.:_-]{1,253}",
+          "help": "The site's domain in Plausible, or its id in Matomo."
+        },
+        "ANALYTICS_EXCLUDED_PATHS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "/admin",
+            "/account",
+            "/login",
+            "/logout",
+            "/signup",
+            "/reset",
+            "/confirmemail",
+            "/confirm_email_change",
+            "/confirm_user",
+            "/developer",
+            "/api",
+            "/orcid",
+            "/github",
+            "/legal/accept"
+          ],
+          "pattern": "/.*",
+          "help": "The paths, and everything under them, never counted."
+        },
+        "ANALYTICS_SIGNED_IN": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether the pages of a signed-in account are counted."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -485,6 +541,36 @@
           "help": "The paths that are the API. Every rule under one of them is documented, from its route alone when its view declares nothing; a rule elsewhere only when its view declares a spec."
         }
       ],
+      "schema": {
+        "APIDOCS_TITLE": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "{SITE_NAME} REST API",
+          "help": "Title of the docs page and of the document. {SITE_NAME} becomes the site's name."
+        },
+        "APIDOCS_DESCRIPTION": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "What the API is for, under the title. Empty shows nothing."
+        },
+        "APIDOCS_VERSION": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "1.0.0",
+          "pattern": "[0-9A-Za-z.+-]{1,32}",
+          "help": "Version of the API the document describes (info.version)."
+        },
+        "APIDOCS_PATHS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "/api/"
+          ],
+          "pattern": "/.*",
+          "help": "The paths that are the API: every rule under them is documented."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -750,6 +836,142 @@
           "help": "Extra request headers that carry the raw token, besides Authorization: Bearer, for clients built for another convention, for example [\"X-API-Key\"]. An Authorization: Bearer header always wins."
         }
       ],
+      "schema": {
+        "APIKEYS_DEFAULT_TTL_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 90,
+          "min": 1,
+          "max": 365,
+          "help": "Days a key issued without an explicit expiry is good for."
+        },
+        "APIKEYS_MAX_TTL_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 365,
+          "min": 1,
+          "max": 365,
+          "help": "The longest life a token may be given, in days. Not below APIKEYS_DEFAULT_TTL_DAYS."
+        },
+        "APIKEYS_ALLOW_NO_EXPIRY": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether a token may be issued that never expires."
+        },
+        "APIKEYS_EXPIRY_NOTICE_DAYS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            30,
+            7
+          ],
+          "help": "Days before a token expires its owner is mailed, once per threshold. Empty mails nothing.",
+          "items": "int"
+        },
+        "APIKEYS_REQUIRED_IDENTITY": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "The sign-in provider an account has to have linked to create a token, such as orcid. Empty lets any account."
+        },
+        "APIKEYS_MAX_ACTIVE_TOKENS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 50,
+          "min": 0,
+          "help": "Tokens one account may hold that are neither revoked nor expired. 0 turns the cap off."
+        },
+        "APIKEYS_PURGE_AFTER_DAYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 90,
+          "min": 1,
+          "help": "Days a revoked or expired token is kept before the purge command removes it."
+        },
+        "APIKEYS_REVOKE_ON": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "password_changed",
+            "account_disabled"
+          ],
+          "help": "What happening to an account revokes its tokens.",
+          "choices": [
+            "password_changed",
+            "account_disabled"
+          ]
+        },
+        "APIKEYS_MAX_LOGIN_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Failed exchanges allowed from one address against one account in a window."
+        },
+        "APIKEYS_LOGIN_WINDOW_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 1,
+          "help": "The window the three budgets are counted over, in seconds."
+        },
+        "APIKEYS_MAX_ACCOUNT_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 20,
+          "min": 0,
+          "help": "Failed exchanges allowed against one account from every address together."
+        },
+        "APIKEYS_MAX_ADDRESS_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 200,
+          "min": 0,
+          "help": "Failed exchanges allowed from one address against every account together."
+        },
+        "APIKEYS_THROTTLE_MAX_KEYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10000,
+          "min": 1,
+          "help": "Counters one worker holds while auth's shared table is missing."
+        },
+        "APIKEYS_MAX_BODY_BYTES": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 8192,
+          "min": 1,
+          "help": "Largest body accepted on the token endpoints, in bytes."
+        },
+        "APIKEYS_PUBLIC_READS_PER_MINUTE": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 0,
+          "max": 100000,
+          "help": "Calls a client without a token may make each minute from one address to the public routes. 0 asks every caller for a token."
+        },
+        "APIKEYS_SCOPES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "The registered scopes this product hands out. Empty offers every one."
+        },
+        "APIKEYS_DEFAULT_SCOPES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "What a token gets when its creator does not choose. Empty grants the offered scopes registered as a default."
+        },
+        "APIKEYS_HEADER_ALIASES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "pattern": "[A-Za-z0-9!#$%&'*+.^_`|~-]+",
+          "help": "Request headers besides Authorization: Bearer that carry the raw token."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -854,6 +1076,27 @@
           "help": "Whether the archive appears in the public menu. A product whose archive is worth keeping and not worth advertising turns this off without uninstalling the feature."
         }
       ],
+      "schema": {
+        "ARCHIVE_PATH": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "archivo",
+          "help": "The word the archive is served under, the one the replaced site's links already use."
+        },
+        "ARCHIVE_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "archive",
+          "help": "The directory the archive was built into, outside the application. Empty means no archive, and its pages answer 404."
+        },
+        "ARCHIVE_NAV": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "Show the archive in the menu",
+          "help": "Turning it off keeps every link into the archive working; it only stops advertising it."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -982,6 +1225,30 @@
           "help": "Whether every sign-in and sign-out is an event. They are most of a busy site's trail."
         }
       ],
+      "schema": {
+        "AUDIT_RETENTION_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 90,
+          "min": 1,
+          "max": 3650,
+          "help": "Days an event is kept."
+        },
+        "AUDIT_PSEUDONYMIZE_AFTER_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 0,
+          "min": 0,
+          "max": 3650,
+          "help": "Days after which an event's address is blurred. 0: never before it is deleted."
+        },
+        "AUDIT_SIGN_INS": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether every sign-in and sign-out is an event."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -1297,6 +1564,146 @@
           "help": "Whether a person may delete their own account from My account. The features that keep something of the account remove it, or keep it without the account, as it goes (the user-deleting signal). A product whose accounts an institution hands out and takes back turns it off, and an administrator deletes them from the accounts screen."
         }
       ],
+      "schema": {
+        "AUTH_NAV_LOGIN": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "Log in link in the header",
+          "help": "The way in at the far right of the public nav. Off suits a site where staff reach the panel by typing the URL."
+        },
+        "AUTH_FOOTER_LOGIN": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": false,
+          "label": "Log in link in the footer",
+          "help": "A quiet way in from the footer, for sites that keep it out of the nav."
+        },
+        "AUTH_LOGIN_LAYOUT": {
+          "type": "template",
+          "bind": "derivation",
+          "default": "",
+          "help": "The shell the sign-in page renders in. Empty means the application shell."
+        },
+        "AUTH_MIGRATION_LEGACY_ROLE": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "admin|staff|user",
+          "help": "The role the migration that introduced roles gives every existing account."
+        },
+        "AUTH_MIGRATION_INACTIVE_ACCOUNTS": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "pending|disabled",
+          "help": "What the migration that split active reads an inactive account as: pending (waiting for its link) or disabled. Empty lets it decide."
+        },
+        "AUTH_LANDING_ENDPOINT": {
+          "type": "endpoint",
+          "bind": "derivation",
+          "default": "public.index",
+          "help": "Where logging in and out sends a reader who asked for no page. An endpoint the product does not have sends them to /."
+        },
+        "AUTH_LOGIN_MAX_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 0,
+          "help": "Failed logins allowed from one address against one account in a window. 0 turns the check off."
+        },
+        "AUTH_LOGIN_MAX_ACCOUNT_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 50,
+          "min": 0,
+          "help": "Failed logins allowed against one account from every address together. 0 turns the check off."
+        },
+        "AUTH_LOGIN_MAX_ADDRESS_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 200,
+          "min": 0,
+          "help": "Failed logins allowed from one address against every account together. 0 turns the check off."
+        },
+        "AUTH_LOGIN_WINDOW_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 900,
+          "min": 1,
+          "help": "The window the three budgets are counted over, in seconds."
+        },
+        "AUTH_PASSWORD_MIN_LENGTH": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 8,
+          "min": 8,
+          "max": 128,
+          "help": "The shortest password accepted when one is set: sign-up, reset, My account and the accounts screen."
+        },
+        "AUTH_PASSWORD_CONFIRM": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether the forms that follow the policy ask for a new password twice."
+        },
+        "AUTH_PASSWORD_BREACH_CHECK": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether a password found in a known data breach is refused, asking Have I Been Pwned's range API."
+        },
+        "AUTH_PASSWORD_BREACH_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://api.pwnedpasswords.com/range/",
+          "pattern": "https?://.+",
+          "help": "The range API the breach check asks."
+        },
+        "AUTH_PASSWORD_BREACH_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 3.0,
+          "min": 0.1,
+          "help": "Seconds the breach check waits before letting the password through."
+        },
+        "AUTH_REAUTH_SECONDS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 900,
+          "min": 1,
+          "help": "Seconds a sign-in counts as recent for what asks for one."
+        },
+        "AUTH_REMEMBER_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 30,
+          "min": 0,
+          "help": "Days a Remember me cookie keeps a browser signed in. 0 takes the box off the login form."
+        },
+        "AUTH_LOGOUT_GET": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether a plain GET of /logout still signs out. auth 2.0 turns it off."
+        },
+        "AUTH_SELF_DELETION": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether a person may delete their own account from My account."
+        },
+        "AUTH_REQUIRE_VERIFIED_EMAIL": {
+          "type": "bool",
+          "bind": "derivation",
+          "help": "Whether an account whose address nobody confirmed is kept out of sign-in. Unset: only when a feature that confirms addresses is installed."
+        },
+        "AUTH_NEW_USER_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password feature:auth create-user gives the new account when --password is left out, read when the command runs."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -1481,6 +1888,40 @@
           "help": "Shared by the web container and the agent; every API call carries it. product:deploy offers a random value for it."
         }
       ],
+      "schema": {
+        "AUTODEPLOY_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "http://__PRODUCT___autodeploy:8080",
+          "pattern": "https?://.+",
+          "help": "Where the web side finds the agent's API, on the product network."
+        },
+        "AUTODEPLOY_SECRET": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "Shared by the web container and the agent; every API call carries it."
+        },
+        "AUTODEPLOY_IMAGE": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The registry image the agent follows, shown while it cannot be reached. Empty means SPLENT_IMAGE."
+        },
+        "AUTODEPLOY_WINDOW": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "\\s*[0-9]{1,2}:[0-9]{2}\\s*-\\s*[0-9]{1,2}:[0-9]{2}\\s*",
+          "help": "Daily UTC span in which a deploy may start, like 02:00-05:00. Empty means any time."
+        },
+        "AUTODEPLOY_INTERVAL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 30,
+          "help": "Seconds between two looks at the registry."
+        }
+      },
       "docker": {
         "services": [
           "splent_feature_autodeploy"
@@ -1686,6 +2127,76 @@
           "help": "The rows that name a file, which verify checks against the disk, as \"<Model>.<path attribute or method>[:<size attribute>]\", for example \"Hubfile.get_full_path:size\". Empty checks nothing."
         }
       ],
+      "schema": {
+        "BACKUP_DESTINATION": {
+          "type": "str",
+          "bind": "deploy",
+          "help": "A directory mounted from another machine, or s3://bucket/prefix."
+        },
+        "BACKUP_AGE_RECIPIENTS": {
+          "type": "list",
+          "bind": "deploy",
+          "pattern": "age1[0-9a-z]+",
+          "help": "The age public keys every backup is encrypted to."
+        },
+        "BACKUP_AGE_IDENTITY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "An age private key, for a restore only."
+        },
+        "BACKUP_PATHS": {
+          "type": "list",
+          "bind": "deploy",
+          "default": [],
+          "help": "The directories archived with the database. Empty means the protected uploads directory."
+        },
+        "BACKUP_RETENTION_DAYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 30,
+          "min": 1,
+          "help": "Days a backup is kept."
+        },
+        "BACKUP_KEEP_MIN": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 7,
+          "min": 1,
+          "help": "Backups kept whatever their age."
+        },
+        "BACKUP_STAGING_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "Where a backup is put together. Empty means the system's temporary directory."
+        },
+        "BACKUP_S3_ENDPOINT": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The S3-compatible endpoint, https://... Empty means AWS."
+        },
+        "BACKUP_S3_REGION": {
+          "type": "str",
+          "bind": "deploy",
+          "default": ""
+        },
+        "BACKUP_S3_ACCESS_KEY_ID": {
+          "type": "secret",
+          "bind": "deploy"
+        },
+        "BACKUP_S3_SECRET_ACCESS_KEY": {
+          "type": "secret",
+          "bind": "deploy"
+        },
+        "BACKUP_VERIFY_FILES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "pattern": "[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*(:[A-Za-z_][A-Za-z0-9_]*)?",
+          "help": "The rows that name a file: <Model>.<path>[:<size>]."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.39.0",
@@ -1783,6 +2294,26 @@
           "help": "The forms whose submissions are checked, by the name of their signal: signup, login, reset, contact, comment and careers. A form left out goes through without an answer, and its widget is not drawn, the comment thread's included. Blank means the sign-up alone. A product without a sign-up names its forms: on the first request the log says which forms named here the product does not have, and when that leaves none, says captcha protects nothing."
         }
       ],
+      "schema": {
+        "CAPTCHA_PROTECTED_FORMS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "signup"
+          ],
+          "label": "Protected forms",
+          "help": "The forms whose submissions are checked, by the name of their signal",
+          "choices": [
+            "signup",
+            "login",
+            "reset",
+            "contact",
+            "comment",
+            "careers"
+          ],
+          "uvl": true
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.36.0",
@@ -1898,6 +2429,7 @@
           "help": "What the widget offers, next to the image, to a visitor who cannot see it. \"audio\" reads a few digits out, in English, typed in the same box, from the same budget. It is the weaker check, since a bot can listen too and speech recognition reads digits well (see the README). \"none\" offers nothing, and shuts out whoever cannot see the image. A word the feature does not know falls back to \"audio\", and is logged."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.35.0",
@@ -2028,6 +2560,15 @@
           "help": ""
         }
       ],
+      "schema": {
+        "CAREERS_MAX_PER_HOUR": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Applications one address may send an hour. 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -2190,6 +2731,42 @@
           "help": "The answers that cost the most one address may have a minute (CT-3): a QR code drawn, and a dataset's Turtle or RDF/XML. Past it, a 429 with Retry-After; what a cache holds is answered whatever the count. 0 for no limit."
         }
       ],
+      "schema": {
+        "CITATION_QR_LOGO": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "An image in the product's static folder for the middle of the QR codes."
+        },
+        "CITATION_QR_CACHE_SECONDS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 86400,
+          "min": 0,
+          "max": 31536000,
+          "help": "How long a browser may keep a QR code, in seconds."
+        },
+        "CITATION_REFERENCES_FILE": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "A TOML file of the hub's own references, from the product's package."
+        },
+        "CITATION_HOME_CARD": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the home page has the Cite us! card."
+        },
+        "CITATION_COSTLY_PER_MINUTE": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 0,
+          "max": 100000,
+          "help": "The QR codes drawn and the RDF answers one address may have a minute (CT-3). 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -2287,6 +2864,19 @@
           "help": ""
         }
       ],
+      "schema": {
+        "TURNSTILE_SITE_KEY": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "1x00000000000000000000AA",
+          "help": "The Turnstile site key. Cloudflare's public test key by default, for development only."
+        },
+        "TURNSTILE_SECRET_KEY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The Turnstile secret key. Empty uses Cloudflare's public test secret, which keeps no bot out."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2406,6 +2996,15 @@
           "help": ""
         }
       ],
+      "schema": {
+        "COMMENTS_MAX_PER_HOUR": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 0,
+          "help": "Comments one address may post an hour. 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2493,6 +3092,15 @@
           "help": "Last-resort source for the marketplace index, tried after the marketplace feature and the local cache. Mirrors splent_feature_marketplace's default so the two agree when installed together; empty disables the URL fallback."
         }
       ],
+      "schema": {
+        "SPLENT_INDEX_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://git.splent.io/splent-io/splent_index/raw/branch/main/index.json",
+          "pattern": "https?://.+",
+          "help": "The published index the configurator reads when neither the marketplace feature nor the local cache has one. Empty reads none."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -2591,6 +3199,22 @@
           "help": "Seconds between two confirmation links sent to the same account, however often a new one is asked for (the resend page, a login with the right password on an account waiting for its link)."
         }
       ],
+      "schema": {
+        "CONFIRM_EMAIL_TOKEN_MAX_AGE": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 86400,
+          "min": 1,
+          "help": "Seconds a confirmation link, or an address change link, works."
+        },
+        "CONFIRM_EMAIL_RESEND_SECONDS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 300,
+          "min": 1,
+          "help": "Seconds between two confirmation links sent to the same account."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -2699,6 +3323,15 @@
           "help": ""
         }
       ],
+      "schema": {
+        "CONTACT_MAX_PER_HOUR": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Messages one address may send an hour. 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -2939,6 +3572,7 @@
           "help": "The zone staff type release dates in. Getting this wrong publishes material an hour early twice a year."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -3073,6 +3707,37 @@
           "help": "Whether the reviewers are mailed when something new waits for them. The owner is mailed every decision either way, when the product has mail."
         }
       ],
+      "schema": {
+        "CURATION_TRUSTED_ACCOUNTS": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "published",
+          "help": "Which accounts publish without review on a curated hub: none, those with a published dataset, or those carried over from an older site with one (D4).",
+          "choices": [
+            "none",
+            "published",
+            "carried_over"
+          ]
+        },
+        "CURATION_REVIEWER_ROLES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "admin"
+          ],
+          "help": "Roles of the accounts that review publications and withdrawals.",
+          "choices": [
+            "admin",
+            "staff"
+          ]
+        },
+        "CURATION_NOTIFY_REVIEWERS": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the reviewers are mailed when something new waits for them."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -3396,6 +4061,197 @@
           "help": "orcid.org's public API: whether an ORCID iD a dataset credits exists is asked there once the credit is saved, in the background, and the edit form warns about one it does not know; a credit is never refused for it (DL-5). Empty asks nothing, for a deployment that cannot reach it."
         }
       ],
+      "schema": {
+        "DATASET_CREATE_IN_BACKGROUND_FROM": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 1,
+          "help": "Files from which the upload form creates a dataset in the background, showing its progress, instead of in the request."
+        },
+        "DATASET_PUBLISHER_NAME": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "Who publishes the datasets, in their metadata, mails and messages. Empty uses SITE_NAME."
+        },
+        "DATASET_CATALOG_URL": {
+          "type": "url",
+          "bind": "derivation",
+          "default": "",
+          "help": "Address of the catalog the metadata names. Empty uses the site's own."
+        },
+        "DATASET_QR_LOGO": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "pattern": "[^/.][^:]*\\.(png|jpe?g|gif|webp)",
+          "help": "PNG, JPG, GIF or WebP image in the product's static folder drawn in the middle of the PNG and JPG QR codes. Empty draws none."
+        },
+        "DATASET_LICENSE": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "CC-BY-4.0",
+          "help": "License every dataset is published under, as an SPDX identifier.",
+          "choices": [
+            "CC-BY-4.0",
+            "CC-BY-SA-4.0",
+            "CC0-1.0"
+          ]
+        },
+        "DATASET_HOME_ORDER": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "newest",
+          "help": "Datasets the home page puts first: the newest, those with the most items, or the best rated (rating).",
+          "choices": [
+            "newest",
+            "items",
+            "rating"
+          ],
+          "uvl": true
+        },
+        "DATASET_PUBLICATION_PROVIDER": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "pattern": "[a-z][a-z0-9_]{0,31}",
+          "help": "Provider a publication goes through when the request names none (zenodo, local_publication). Empty: the only one installed."
+        },
+        "DATASET_PUBLISH_WAIT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 100,
+          "min": 0,
+          "max": 3600,
+          "help": "Seconds a request that publishes waits for the record before it answers that it is still under way (D5). Under the worker's and the proxy's timeouts."
+        },
+        "DATASET_PUBLISH_MAX_IN_FLIGHT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 3,
+          "min": 0,
+          "max": 100,
+          "help": "Publications of one account under way at once (429 past it). 0 for no limit."
+        },
+        "DATASET_DEPOSIT_CONTENT": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "sources",
+          "help": "What a deposit carries: the dataset's files, or also what is derived from them (PB-7).",
+          "choices": [
+            "sources",
+            "sources_and_derived"
+          ]
+        },
+        "DATASET_PUBLISH_POLICY": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "open",
+          "help": "Who publishes (PB-8): any owner, an owner with a confirmed address, or that and a reviewer's approval for the accounts it does not trust (curated needs curation).",
+          "choices": [
+            "open",
+            "verified",
+            "curated"
+          ],
+          "uvl": true
+        },
+        "DATASET_PUBLISH_PAUSED": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": false,
+          "help": "Hold every publication (a cutover): the web sends it to review, API v1 answers 423 publication_paused."
+        },
+        "DATASET_PUBLISH_PAUSED_RETRY_AFTER": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 3600,
+          "min": 1,
+          "max": 604800,
+          "help": "Seconds the Retry-After of a paused publication says."
+        },
+        "DATASET_DESCRIPTION_ALLOWED_TAGS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "p",
+            "br",
+            "hr",
+            "h4",
+            "h5",
+            "h6",
+            "blockquote",
+            "pre",
+            "ul",
+            "ol",
+            "li",
+            "table",
+            "thead",
+            "tbody",
+            "tr",
+            "th",
+            "td",
+            "a",
+            "strong",
+            "em",
+            "b",
+            "i",
+            "u",
+            "s",
+            "del",
+            "code"
+          ],
+          "help": "The elements a dataset's description keeps, Markdown or inherited HTML (DS-1). Empty keeps the default.",
+          "choices": [
+            "p",
+            "br",
+            "hr",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "blockquote",
+            "pre",
+            "ul",
+            "ol",
+            "li",
+            "dl",
+            "dt",
+            "dd",
+            "table",
+            "thead",
+            "tbody",
+            "tr",
+            "th",
+            "td",
+            "a",
+            "strong",
+            "em",
+            "b",
+            "i",
+            "u",
+            "s",
+            "del",
+            "ins",
+            "sub",
+            "sup",
+            "mark",
+            "small",
+            "abbr",
+            "code",
+            "kbd",
+            "img"
+          ]
+        },
+        "DATASET_ORCID_CHECK_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://pub.orcid.org/v3.0",
+          "help": "orcid.org's public API, asked in the background whether a credited ORCID iD exists (DL-5). Empty asks nothing."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -3528,6 +4384,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.43.0",
@@ -3653,6 +4510,24 @@
           "help": "Offers an account makes in a day, whether or not they reach an account; one more is refused (429 in API v1). 0 for no limit."
         }
       ],
+      "schema": {
+        "DATASET_TRANSFER_EXPIRY_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 14,
+          "min": 1,
+          "max": 365,
+          "help": "Days an offer of a dataset waits for its answer before it lapses (DL-17)."
+        },
+        "DATASET_TRANSFER_MAX_OFFERS_PER_DAY": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 10,
+          "min": 0,
+          "max": 1000,
+          "help": "Offers an account makes in a day, whether or not they reach an account (429 past it). 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.46.0",
@@ -3759,6 +4634,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": {
         "refines": "splent_feature_events",
@@ -3929,6 +4805,7 @@
           "help": "Main-nav label for the archive page. Empty keeps the default \"Editions\"."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": {
         "refines": "splent_feature_events",
@@ -4047,6 +4924,43 @@
           "help": "Who the app signs in as on a node with security on, together with ELASTICSEARCH_PASSWORD (a secret, so asked for in docker/.env.prod.example rather than declared here). \"elastic\" is the user the production node creates from that password."
         }
       ],
+      "schema": {
+        "ELASTICSEARCH_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "http://localhost:9200",
+          "pattern": "https?://.+",
+          "help": "The search node. The feature's docker/.env points it at its own service."
+        },
+        "ELASTICSEARCH_ENABLED": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": true,
+          "help": "Kill switch. Off, every operation degrades at once without opening a connection."
+        },
+        "ELASTICSEARCH_INDEX_PREFIX": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "__PRODUCT__",
+          "help": "The namespace of this product's indices on the node. Empty or __PRODUCT__ is the running product's name."
+        },
+        "ELASTICSEARCH_USERNAME": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "elastic",
+          "help": "Who the app signs in as on a node with security on, with ELASTICSEARCH_PASSWORD."
+        },
+        "ELASTICSEARCH_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password of ELASTICSEARCH_USERNAME. Empty on a node without security."
+        },
+        "ELASTICSEARCH_API_KEY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "An API key of a cluster this feature does not run. It wins over the user and the password."
+        }
+      },
       "docker": {
         "services": [
           "splent_feature_elasticsearch"
@@ -4202,6 +5116,7 @@
           "help": "How many upcoming events the homepage section shows. Zero hides the section. Also admin-editable in the settings panel, which wins."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -4334,6 +5249,14 @@
           "help": "The header's search box, which asks /search as the reader types. A product whose header has the catalog's search (splent_feature_search), which finds the datasets through the source explore registers, turns it off."
         }
       ],
+      "schema": {
+        "EXPLORE_HEADER_SEARCH": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the header carries explore's search box."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -4483,6 +5406,22 @@
           "help": ""
         }
       ],
+      "schema": {
+        "FACTLABEL_ANALYSIS_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 10,
+          "help": "Seconds one model's analysis may take before it is recorded as too slow to analyse."
+        },
+        "FACTLABEL_ANALYSIS_MEMORY_MB": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 1536,
+          "min": 128,
+          "help": "Megabytes one model's analysis may use before it is recorded as too large to analyse."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -4576,6 +5515,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -4694,6 +5634,25 @@
           "help": "What the sign-in asks GitHub for. user:email lets GitHub say which of the person's addresses it verified; without it every new account asks for an address, which then has to be confirmed by mail."
         }
       ],
+      "schema": {
+        "GITHUB_CLIENT_ID": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The client ID of the OAuth app registered at https://github.com/settings/developers."
+        },
+        "GITHUB_CLIENT_SECRET": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The client secret of that OAuth app."
+        },
+        "GITHUB_SCOPE": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "user:email",
+          "help": "What the sign-in asks GitHub for."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -4822,6 +5781,37 @@
           "help": "The repository of the hub's source code. The footer links it, and the sidebar links the release the site runs to its notes there."
         }
       ],
+      "schema": {
+        "HUB_SHELL_LOGO_COMPACT": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "label": "Compact logo",
+          "help": "The small logo of a phone's header, a path inside the product's static folder, like media/logos/icon.png. Empty draws the site's name."
+        },
+        "HUB_SHELL_FOOTER_YEAR": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "pattern": "[0-9]{4}(-[0-9]{4})?",
+          "label": "Copyright year",
+          "help": "The year of the footer's copyright, or a span of years, as in 2025 or 2019-2025. Empty draws none."
+        },
+        "HUB_SHELL_FOOTER_CREDITS": {
+          "type": "text",
+          "bind": "derivation",
+          "default": "",
+          "label": "Footer credits",
+          "help": "Who the footer credits, after the year: the organisations behind the hub. Per language as es:...|en:... if it differs."
+        },
+        "HUB_SHELL_REPOSITORY_URL": {
+          "type": "url",
+          "bind": "derivation",
+          "default": "",
+          "label": "Source repository",
+          "help": "The repository of the hub's source code. The footer links it, and the sidebar links the release the site runs to its notes there (GitHub, GitLab, or a Forgejo or Gitea). Empty links neither."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.46.0",
@@ -5074,6 +6064,95 @@
           "help": "Whether the upload zone imports files from a GitHub repository. False leaves out its part of the zone and its routes."
         }
       ],
+      "schema": {
+        "HUBFILE_TASKS_MODE": {
+          "type": "enum",
+          "bind": "deploy",
+          "default": "",
+          "help": "sync processes the files right away, in the caller. Any other value leaves it to TASKS_MODE.",
+          "choices": [
+            "",
+            "thread",
+            "rq",
+            "sync"
+          ]
+        },
+        "HUBFILE_STORAGE_ROOT": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "Where the files are kept. Empty is the hubfile folder of PROTECTED_UPLOADS_DIR."
+        },
+        "HUBFILE_STORAGE_BACKEND": {
+          "type": "enum",
+          "bind": "deploy",
+          "default": "local",
+          "help": "The store that holds the files.",
+          "choices": [
+            "local"
+          ]
+        },
+        "HUBFILE_UPLOAD_EXPIRY_HOURS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 24,
+          "min": 1,
+          "help": "Hours an upload under way, and any other temporary, lasts before it is swept."
+        },
+        "HUBFILE_FILE_EXTENSIONS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "pattern": "\\*|\\.?[A-Za-z0-9][A-Za-z0-9._-]*",
+          "help": "Extensions of the generic file type, [\"*\"] for any file. Empty takes none.",
+          "uvl": true
+        },
+        "HUBFILE_FILE_MAX_SIZE": {
+          "type": "size",
+          "bind": "derivation",
+          "default": 20971520,
+          "help": "Largest file of the generic type, as 20M, 1G or a number of bytes. 0 means no limit."
+        },
+        "HUBFILE_UNPACK_ARCHIVES": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether an uploaded ZIP is unpacked into its files. False keeps it as a file of the type that takes it."
+        },
+        "HUBFILE_ZIP_MAX_SIZE": {
+          "type": "size",
+          "bind": "derivation",
+          "default": 104857600,
+          "help": "Largest ZIP an upload takes, before it unpacks. 0 means no limit."
+        },
+        "HUBFILE_MAX_UNZIPPED_BYTES": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 536870912,
+          "min": 1,
+          "help": "Most bytes the ZIPs of one upload may unpack to."
+        },
+        "HUBFILE_MAX_FILES": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 20000,
+          "min": 1,
+          "help": "Most files the ZIPs of one upload may hold."
+        },
+        "HUBFILE_MAX_ZIP_RATIO": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 200,
+          "min": 1,
+          "help": "Most a file of more than 1 MiB may grow from its compressed size."
+        },
+        "HUBFILE_GITHUB_IMPORT": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the upload zone imports files from GitHub. False leaves out its part of the zone and its routes."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -5148,6 +6227,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.49.0",
@@ -5286,6 +6366,28 @@
           "help": "Seconds to wait for a provider on every request of the sign-in (the token, who signed in) before telling the person it could not be reached."
         }
       ],
+      "schema": {
+        "EXTERNAL_LOGIN_PASSWORD_HINT": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "After a wrong password, name the providers the account signs in with."
+        },
+        "OAUTH_REDIRECT_BASE_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "https?://.+",
+          "help": "The address people reach the site at, which every provider's callback is built on. Empty builds it from the request."
+        },
+        "OAUTH_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 10.0,
+          "min": 0.1,
+          "help": "Seconds to wait for a provider on every request of the sign-in."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -5380,6 +6482,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -5524,6 +6627,21 @@
           "help": "Endpoints such an account may still open, besides legal's own pages and the ones the features keep open themselves (register_gate_exemption): a page where it deletes its account or exports its data, say."
         }
       ],
+      "schema": {
+        "LEGAL_ACCEPTANCE_GATE": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether an account with a required text to accept is sent to /legal/accept before any other page."
+        },
+        "LEGAL_GATE_OPEN_ENDPOINTS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "pattern": "[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*",
+          "help": "Endpoints (blueprint.view) such an account may still open."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -5599,6 +6717,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -5775,6 +6894,73 @@
           "help": "Days a mail that was sent, or given up on, stays in the outbox before splent feature:mail purge deletes it. The ones still on their way stay."
         }
       ],
+      "schema": {
+        "MAIL_HOST": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "localhost",
+          "help": "The SMTP server mail goes through."
+        },
+        "MAIL_PORT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 1025,
+          "min": 1,
+          "max": 65535,
+          "help": "Its port: 587 with STARTTLS, 465 with TLS from the start."
+        },
+        "MAIL_USE_TLS": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": false,
+          "help": "STARTTLS on a plain connection, with the server's certificate checked."
+        },
+        "MAIL_USE_SSL": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": false,
+          "help": "TLS from the first byte, with the server's certificate checked. Not with MAIL_USE_TLS."
+        },
+        "MAIL_TLS_VERIFY": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": true,
+          "help": "Whether the server's certificate and name are checked. Off only in development with MailHog."
+        },
+        "MAIL_USERNAME": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The account the app signs in to the server with. Empty sends without signing in."
+        },
+        "MAIL_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password of MAIL_USERNAME on the server."
+        },
+        "MAIL_FROM": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "no-reply@localhost",
+          "pattern": ".+@.+",
+          "help": "The address a recipient sees and may reply to."
+        },
+        "MAIL_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 1,
+          "max": 300,
+          "help": "Seconds each exchange with the server may take."
+        },
+        "MAIL_OUTBOX_KEEP_DAYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 30,
+          "min": 1,
+          "help": "Days a mail sent or given up on stays in the outbox."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -5851,6 +7037,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": {
         "services": [
           "splent_feature_mailhog"
@@ -5985,6 +7172,52 @@
           "help": "The address line under the map. Empty shows none."
         }
       ],
+      "schema": {
+        "MAP_PROVIDER": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "google",
+          "help": "Which embed the map renders. Google needs only the place; OpenStreetMap needs latitude and longitude.",
+          "choices": [
+            "google",
+            "openstreetmap"
+          ]
+        },
+        "MAP_QUERY": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "help": "The place as the Google search understands it, such as an organisation name and city."
+        },
+        "MAP_LAT": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "pattern": "-?[0-9]{1,2}(\\.[0-9]+)?",
+          "help": "Latitude in decimal degrees, for the OpenStreetMap embed."
+        },
+        "MAP_LNG": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "pattern": "-?[0-9]{1,3}(\\.[0-9]+)?",
+          "help": "Longitude in decimal degrees, for the OpenStreetMap embed."
+        },
+        "MAP_ZOOM": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 16,
+          "min": 0,
+          "max": 21,
+          "help": "Map zoom level. 16 shows a neighbourhood."
+        },
+        "MAP_ADDRESS": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "help": "The address line shown under the map. Empty shows none."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.21.0",
@@ -6091,6 +7324,29 @@
           "help": "The forge the features live on, as the CLI's SPLENT_FORGE_HOST. It names a feature's Source and the registry the publishing page links to."
         }
       ],
+      "schema": {
+        "SPLENT_INDEX_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://git.splent.io/splent-io/splent_index/raw/branch/main/index.json",
+          "pattern": "https?://.+",
+          "help": "The published index this marketplace browses. A fork or a private line points it at its own."
+        },
+        "SPLENT_INDEX_TTL_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 0,
+          "help": "Seconds a fetched index is served from memory before it is fetched again."
+        },
+        "SPLENT_FORGE_HOST": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "git.splent.io",
+          "pattern": "[A-Za-z0-9.:-]+",
+          "help": "The forge the features live on, as the CLI's SPLENT_FORGE_HOST. It names a feature's Source and the registry the publishing page links to."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -6274,6 +7530,78 @@
           "help": "Internal redirect prefix for handing a protected file to nginx instead of streaming it through Python. Empty means stream it, which is correct without a proxy in front."
         }
       ],
+      "schema": {
+        "MEDIA_PUBLIC_GALLERY": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "Public gallery",
+          "help": "The gallery page at /media, browsable by anyone. Off answers 404 so visitors cannot enumerate the library."
+        },
+        "MEDIA_NAV_LABEL": {
+          "type": "text",
+          "bind": "derivation",
+          "default": "",
+          "help": "Main-nav label for the gallery page. Empty keeps it out of the nav."
+        },
+        "MEDIA_HOME_COUNT": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 0,
+          "min": 0,
+          "label": "Photos on the homepage",
+          "help": "How many of the latest public photos the homepage shows. Zero hides the section."
+        },
+        "MEDIA_GALLERY_VIEW": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "grid",
+          "label": "Default gallery view",
+          "choices": [
+            "grid",
+            "mosaic"
+          ]
+        },
+        "MEDIA_GALLERY_PAGE_SIZE": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 48,
+          "min": 1,
+          "label": "Photos per scroll page"
+        },
+        "MEDIA_SLIDESHOW_SECONDS": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 4,
+          "min": 1,
+          "label": "Slideshow interval (seconds)"
+        },
+        "MEDIA_UPLOAD_IN_GALLERY": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "New uploads go to the gallery"
+        },
+        "MEDIA_MAX_UPLOAD_SIZE": {
+          "type": "size",
+          "bind": "deploy",
+          "default": 104857600,
+          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit."
+        },
+        "PROTECTED_UPLOADS_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "Where files that are not public live. Empty means the framework's default."
+        },
+        "PROTECTED_FILES_ACCEL_PREFIX": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "/.+",
+          "help": "Internal nginx prefix for X-Accel-Redirect. Empty streams the file through Python."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -6363,6 +7691,15 @@
           "help": ""
         }
       ],
+      "schema": {
+        "SPLENT_TRUSTED_PROXIES": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 1,
+          "min": 0,
+          "help": "The proxies the app trusts for X-Forwarded-*: 1, nginx, whether nginx is the edge or sits behind a TLS terminator."
+        }
+      },
       "docker": {
         "services": [
           "splent_feature_nginx"
@@ -6599,6 +7936,146 @@
           "help": "Where the processes of a container agree on what was alerted. Empty means a directory in the system's temporary directory."
         }
       ],
+      "schema": {
+        "OBSERVABILITY_BACKEND": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "none",
+          "help": "Where the errors go.",
+          "choices": [
+            "glitchtip",
+            "sentry",
+            "email",
+            "none"
+          ],
+          "uvl": true
+        },
+        "OBSERVABILITY_DSN": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The DSN of the GlitchTip or Sentry project."
+        },
+        "OBSERVABILITY_ENVIRONMENT": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "[A-Za-z0-9_.-]{1,64}",
+          "help": "The environment the reports are filed under. Empty: the app's profile."
+        },
+        "OBSERVABILITY_RELEASE": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "[^\\s/]{1,200}",
+          "help": "The release the reports are filed under. Empty: <product>@<version>."
+        },
+        "OBSERVABILITY_SAMPLE_RATE": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 1.0,
+          "min": 0,
+          "max": 1,
+          "help": "The share of errors sent."
+        },
+        "OBSERVABILITY_TRACES_SAMPLE_RATE": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 0.0,
+          "min": 0,
+          "max": 1,
+          "help": "The share of requests traced."
+        },
+        "OBSERVABILITY_ALERT_CHANNELS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "Who is told when something breaks.",
+          "choices": [
+            "email",
+            "matrix",
+            "telegram"
+          ],
+          "uvl": true
+        },
+        "OBSERVABILITY_ALERT_ON": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "errors",
+            "readiness",
+            "degraded"
+          ],
+          "help": "What is alerted on.",
+          "choices": [
+            "errors",
+            "readiness",
+            "degraded"
+          ]
+        },
+        "OBSERVABILITY_ALERT_DEDUP_MINUTES": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 1,
+          "max": 10080,
+          "help": "Minutes the same alert is not sent again."
+        },
+        "OBSERVABILITY_READINESS_GRACE_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 0,
+          "max": 3600,
+          "help": "Seconds a readiness check fails before it is alerted on."
+        },
+        "OBSERVABILITY_EMAIL_TO": {
+          "type": "list",
+          "bind": "deploy",
+          "default": [],
+          "pattern": "[^@\\s]+@[^@\\s]+",
+          "help": "The addresses of the email backend and channel."
+        },
+        "OBSERVABILITY_MATRIX_HOMESERVER": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "",
+          "help": "The Matrix homeserver, https://matrix.example.org."
+        },
+        "OBSERVABILITY_MATRIX_ROOM_ID": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The room the alerts go to, !id:server."
+        },
+        "OBSERVABILITY_MATRIX_TOKEN": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The access token of the account that posts the alerts."
+        },
+        "OBSERVABILITY_TELEGRAM_BOT_TOKEN": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The token of the bot that posts the alerts."
+        },
+        "OBSERVABILITY_TELEGRAM_CHAT_ID": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The chat the alerts go to."
+        },
+        "OBSERVABILITY_HTTP_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 1,
+          "max": 60,
+          "help": "Seconds a Matrix or Telegram request may take."
+        },
+        "OBSERVABILITY_STATE_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "Where the processes agree on what was alerted. Empty: the temporary directory."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.42.0",
@@ -6731,6 +8208,32 @@
           "help": "What the sign-in asks ORCID for. /authenticate gives the iD and the name, which is all a sign-in needs; a product that reads or writes records on ORCID asks for more, and registers the application for it."
         }
       ],
+      "schema": {
+        "ORCID_CLIENT_ID": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The client ID of the application registered at https://orcid.org/developer-tools."
+        },
+        "ORCID_CLIENT_SECRET": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The client secret of that application."
+        },
+        "ORCID_BASE_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://orcid.org",
+          "pattern": "https?://.+",
+          "help": "The ORCID the application is registered with: https://orcid.org, or https://sandbox.orcid.org."
+        },
+        "ORCID_SCOPE": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "/authenticate",
+          "help": "What the sign-in asks ORCID for."
+        }
+      },
       "docker": null,
       "refinement": {
         "refines": "splent_feature_profile",
@@ -6841,6 +8344,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -6913,6 +8417,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": {
         "services": [
           "splent_feature_phpmyadmin"
@@ -7079,6 +8584,7 @@
           "help": "Label of the feature's entry in the public main navigation. A product may prefer \"News\" or a translated word; pair it with POST_INDEX_PATH."
         }
       ],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -7181,6 +8687,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -7282,6 +8789,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -7376,6 +8884,20 @@
           "help": "The home page's title, in the browser tab and in the heading a shell draws for the page. Empty keeps the site's name and tagline (SITE_NAME and SITE_TAGLINE, or what the Appearance panel says), as before the setting."
         }
       ],
+      "schema": {
+        "PUBLIC_SIDEBAR_HOME_LINK": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "The Home entry at the top of the product sidebar. Deprecated: hide home in [tool.splent.layout.menu] instead."
+        },
+        "PUBLIC_HOME_TITLE": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "The home page's title. Empty keeps the site's name and tagline."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -7489,6 +9011,28 @@
           "help": "How many votes a dataset needs to stand in the best and the worst rated panels, so one vote does not make a ranking (DC-9)."
         }
       ],
+      "schema": {
+        "RATING_ALLOW_DISLIKE": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether readers may dislike a dataset."
+        },
+        "RATING_WORST_RATED_PANEL": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether statistics' dashboard shows the worst rated datasets."
+        },
+        "RATING_PANEL_MIN_VOTES": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 3,
+          "min": 1,
+          "max": 1000,
+          "help": "Votes a dataset needs to stand in the best and worst rated panels."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -7582,6 +9126,19 @@
           "help": ""
         }
       ],
+      "schema": {
+        "RECAPTCHA_SITE_KEY": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+          "help": "The reCAPTCHA v2 site key. Google's public test key by default, which every answer passes."
+        },
+        "RECAPTCHA_SECRET_KEY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The reCAPTCHA v2 secret key. Empty uses Google's public test secret, which every answer passes."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -7672,6 +9229,41 @@
           "help": "Logical database of caches, which may be flushed at any time (REDIS_CACHE_URL)."
         }
       ],
+      "schema": {
+        "REDIS_URL": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "redis://localhost:6379",
+          "pattern": "(redis|rediss|unix)://.+",
+          "help": "How the app reaches the server. The feature's docker/.env points it at its own; REDIS_PASSWORD goes into it unless it names credentials."
+        },
+        "REDIS_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password of the server this feature runs. Empty in development."
+        },
+        "REDIS_SESSION_DB": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 0,
+          "min": 0,
+          "help": "Logical database of the sessions."
+        },
+        "REDIS_TASKS_DB": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 1,
+          "min": 0,
+          "help": "Logical database of background tasks and their queue."
+        },
+        "REDIS_CACHE_DB": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 2,
+          "min": 0,
+          "help": "Logical database of caches, which may be flushed at any time."
+        }
+      },
       "docker": {
         "services": [
           "splent_feature_redis"
@@ -7779,6 +9371,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": {
         "refines": "splent_feature_projects",
@@ -7912,6 +9505,15 @@
           "help": "Seconds a reset link works. Each link works once whatever this says, and following one spends the account's other reset links."
         }
       ],
+      "schema": {
+        "RESET_TOKEN_MAX_AGE": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 3600,
+          "min": 1,
+          "help": "Seconds a reset link works."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": null,
@@ -8057,6 +9659,14 @@
           "help": "Whether the feature serves its own page and box. A hub whose explore draws the search takes this feature as its engine only."
         }
       ],
+      "schema": {
+        "SEARCH_PAGE": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the feature serves its own search page and box. Off when another feature draws the search, as explore does in a hub."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -8151,6 +9761,35 @@
           "help": "Least seconds between two sweeps for expired sessions, shared by every worker using the directory, 0 to sweep only when the store is over its threshold."
         }
       ],
+      "schema": {
+        "SESSION_FILE_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "/tmp/flask_sessions",
+          "help": "Where session files are written. A path on a volume keeps sessions across a recreated container."
+        },
+        "SESSION_FILE_THRESHOLD": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 100000,
+          "min": 0,
+          "help": "Sessions kept before the ones closest to expiry are evicted, 0 for no limit."
+        },
+        "SESSION_FILE_ANONYMOUS_LIFETIME": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 86400,
+          "min": 0,
+          "help": "Seconds a session nobody signed in to is kept, 0 for the same as a member's."
+        },
+        "SESSION_FILE_CLEANUP_INTERVAL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 3600,
+          "min": 0,
+          "help": "Least seconds between two sweeps for expired sessions, 0 to sweep only when the store is full."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.1.1",
@@ -8221,6 +9860,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.1.1",
@@ -8301,6 +9941,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -8400,6 +10041,15 @@
           "help": ""
         }
       ],
+      "schema": {
+        "SIGNUP_MAX_PER_HOUR": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 200,
+          "min": 0,
+          "help": "Sign-ups one address may make an hour. 0 for no limit."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -8469,6 +10119,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -8536,6 +10187,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -8602,6 +10254,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -8677,6 +10330,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -8741,6 +10395,7 @@
         "routes": false
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.15.0",
@@ -8837,6 +10492,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -9047,6 +10703,88 @@
           "help": ""
         }
       ],
+      "schema": {
+        "UVLHUB_API_KEY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The marketplace's one UVLHub key, which every publication spends. Masked wherever a value is shown."
+        },
+        "UVLHUB_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://www.uvlhub.io",
+          "pattern": "https?://.+",
+          "help": "The UVLHub instance the marketplace relays publications to."
+        },
+        "SPL_REGISTRY_PUBLISHING_ENABLED": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": false,
+          "help": "Whether publishing is armed. Off, every read still works and publishing answers 503."
+        },
+        "SPL_REGISTRY_VERIFY_PUBLISHED": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether a release is downloaded back from UVLHub after publishing and compared with what was sent."
+        },
+        "SPL_REGISTRY_GATE_TIMEOUT_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 1,
+          "help": "Seconds a publication waits for the gate that serialises the quota window."
+        },
+        "SPL_REGISTRY_UVLHUB_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 1,
+          "help": "Seconds to wait on any single UVLHub call."
+        },
+        "SPL_REGISTRY_UVLHUB_PUBLISH_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 600,
+          "min": 1,
+          "help": "Seconds to wait on the two UVLHub calls that mint a DOI."
+        },
+        "SPL_REGISTRY_QUOTA_WINDOW_HOURS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 24,
+          "min": 1,
+          "help": "Hours of the rolling window every quota is counted over."
+        },
+        "SPL_REGISTRY_MAX_RELEASES_PER_USER": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 0,
+          "help": "Releases one developer may publish in the window."
+        },
+        "SPL_REGISTRY_MAX_RELEASES_PER_SPL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Releases one product line may receive in the window."
+        },
+        "SPL_REGISTRY_MAX_RELEASES_TOTAL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 100,
+          "min": 0,
+          "help": "Releases the whole marketplace may publish in the window, the ceiling on its one UVLHub key."
+        },
+        "SPL_REGISTRY_MAX_SPLS_PER_USER": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Product lines one developer may own."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.14.0",
@@ -9164,6 +10902,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -9280,6 +11019,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.21.1",
@@ -9404,6 +11144,20 @@
           "help": "What a member's card on /team shows for the member's address: false the word \"Email\", which keeps the card's row of links short, true the address itself."
         }
       ],
+      "schema": {
+        "TEAM_SHOW_EMPTY_ROLES": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether /team also lists the roles with no published member."
+        },
+        "TEAM_CARD_EMAIL_ADDRESS": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether a member's card shows the address itself instead of the word Email."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -9560,6 +11314,65 @@
           "help": "Where the automatic breadcrumb trail appears when the Appearance panel says nothing: deep shows it only on pages two levels down or more, all on every page except the home, off never."
         }
       ],
+      "schema": {
+        "SITE_NAME": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Site name",
+          "help": "What the site calls itself in its header, the browser tab and the footer. Empty falls back to the package name."
+        },
+        "SITE_TAGLINE": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Tagline",
+          "help": "The line under the site's name."
+        },
+        "SITE_BRAND_MODE": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "both",
+          "label": "Header brand",
+          "choices": [
+            "both",
+            "logo",
+            "text"
+          ]
+        },
+        "SITE_LOGO_SIZE": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 40,
+          "min": 16,
+          "max": 200,
+          "label": "Logo height (px)"
+        },
+        "SITE_LOGO": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Logo",
+          "help": "A path inside the product's static folder, like media/logos/logo.svg. Empty draws no logo."
+        },
+        "THEME_TOKENS": {
+          "type": "map",
+          "bind": "derivation",
+          "default": {},
+          "help": "The palette and fonts over the theme's defaults, token name to CSS value. A token the theme does not have stops the boot."
+        },
+        "SITE_BREADCRUMBS": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "deep",
+          "label": "Breadcrumbs",
+          "choices": [
+            "deep",
+            "all",
+            "off"
+          ]
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -9666,6 +11479,7 @@
         "routes": true
       },
       "config": [],
+      "schema": {},
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
@@ -9879,6 +11693,91 @@
           "help": ""
         }
       ],
+      "schema": {
+        "FLAMAPY_IDE_ORIGINS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "https://ide.flamapy.org"
+          ],
+          "pattern": "https?://[A-Za-z0-9.-]+(:[0-9]+)?/?",
+          "help": "Sites of flamapyIDE that reach the hub with the user's session. Exact origins, never a pattern."
+        },
+        "FLAMAPY_IDE_URL": {
+          "type": "url",
+          "bind": "derivation",
+          "default": "https://ide.flamapy.org",
+          "help": "The flamapyIDE a model opens in. Empty draws no link."
+        },
+        "UVL_EXTENSIONS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            ".uvl"
+          ],
+          "pattern": "\\.?[A-Za-z0-9][A-Za-z0-9._-]*",
+          "help": "Extensions of a UVL model, whatever their case."
+        },
+        "UVL_MAX_SIZE": {
+          "type": "size",
+          "bind": "derivation",
+          "default": 10485760,
+          "help": "Largest UVL model the hub takes, as 10M, 1G or a number of bytes. 0 means no limit."
+        },
+        "UVL_DERIVED_FORMATS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "glencoe",
+            "dimacs",
+            "splot"
+          ],
+          "help": "Formats every model is transformed into.",
+          "choices": [
+            "glencoe",
+            "dimacs",
+            "splot"
+          ]
+        },
+        "UVL_IMPORT_ALLOWED_HOSTS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "ide.flamapy.org",
+            "raw.githubusercontent.com"
+          ],
+          "pattern": "[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*\\.?",
+          "help": "Host names a model may be imported from by URL, each by its exact name."
+        },
+        "UVL_IMPORT_MAX_SIZE": {
+          "type": "size",
+          "bind": "derivation",
+          "default": 10485760,
+          "help": "Most an imported model may have, as 10M or a number of bytes. 0 keeps the default: an import always has a cap."
+        },
+        "UVL_IMPORT_TIMEOUT": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 15,
+          "min": 1,
+          "max": 300,
+          "help": "Seconds the fetch of an imported model may take in all."
+        },
+        "UVL_TRANSFORM_TIMEOUT": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 10,
+          "help": "Seconds the derived formats of one model may take before they are left unmade."
+        },
+        "UVL_TRANSFORM_MEMORY_MB": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 1536,
+          "min": 128,
+          "help": "Megabytes making the derived formats of one model may use before they are left unmade."
+        }
+      },
       "docker": null,
       "refinement": {
         "refines": "splent_feature_hubfile",
@@ -9983,6 +11882,14 @@
           "help": ""
         }
       ],
+      "schema": {
+        "WP_IMPORT_BASE_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "",
+          "help": "The WordPress site an import reads when no --base-url is given. Empty asks for --base-url or --file."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.19.0",
@@ -10132,6 +12039,76 @@
           "help": "open, or closed for records whose files only their owner sees on Zenodo."
         }
       ],
+      "schema": {
+        "ZENODO_ACCESS_TOKEN": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "A personal access token with the deposit:write and deposit:actions scopes."
+        },
+        "ZENODO_API_URL": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The deposition API. Empty: zenodo.org in production, the sandbox anywhere else."
+        },
+        "ZENODO_ALLOW_PRODUCTION": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": false,
+          "help": "Whether calls to zenodo.org are allowed, in production too."
+        },
+        "ZENODO_CONNECT_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 5.0,
+          "min": 0.1,
+          "help": "Seconds to wait for Zenodo to accept a connection."
+        },
+        "ZENODO_READ_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 30.0,
+          "min": 0.1,
+          "help": "Seconds to wait for Zenodo's answer to any call but the upload."
+        },
+        "ZENODO_UPLOAD_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 90.0,
+          "min": 0.1,
+          "help": "Seconds to wait for Zenodo's answer once the ZIP is sent."
+        },
+        "ZENODO_MAX_RETRIES": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 2,
+          "min": 0,
+          "help": "Times a read, an update or a delete is sent again after a failed connection or a 429, 502, 503 or 504."
+        },
+        "ZENODO_KEYWORDS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "Keywords every deposit gets after the dataset's own tags, such as the hub's name."
+        },
+        "ZENODO_COMMUNITY": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "pattern": "[a-z0-9][a-z0-9_-]*",
+          "help": "The Zenodo community each deposit asks to join. Empty asks to join none."
+        },
+        "ZENODO_ACCESS_RIGHT": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "open",
+          "help": "open, or closed for records whose files only their owner sees on Zenodo.",
+          "choices": [
+            "open",
+            "closed"
+          ]
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.25.1",
@@ -10422,7 +12399,8 @@
             "members": [
               "session_filesystem",
               "session_redis"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "skin",
@@ -10430,7 +12408,8 @@
             "members": [
               "skin_arcade",
               "skin_academic"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "captcha",
@@ -10438,7 +12417,8 @@
             "members": [
               "cloudflare",
               "recaptcha"
-            ]
+            ],
+            "required": false
           }
         ],
         "constraints": [
@@ -10562,7 +12542,9 @@
             "autodeploy",
             "admin"
           ]
-        ]
+        ],
+        "uvl": "features\n\tcms_spl\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\tskin\n\t\t\t\talternative\n\t\t\t\t\tskin_arcade {org 'splent-io', package 'splent_feature_skin_arcade'}\n\t\t\t\t\tskin_academic {org 'splent-io', package 'splent_feature_skin_academic'}\n\t\toptional\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\tevents {org 'splent-io', package 'splent_feature_events'}\n\t\t\tprojects {org 'splent-io', package 'splent_feature_projects'}\n\t\t\tresearch_projects {org 'splent-io', package 'splent_feature_research_projects'}\n\t\t\ttools {org 'splent-io', package 'splent_feature_tools'}\n\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\tslider {org 'splent-io', package 'splent_feature_slider'}\n\t\t\tpartners {org 'splent-io', package 'splent_feature_partners'}\n\t\t\tpost {org 'splent-io', package 'splent_feature_post'}\n\t\t\tcomments {org 'splent-io', package 'splent_feature_comments'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tcontact {org 'splent-io', package 'splent_feature_contact'}\n\t\t\tcaptcha\n\t\t\t\talternative\n\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\twordpress_import {org 'splent-io', package 'splent_feature_wordpress_import'}\n\t\t\tmap {org 'splent-io', package 'splent_feature_map'}\n\t\t\tcareers {org 'splent-io', package 'splent_feature_careers'}\n\t\t\teditions {org 'splent-io', package 'splent_feature_editions'}\n\t\t\tedition_staff {org 'splent-io', package 'splent_feature_edition_staff'}\n\t\t\tsurvey {org 'splent-io', package 'splent_feature_survey'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\tedition_staff => auth\n\tedition_staff => editions\n\tedition_staff => events\n\teditions => media\n\teditions => partners\n\teditions => events\n\tsignup => auth\n\twordpress_import => media\n\twordpress_import => post\n\tabout => media\n\tmedia => auth\n\tmedia => settings\n\tpost => auth\n\tadmin => auth\n\tsession_redis => redis\n\tresearch_projects => projects\n\tteam => media\n\tpost => media\n\tslider => media\n\tpartners => media\n\tcomments => post\n\tcontact => mail\n\ttheme => settings\n\tcloudflare => settings\n\trecaptcha => settings\n\tresearch_projects => media\n\ttools => media\n\tevents => media\n\tsurvey => auth\n\tautodeploy => admin\n",
+        "parameters": []
       }
     },
     {
@@ -10690,7 +12672,8 @@
             "members": [
               "session_filesystem",
               "session_redis"
-            ]
+            ],
+            "required": false
           }
         ],
         "constraints": [
@@ -10726,7 +12709,9 @@
             "autodeploy",
             "admin"
           ]
-        ]
+        ],
+        "uvl": "features\n\tmarketplace_spl\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tmarketplace {org 'splent-io', package 'splent_feature_marketplace'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tconfigurator {org 'splent-io', package 'splent_feature_configurator'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tskin_store {org 'splent-io', package 'splent_feature_skin_store'}\n\t\t\tapikeys {org 'splent-io', package 'splent_feature_apikeys'}\n\t\t\tspl_registry {org 'splent-io', package 'splent_feature_spl_registry'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\tapikeys => auth\n\tspl_registry => apikeys\n\tsignup => auth\n\tadmin => auth\n\ttheme => settings\n\tsession_redis => redis\n\tspl_registry => auth\n\tautodeploy => admin\n",
+        "parameters": []
       }
     },
     {
@@ -11127,7 +13112,8 @@
             "members": [
               "session_filesystem",
               "session_redis"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "identities",
@@ -11135,7 +13121,8 @@
             "members": [
               "orcid",
               "github"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "captcha",
@@ -11144,7 +13131,8 @@
               "recaptcha",
               "cloudflare",
               "captcha_image"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "publicacion",
@@ -11152,14 +13140,16 @@
             "members": [
               "zenodo",
               "local_publication"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "tipo_artefacto",
             "kind": "or",
             "members": [
               "uvl"
-            ]
+            ],
+            "required": false
           }
         ],
         "constraints": [
@@ -11423,7 +13413,9 @@
             "team",
             "media"
           ]
-        ]
+        ],
+        "uvl": "// OpenHubs: a generic repository core with pluggable artifact types. uvlhub is one product of the line.\n// Version 3 is still a transition model: it holds the packages that exist today, so every product of the line\n// validates now, and it moves towards the target model as the core becomes generic.\n//   - uvl is the UVL artifact type, one package since featuremodel and flamapy merged into it (H4).\n//   - publicacion is mandatory and an or-group of the publication providers (dataset's DepositionProvider, H6):\n//     zenodo deposits on Zenodo with a DOI, local_publication publishes on the hub with an identifier of its own.\n//     A product installs one or both, and each dataset is published through one of them.\n//   - dataset_api (H7) is the REST API of the datasets, out of dataset: dataset_api => apikeys, and dataset no\n//     longer requires apikeys. A hub without an API leaves both out. dataset 0.11.0 still serves the API itself\n//     in a product with apikeys and without dataset_api, for one minor.\n//   - explore and statistics name no artifact type and no rating (H8): uvl, factlabel and rating fill their\n//     registries of facets, orders and dashboard slots when the product has them, so neither requires them.\n//   - explore is the page of the search: the search feature browses the public sources dataset and hubfile\n//     register, with elasticsearch or, on a light hub, in memory (search 0.5.0, explore 0.10.0). So explore\n//     requires search and no longer dataset or hubfile, and search no longer requires elasticsearch.\n//   - citation (H9) cites and describes dataset's records: optional, and nothing requires it.\n//   - hub_shell (H12) is the shell every hub shares, extracted from the products' own layouts: the application and\n//     public layouts, the sidebar from the menu registry, the header, the footer and the error pages, on theme's\n//     site object and tokens. It is mandatory: a hub is drawn in it, and a product names its brand in parameters.\n//   - icons brings the icon sets the framework's icon() draws, from npm (Lucide, simple-icons). Mandatory: the\n//     shell and the features draw their icons with it.\n// The children of the concrete parents (profile, identities, captcha) import their parent. Their constraints\n// repeat what the tree says because the load order and the import check read the constraints alone.\n// A node with a param attribute and no package stands for a value of a feature's parameter (uvl = true in its\n// [tool.splent.config_schema]); the CLI selects it from the product's value before solving, which needs\n// splent_cli 1.40.0 or later. captcha_on_* are the forms of CAPTCHA_PROTECTED_FORMS this line has; contact,\n// comment and careers have no feature here. home_* are the choices of DATASET_HOME_ORDER (dataset 0.6.0).\n// publish_* are the choices of DATASET_PUBLISH_POLICY (dataset 0.8.0, PB-8): curated sends what an account the\n// hub does not trust publishes to review, so it needs a reviewer, curation (GV-2, an optional feature by D10).\n// errors_* are the choices of OBSERVABILITY_BACKEND and alerts_* those of OBSERVABILITY_ALERT_CHANNELS\n// (observability 0.1.0): where a product's errors go and who its alerts reach (D20).\n// legacy_urls keeps the addresses a hub used to answer answering: a 301 or 308 to where they went, or 410\n// (CO-2, an optional feature by D10).\n// dataset_transfer offers a dataset and its versions to another account (DL-17, an optional feature by D10): an\n// inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that\n// lapse and a daily limit. dataset moves the lineage once an offer is accepted, and keeps no offers since 0.14.0,\n// so a hub without dataset_transfer has no transfers; with dataset_api too, API v1 serves their routes.\n// tipo_artefacto is the or-group of the kinds of file a hub takes (H11): uvl, the UVL layer, and generic_files,\n// hubfile's generic file type, which takes the extensions HUBFILE_FILE_EXTENSIONS names ([\"*\"] for any file).\n// generic_files has no package: it stands for that parameter when its list is not empty, so a hub of files of\n// any kind (filehub_splent) selects it from its value and leaves uvl out. A hub may take both; neither is a hub\n// that takes no file at all, which the group refuses.\nfeatures\n\topenhubs_spl\n\t\tmandatory\n\t\t\tplataforma\n\t\t\t\tmandatory\n\t\t\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\t\t\thub_shell {org 'splent-io', package 'splent_feature_hub_shell'}\n\t\t\t\t\ticons {org 'splent-io', package 'splent_feature_icons'}\n\t\t\t\t\tsession\n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\t\toptional\n\t\t\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\t\t\telasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}\n\t\t\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\n\t\t\t\t\tbackup {org 'splent-io', package 'splent_feature_backup'}\n\t\t\t\t\tobservability {org 'splent-io', package 'splent_feature_observability'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tobservability_backend {param 'OBSERVABILITY_BACKEND'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\terrors_glitchtip {value 'glitchtip'}\n\t\t\t\t\t\t\t\t\terrors_sentry {value 'sentry'}\n\t\t\t\t\t\t\t\t\terrors_email {value 'email'}\n\t\t\t\t\t\t\t\t\terrors_none {value 'none'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tobservability_alerts {param 'OBSERVABILITY_ALERT_CHANNELS'}\n\t\t\t\t\t\t\t\tor\n\t\t\t\t\t\t\t\t\talerts_email {value 'email'}\n\t\t\t\t\t\t\t\t\talerts_matrix {value 'matrix'}\n\t\t\t\t\t\t\t\t\talerts_telegram {value 'telegram'}\n\t\t\t\t\taudit {org 'splent-io', package 'splent_feature_audit'}\n\t\t\t\t\tanalytics {org 'splent-io', package 'splent_feature_analytics'}\n\t\t\t\t\tmailhog {org 'splent-io', package 'splent_feature_mailhog'}\n\t\t\t\t\tphpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}\n\t\t\tidentidad\n\t\t\t\tmandatory\n\t\t\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\t\toptional\n\t\t\t\t\tprofile {org 'splent-io', package 'splent_feature_profile'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tacademic_profile {org 'splent-io', package 'splent_feature_academic_profile'}\n\t\t\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\t\t\tidentities {org 'splent-io', package 'splent_feature_identities'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\torcid {org 'splent-io', package 'splent_feature_orcid'}\n\t\t\t\t\t\t\tgithub {org 'splent-io', package 'splent_feature_github'}\n\t\t\t\t\tcaptcha {org 'splent-io', package 'splent_feature_captcha'}\n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\t\t\tcaptcha_image {org 'splent-io', package 'splent_feature_captcha_image'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tcaptcha_on_signup {param 'CAPTCHA_PROTECTED_FORMS', value 'signup'}\n\t\t\t\t\t\t\tcaptcha_on_login {param 'CAPTCHA_PROTECTED_FORMS', value 'login'}\n\t\t\t\t\t\t\tcaptcha_on_reset {param 'CAPTCHA_PROTECTED_FORMS', value 'reset'}\n\t\t\t\t\tapikeys {org 'splent-io', package 'splent_feature_apikeys'}\n\t\t\trepositorio\n\t\t\t\tmandatory\n\t\t\t\t\tdataset {org 'splent-io', package 'splent_feature_dataset'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tdataset_home_order {param 'DATASET_HOME_ORDER'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\thome_newest {value 'newest'}\n\t\t\t\t\t\t\t\t\thome_most_items {value 'items'}\n\t\t\t\t\t\t\t\t\thome_most_rated {value 'rating'}\n\t\t\t\t\t\t\tdataset_publish_policy {param 'DATASET_PUBLISH_POLICY'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\tpublish_open {value 'open'}\n\t\t\t\t\t\t\t\t\tpublish_verified {value 'verified'}\n\t\t\t\t\t\t\t\t\tpublish_curated {value 'curated'}\n\t\t\t\t\thubfile {org 'splent-io', package 'splent_feature_hubfile'}\n\t\t\t\t\tpublicacion\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tzenodo {org 'splent-io', package 'splent_feature_zenodo'}\n\t\t\t\t\t\t\tlocal_publication {org 'splent-io', package 'splent_feature_local_publication'}\n\t\t\t\t\ttipo_artefacto\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tuvl {org 'splent-io', package 'splent_feature_uvl'}\n\t\t\t\t\t\t\t\toptional\n\t\t\t\t\t\t\t\t\tfactlabel {org 'splent-io', package 'splent_feature_factlabel'}\n\t\t\t\t\t\t\t\t\tgenerator {org 'splent-io', package 'splent_feature_generator'}\n\t\t\t\t\t\t\tgeneric_files {param 'HUBFILE_FILE_EXTENSIONS'}\n\t\t\t\toptional\n\t\t\t\t\tcuration {org 'splent-io', package 'splent_feature_curation'}\n\t\t\t\t\tlegacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}\n\t\t\t\t\tdataset_transfer {org 'splent-io', package 'splent_feature_dataset_transfer'}\n\t\t\t\t\tdataset_api {org 'splent-io', package 'splent_feature_dataset_api'}\n\t\t\t\t\tapidocs {org 'splent-io', package 'splent_feature_apidocs'}\n\t\t\t\t\trating {org 'splent-io', package 'splent_feature_rating'}\n\t\t\t\t\texplore {org 'splent-io', package 'splent_feature_explore'}\n\t\t\t\t\tsearch {org 'splent-io', package 'splent_feature_search'}\n\t\t\t\t\tstatistics {org 'splent-io', package 'splent_feature_statistics'}\n\t\t\t\t\tcitation {org 'splent-io', package 'splent_feature_citation'}\n\t\toptional\n\t\t\tsitio\n\t\t\t\toptional\n\t\t\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\nconstraints\n\ttheme => settings\n\t// The shell draws theme's site object and tokens, and the account signed in, so it loads after both.\n\thub_shell => theme\n\thub_shell => auth\n\thub_shell => icons\n\tsession_redis => redis\n\tadmin => auth\n\tautodeploy => admin\n\tautodeploy => auth\n\t// mailhog overrides the SMTP settings mail injects, so it loads after mail.\n\tmailhog => mail\n\t// The email backend and the email channel of observability send through mail's MailService.\n\terrors_email => mail\n\talerts_email => mail\n\t// audit's screen is for administrators, and the account events it keeps are auth's.\n\taudit => auth\n\tprofile => auth\n\tacademic_profile => profile\n\tsignup => auth\n\treset => auth\n\treset => mail\n\tconfirmemail => auth\n\tconfirmemail => mail\n\tidentities => auth\n\tidentities => profile\n\torcid => auth\n\torcid => identities\n\torcid => profile\n\tgithub => auth\n\tgithub => identities\n\tgithub => profile\n\trecaptcha => captcha\n\trecaptcha => settings\n\tcloudflare => captcha\n\tcloudflare => settings\n\tcaptcha_image => captcha\n\t// A protected form is one the product has.\n\tcaptcha_on_signup => signup\n\tcaptcha_on_reset => reset\n\tapikeys => auth\n\tdataset => auth\n\t// The REST API of the datasets takes apikeys' tokens, and serves what dataset holds, so it loads after both.\n\tdataset_api => apikeys\n\tdataset_api => auth\n\tdataset_api => dataset\n\t// The best rated first is rating's order of the home page.\n\thome_most_rated => rating\n\t// A curated hub reviews what the accounts it does not trust publish: curation is its reviewer\n\t// (dataset's PublicationReviewer), and dataset refuses to start curated without it.\n\tpublish_curated => curation\n\thubfile => auth\n\thubfile => dataset\n\t// uvl extends hubfile's Hubfile and asks dataset who may read a model\n\t// (its access policy), so it loads after both.\n\tuvl => auth\n\tuvl => dataset\n\tuvl => hubfile\n\tfactlabel => hubfile\n\t// factlabel fills statistics' corpus panels from the datasets it reads.\n\tfactlabel => dataset\n\t// The providers implement dataset's DepositionProvider (dataset 0.7.0), so they load after it.\n\tzenodo => auth\n\tzenodo => dataset\n\tlocal_publication => dataset\n\t// curation reviews dataset's publications and withdraws through its services, so it loads after it.\n\tcuration => auth\n\tcuration => dataset\n\t// The screen of the old addresses is for administrators.\n\tlegacy_urls => auth\n\t// dataset_transfer offers dataset's lineages and asks dataset to move one once it is accepted, mails the offer\n\t// through mail's MailService, and its pages are for signed-in accounts, so it loads after the three.\n\tdataset_transfer => dataset\n\tdataset_transfer => auth\n\tdataset_transfer => mail\n\trating => auth\n\trating => dataset\n\texplore => search\n\tstatistics => dataset\n\t// citation describes dataset's records and fills the slots of its dataset page, so it loads after it.\n\tcitation => dataset\n\t// Its limit on the costly answers counts in auth's shared throttle (citation 0.2.0, CT-3).\n\tcitation => auth\n\tmedia => auth\n\tteam => media\n",
+        "parameters": []
       }
     },
     {
@@ -11579,7 +13571,8 @@
             "members": [
               "session_filesystem",
               "session_redis"
-            ]
+            ],
+            "required": false
           },
           {
             "owner": "skin",
@@ -11587,7 +13580,8 @@
             "members": [
               "skin_terminal",
               "skin_lab"
-            ]
+            ],
+            "required": false
           }
         ],
         "constraints": [
@@ -11639,7 +13633,9 @@
             "autodeploy",
             "admin"
           ]
-        ]
+        ],
+        "uvl": "features\n\topenwiki_spl\n\t\tmandatory\n\t\t\tcourses {org 'splent-io', package 'splent_feature_courses'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\tskin\n\t\t\t\talternative\n\t\t\t\t\tskin_terminal {org 'splent-io', package 'splent_feature_skin_terminal'}\n\t\t\t\t\tskin_lab {org 'splent-io', package 'splent_feature_skin_lab'}\n\t\toptional\n\t\t\tarchive {org 'splent-io', package 'splent_feature_archive'}\n\t\t\telasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}\n\t\t\tsearch {org 'splent-io', package 'splent_feature_search'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tcontact {org 'splent-io', package 'splent_feature_contact'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\n\nconstraints\n\ttheme => settings\n\tskin_terminal => theme\n\tskin_lab => theme\n\tcourses => auth\n\tcourses => media\n\tmedia => auth\n\tadmin => auth\n\tsignup => auth\n\tcontact => mail\n\tsession_redis => redis\n\tsearch => elasticsearch\n\tautodeploy => admin\n",
+        "parameters": []
       }
     },
     {
@@ -11767,7 +13763,8 @@
             "members": [
               "session_redis",
               "session_filesystem"
-            ]
+            ],
+            "required": false
           }
         ],
         "constraints": [
@@ -11811,7 +13808,9 @@
             "session_redis",
             "redis"
           ]
-        ]
+        ],
+        "uvl": "features\n\tsample_splent_spl\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\tmandatory\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\toptional\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\toptional\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\toptional\n\t\t\tprofile {org 'splent-io', package 'splent_feature_profile'}\n\t\toptional\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\toptional\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\toptional\n\t\t\tmailhog {org 'splent-io', package 'splent_feature_mailhog'}\n\t\toptional\n\t\t\tphpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}\n\t\toptional\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\tmandatory\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\tmandatory\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\nconstraints\n\tpublic => theme\n\ttheme => settings\n\tadmin => auth\n\tprofile => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\tmailhog => mail\n\tsession_redis => redis\n",
+        "parameters": []
       }
     }
   ],
