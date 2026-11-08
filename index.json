@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:56:26+00:00",
+  "generated_at": "2026-11-08T11:59:32+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -769,8 +769,8 @@
       "org": "splent-io",
       "repo": "splent_feature_archive",
       "short": "archive",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "archive feature",
       "archetype": "light",
       "category": null,
@@ -785,7 +785,9 @@
           "/<ARCHIVE_PATH>/",
           "/<ARCHIVE_PATH>/<path:relative_path>"
         ],
-        "blueprints": [],
+        "blueprints": [
+          "archive_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -816,7 +818,7 @@
         "hooks": [
           "layout.nav"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -842,13 +844,15 @@
       "refinement": null,
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_archive",
@@ -9829,8 +9833,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.2.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_wordpress_import",
