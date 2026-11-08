@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T10:38:59+00:00",
+  "generated_at": "2026-11-08T10:42:08+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -2271,8 +2271,8 @@
       "org": "splent-io",
       "repo": "splent_feature_comments",
       "short": "comments",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Visitor comments on posts with moderation (public form + admin approval)",
       "archetype": "full",
       "category": null,
@@ -2324,7 +2324,8 @@
           "post"
         ],
         "env_vars": [
-          "COMMENTS_AUTO_APPROVE"
+          "COMMENTS_AUTO_APPROVE",
+          "COMMENTS_MAX_PER_HOUR"
         ],
         "signals": []
       },
@@ -2352,6 +2353,12 @@
           "default": "false",
           "required": false,
           "help": "Publish new comments immediately instead of holding them for moderation. Also admin-editable in the settings panel, which wins at request time."
+        },
+        {
+          "key": "COMMENTS_MAX_PER_HOUR",
+          "default": "10",
+          "required": false,
+          "help": ""
         }
       ],
       "docker": null,
@@ -2359,14 +2366,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_comments",
@@ -3696,8 +3703,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.2.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
@@ -9077,8 +9084,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
-        "has_current": true
+        "latest": "0.2.0",
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
