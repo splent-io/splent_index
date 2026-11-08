@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T12:06:19+00:00",
+  "generated_at": "2026-11-08T12:09:04+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -3914,8 +3914,8 @@
       "org": "splent-io",
       "repo": "splent_feature_elasticsearch",
       "short": "elasticsearch",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "Generic Elasticsearch infrastructure, secured in production, with an ElasticsearchService (index, search, aliases) that degrades gracefully",
       "archetype": "service",
       "category": null,
@@ -4021,7 +4021,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.3.1",
         "has_current": true
       },
       "github": {
