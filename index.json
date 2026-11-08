@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T12:37:55+00:00",
+  "generated_at": "2026-11-08T14:28:21+00:00",
   "generator": "splent_cli/1.60.3",
   "sources": {
     "orgs": [
@@ -15,6 +15,8 @@
       "id": "splent-io/splent_feature_about",
       "org": "splent-io",
       "repo": "splent_feature_about",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_about",
       "short": "about",
       "version": "v0.4.1",
       "project_version": "0.4.1",
@@ -98,14 +100,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
         "description": "",
         "pushed_at": null,
@@ -117,6 +119,8 @@
       "id": "splent-io/splent_feature_academic_profile",
       "org": "splent-io",
       "repo": "splent_feature_academic_profile",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_academic_profile",
       "short": "academic_profile",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -171,14 +175,14 @@
       "cli_version": "1.35.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_academic_profile",
         "description": "SPLENT feature: academic affiliation on the user profile",
         "pushed_at": null,
@@ -190,6 +194,8 @@
       "id": "splent-io/splent_feature_admin",
       "org": "splent-io",
       "repo": "splent_feature_admin",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_admin",
       "short": "admin",
       "version": "v1.10.2",
       "project_version": "1.10.2",
@@ -261,14 +267,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.10.2",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
         "description": "",
         "pushed_at": null,
@@ -280,6 +286,8 @@
       "id": "splent-io/splent_feature_analytics",
       "org": "splent-io",
       "repo": "splent_feature_analytics",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_analytics",
       "short": "analytics",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -373,14 +381,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_analytics",
         "description": "Cookieless visit analytics (Plausible or Matomo) for a hub, without a consent banner",
         "pushed_at": null,
@@ -392,6 +400,8 @@
       "id": "splent-io/splent_feature_apidocs",
       "org": "splent-io",
       "repo": "splent_feature_apidocs",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_apidocs",
       "short": "apidocs",
       "version": "v0.5.1",
       "project_version": "0.5.1",
@@ -484,14 +494,14 @@
         "PyYAML>=6.0",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apidocs",
         "description": "",
         "pushed_at": null,
@@ -503,6 +513,8 @@
       "id": "splent-io/splent_feature_apikeys",
       "org": "splent-io",
       "repo": "splent_feature_apikeys",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_apikeys",
       "short": "apikeys",
       "version": "v0.12.1",
       "project_version": "0.12.1",
@@ -746,7 +758,7 @@
         "pytz>=2024.1",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "dataset_api",
         "spl_registry"
@@ -756,7 +768,7 @@
         "latest": "0.12.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
         "description": "",
         "pushed_at": null,
@@ -768,6 +780,8 @@
       "id": "splent-io/splent_feature_archive",
       "org": "splent-io",
       "repo": "splent_feature_archive",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_archive",
       "short": "archive",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -847,14 +861,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_archive",
         "description": "",
         "pushed_at": null,
@@ -866,6 +880,8 @@
       "id": "splent-io/splent_feature_audit",
       "org": "splent-io",
       "repo": "splent_feature_audit",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_audit",
       "short": "audit",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -973,14 +989,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_audit",
         "description": "An audit trail of who did what on a hub, stored and queryable",
         "pushed_at": null,
@@ -992,6 +1008,8 @@
       "id": "splent-io/splent_feature_auth",
       "org": "splent-io",
       "repo": "splent_feature_auth",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_auth",
       "short": "auth",
       "version": "v1.28.0",
       "project_version": "1.28.0",
@@ -1288,7 +1306,7 @@
         "pytz>=2024.1",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "admin",
         "apikeys",
@@ -1319,7 +1337,7 @@
         "latest": "1.28.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
         "description": "",
         "pushed_at": null,
@@ -1331,6 +1349,8 @@
       "id": "splent-io/splent_feature_autodeploy",
       "org": "splent-io",
       "repo": "splent_feature_autodeploy",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_autodeploy",
       "short": "autodeploy",
       "version": "v0.5.1",
       "project_version": "0.5.1",
@@ -1484,14 +1504,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
         "description": "Release-gated continuous delivery for a SPLENT product",
         "pushed_at": null,
@@ -1503,6 +1523,8 @@
       "id": "splent-io/splent_feature_backup",
       "org": "splent-io",
       "repo": "splent_feature_backup",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_backup",
       "short": "backup",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -1673,14 +1695,14 @@
         "pyrage>=1.2.0",
         "boto3>=1.34"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_backup",
         "description": "Encrypted, off-host backups of the database and the file volumes, with verification and a restore drill",
         "pushed_at": null,
@@ -1692,6 +1714,8 @@
       "id": "splent-io/splent_feature_captcha",
       "org": "splent-io",
       "repo": "splent_feature_captcha",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_captcha",
       "short": "captcha",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -1764,7 +1788,7 @@
       "cli_version": "1.36.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "captcha_image",
         "cloudflare",
@@ -1775,7 +1799,7 @@
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_captcha",
         "description": "",
         "pushed_at": null,
@@ -1787,6 +1811,8 @@
       "id": "splent-io/splent_feature_captcha_image",
       "org": "splent-io",
       "repo": "splent_feature_captcha_image",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_captcha_image",
       "short": "captcha_image",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -1880,14 +1906,14 @@
         "captcha==0.7.1",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_captcha_image",
         "description": "SPLENT feature: image CAPTCHA provider",
         "pushed_at": null,
@@ -1899,6 +1925,8 @@
       "id": "splent-io/splent_feature_careers",
       "org": "splent-io",
       "repo": "splent_feature_careers",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_careers",
       "short": "careers",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -2007,14 +2035,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_careers",
         "description": "",
         "pushed_at": null,
@@ -2026,6 +2054,8 @@
       "id": "splent-io/splent_feature_citation",
       "org": "splent-io",
       "repo": "splent_feature_citation",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_citation",
       "short": "citation",
       "version": "v0.3.2",
       "project_version": "0.3.2",
@@ -2169,14 +2199,14 @@
         "rdflib==7.1.4",
         "qrcode[pil]==7.4.2"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.2",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_citation",
         "description": "How a hub cites what it holds: FAIR serializations, BibTeX, QR and the canonical identity of a record",
         "pushed_at": null,
@@ -2188,6 +2218,8 @@
       "id": "splent-io/splent_feature_cloudflare",
       "org": "splent-io",
       "repo": "splent_feature_cloudflare",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_cloudflare",
       "short": "cloudflare",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -2262,14 +2294,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
         "description": "",
         "pushed_at": null,
@@ -2281,6 +2313,8 @@
       "id": "splent-io/splent_feature_comments",
       "org": "splent-io",
       "repo": "splent_feature_comments",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_comments",
       "short": "comments",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -2379,14 +2413,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_comments",
         "description": "",
         "pushed_at": null,
@@ -2398,6 +2432,8 @@
       "id": "splent-io/splent_feature_configurator",
       "org": "splent-io",
       "repo": "splent_feature_configurator",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_configurator",
       "short": "configurator",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -2464,14 +2500,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_configurator",
         "description": "",
         "pushed_at": null,
@@ -2483,6 +2519,8 @@
       "id": "splent-io/splent_feature_confirmemail",
       "org": "splent-io",
       "repo": "splent_feature_confirmemail",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_confirmemail",
       "short": "confirmemail",
       "version": "v2.4.0",
       "project_version": "2.4.0",
@@ -2560,14 +2598,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "2.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_confirmemail",
         "description": "",
         "pushed_at": null,
@@ -2579,6 +2617,8 @@
       "id": "splent-io/splent_feature_contact",
       "org": "splent-io",
       "repo": "splent_feature_contact",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_contact",
       "short": "contact",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -2666,14 +2706,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
         "description": "",
         "pushed_at": null,
@@ -2685,6 +2725,8 @@
       "id": "splent-io/splent_feature_courses",
       "org": "splent-io",
       "repo": "splent_feature_courses",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_courses",
       "short": "courses",
       "version": "v0.14.0",
       "project_version": "0.14.0",
@@ -2908,14 +2950,14 @@
         "nh3>=0.2",
         "markdownify>=0.13"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.14.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_courses",
         "description": "",
         "pushed_at": null,
@@ -2927,6 +2969,8 @@
       "id": "splent-io/splent_feature_curation",
       "org": "splent-io",
       "repo": "splent_feature_curation",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_curation",
       "short": "curation",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -3036,14 +3080,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
         "description": "Curation of what a hub publishes: review queues, trusted accounts and decisions with their reasons",
         "pushed_at": null,
@@ -3055,6 +3099,8 @@
       "id": "splent-io/splent_feature_dataset",
       "org": "splent-io",
       "repo": "splent_feature_dataset",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_dataset",
       "short": "dataset",
       "version": "v0.17.0",
       "project_version": "0.17.0",
@@ -3360,7 +3406,7 @@
         "markdown-it-py[linkify]>=3.0",
         "nh3>=0.3"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "citation",
         "curation",
@@ -3379,7 +3425,7 @@
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset",
         "description": "",
         "pushed_at": null,
@@ -3391,6 +3437,8 @@
       "id": "splent-io/splent_feature_dataset_api",
       "org": "splent-io",
       "repo": "splent_feature_dataset_api",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_dataset_api",
       "short": "dataset_api",
       "version": "v0.5.2",
       "project_version": "0.5.2",
@@ -3487,14 +3535,14 @@
       "dependencies": [
         "splent_framework>=1.25.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset_api",
         "description": "The REST API of the datasets of a hub, with versioned schemas, fine-grained token scopes and pagination",
         "pushed_at": null,
@@ -3506,6 +3554,8 @@
       "id": "splent-io/splent_feature_dataset_transfer",
       "org": "splent-io",
       "repo": "splent_feature_dataset_transfer",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_dataset_transfer",
       "short": "dataset_transfer",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -3610,7 +3660,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "dataset_api"
       ],
@@ -3619,7 +3669,7 @@
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset_transfer",
         "description": "Transferring a dataset lineage from one account to another: offers, an inbox, signed links and limits",
         "pushed_at": null,
@@ -3631,6 +3681,8 @@
       "id": "splent-io/splent_feature_edition_staff",
       "org": "splent-io",
       "repo": "splent_feature_edition_staff",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_edition_staff",
       "short": "edition_staff",
       "version": "v0.2.1",
       "project_version": "0.2.1",
@@ -3724,14 +3776,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
         "description": "",
         "pushed_at": null,
@@ -3743,6 +3795,8 @@
       "id": "splent-io/splent_feature_editions",
       "org": "splent-io",
       "repo": "splent_feature_editions",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_editions",
       "short": "editions",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -3892,7 +3946,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "edition_staff"
       ],
@@ -3901,7 +3955,7 @@
         "latest": "0.3.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
         "description": "",
         "pushed_at": null,
@@ -3913,6 +3967,8 @@
       "id": "splent-io/splent_feature_elasticsearch",
       "org": "splent-io",
       "repo": "splent_feature_elasticsearch",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_elasticsearch",
       "short": "elasticsearch",
       "version": "v0.3.1",
       "project_version": "0.3.1",
@@ -4017,14 +4073,14 @@
         "splent_framework>=1.30.0",
         "elasticsearch>=8,<9"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_elasticsearch",
         "description": "",
         "pushed_at": null,
@@ -4036,6 +4092,8 @@
       "id": "splent-io/splent_feature_events",
       "org": "splent-io",
       "repo": "splent_feature_events",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_events",
       "short": "events",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -4151,7 +4209,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "edition_staff",
         "editions"
@@ -4161,7 +4219,7 @@
         "latest": "0.6.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
         "description": "",
         "pushed_at": null,
@@ -4173,6 +4231,8 @@
       "id": "splent-io/splent_feature_explore",
       "org": "splent-io",
       "repo": "splent_feature_explore",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_explore",
       "short": "explore",
       "version": "v0.11.0",
       "project_version": "0.11.0",
@@ -4281,14 +4341,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_explore",
         "description": "",
         "pushed_at": null,
@@ -4300,6 +4360,8 @@
       "id": "splent-io/splent_feature_factlabel",
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_factlabel",
       "short": "factlabel",
       "version": "v0.8.4",
       "project_version": "0.8.4",
@@ -4430,14 +4492,14 @@
         "beautifulsoup4==4.14.3",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.8.4",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_factlabel",
         "description": "",
         "pushed_at": null,
@@ -4449,6 +4511,8 @@
       "id": "splent-io/splent_feature_generator",
       "org": "splent-io",
       "repo": "splent_feature_generator",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_generator",
       "short": "generator",
       "version": "v0.4.3",
       "project_version": "0.4.3",
@@ -4519,14 +4583,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.3",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_generator",
         "description": "",
         "pushed_at": null,
@@ -4538,6 +4602,8 @@
       "id": "splent-io/splent_feature_github",
       "org": "splent-io",
       "repo": "splent_feature_github",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_github",
       "short": "github",
       "version": "v0.5.1",
       "project_version": "0.5.1",
@@ -4635,14 +4701,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
         "description": "",
         "pushed_at": null,
@@ -4654,6 +4720,8 @@
       "id": "splent-io/splent_feature_hub_shell",
       "org": "splent-io",
       "repo": "splent_feature_hub_shell",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_hub_shell",
       "short": "hub_shell",
       "version": "v0.2.3",
       "project_version": "0.2.3",
@@ -4761,14 +4829,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_hub_shell",
         "description": "The shell every hub of the OpenHubs line shares: layout, header, sidebar, footer, error pages and styles",
         "pushed_at": null,
@@ -4780,6 +4848,8 @@
       "id": "splent-io/splent_feature_hubfile",
       "org": "splent-io",
       "repo": "splent_feature_hubfile",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_hubfile",
       "short": "hubfile",
       "version": "v0.13.1",
       "project_version": "0.13.1",
@@ -5012,7 +5082,7 @@
         "splent_framework>=1.30.0",
         "requests"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "factlabel",
         "uvl"
@@ -5022,7 +5092,7 @@
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
         "description": "",
         "pushed_at": null,
@@ -5034,6 +5104,8 @@
       "id": "splent-io/splent_feature_icons",
       "org": "splent-io",
       "repo": "splent_feature_icons",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_icons",
       "short": "icons",
       "version": "v0.1.0",
       "project_version": "0.1.0",
@@ -5083,7 +5155,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "curation",
         "dataset",
@@ -5096,7 +5168,7 @@
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_icons",
         "description": "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()",
         "pushed_at": null,
@@ -5108,6 +5180,8 @@
       "id": "splent-io/splent_feature_identities",
       "org": "splent-io",
       "repo": "splent_feature_identities",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_identities",
       "short": "identities",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -5220,7 +5294,7 @@
         "Authlib==1.6.12",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "github",
         "orcid"
@@ -5230,7 +5304,7 @@
         "latest": "0.6.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
         "description": "",
         "pushed_at": null,
@@ -5242,6 +5316,8 @@
       "id": "splent-io/splent_feature_legacy_urls",
       "org": "splent-io",
       "repo": "splent_feature_legacy_urls",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_legacy_urls",
       "short": "legacy_urls",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -5311,14 +5387,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legacy_urls",
         "description": "Permanent redirects for the addresses a hub used to answer: old routes, renamed files and superseded identifiers",
         "pushed_at": null,
@@ -5330,6 +5406,8 @@
       "id": "splent-io/splent_feature_legal",
       "org": "splent-io",
       "repo": "splent_feature_legal",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_legal",
       "short": "legal",
       "version": "v0.4.2",
       "project_version": "0.4.2",
@@ -5453,14 +5531,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.2",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
         "description": "",
         "pushed_at": null,
@@ -5472,6 +5550,8 @@
       "id": "splent-io/splent_feature_local_publication",
       "org": "splent-io",
       "repo": "splent_feature_local_publication",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_local_publication",
       "short": "local_publication",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -5526,14 +5606,14 @@
       "dependencies": [
         "splent_framework>=1.21.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_local_publication",
         "description": "Publishing a dataset on the hub itself, with a local identifier and no external provider",
         "pushed_at": null,
@@ -5545,6 +5625,8 @@
       "id": "splent-io/splent_feature_mail",
       "org": "splent-io",
       "repo": "splent_feature_mail",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_mail",
       "short": "mail",
       "version": "v1.7.0",
       "project_version": "1.7.0",
@@ -5700,7 +5782,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "confirmemail",
         "dataset_transfer",
@@ -5711,7 +5793,7 @@
         "latest": "1.7.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
         "description": "",
         "pushed_at": null,
@@ -5723,6 +5805,8 @@
       "id": "splent-io/splent_feature_mailhog",
       "org": "splent-io",
       "repo": "splent_feature_mailhog",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_mailhog",
       "short": "mailhog",
       "version": "v1.3.1",
       "project_version": "1.3.1",
@@ -5791,14 +5875,14 @@
       "dependencies": [
         "splent_framework>=1.21.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.3.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mailhog",
         "description": "",
         "pushed_at": null,
@@ -5810,6 +5894,8 @@
       "id": "splent-io/splent_feature_map",
       "org": "splent-io",
       "repo": "splent_feature_map",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_map",
       "short": "map",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -5906,14 +5992,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_map",
         "description": "",
         "pushed_at": null,
@@ -5925,6 +6011,8 @@
       "id": "splent-io/splent_feature_marketplace",
       "org": "splent-io",
       "repo": "splent_feature_marketplace",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
       "version": "v0.5.0",
       "project_version": "0.5.0",
@@ -6010,14 +6098,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
         "description": "",
         "pushed_at": null,
@@ -6029,6 +6117,8 @@
       "id": "splent-io/splent_feature_media",
       "org": "splent-io",
       "repo": "splent_feature_media",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_media",
       "short": "media",
       "version": "v0.13.1",
       "project_version": "0.13.1",
@@ -6192,7 +6282,7 @@
         "Pillow>=10",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "editions",
         "partners",
@@ -6206,7 +6296,7 @@
         "latest": "0.13.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
         "description": "",
         "pushed_at": null,
@@ -6218,6 +6308,8 @@
       "id": "splent-io/splent_feature_nginx",
       "org": "splent-io",
       "repo": "splent_feature_nginx",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_nginx",
       "short": "nginx",
       "version": "v1.7.1",
       "project_version": "1.7.1",
@@ -6298,14 +6390,14 @@
       "dependencies": [
         "splent_framework>=1.21.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.7.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
         "description": "",
         "pushed_at": null,
@@ -6317,6 +6409,8 @@
       "id": "splent-io/splent_feature_observability",
       "org": "splent-io",
       "repo": "splent_feature_observability",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_observability",
       "short": "observability",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -6514,14 +6608,14 @@
         "sentry-sdk[flask]>=2.20,<3",
         "requests>=2.33,<3"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_observability",
         "description": "Error reporting and alerting for a hub, with the backend and the channels as typed parameters",
         "pushed_at": null,
@@ -6533,6 +6627,8 @@
       "id": "splent-io/splent_feature_orcid",
       "org": "splent-io",
       "repo": "splent_feature_orcid",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_orcid",
       "short": "orcid",
       "version": "v0.5.1",
       "project_version": "0.5.1",
@@ -6652,14 +6748,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
         "description": "",
         "pushed_at": null,
@@ -6671,6 +6767,8 @@
       "id": "splent-io/splent_feature_partners",
       "org": "splent-io",
       "repo": "splent_feature_partners",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_partners",
       "short": "partners",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -6750,7 +6848,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "editions"
       ],
@@ -6759,7 +6857,7 @@
         "latest": "0.6.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
         "description": "",
         "pushed_at": null,
@@ -6771,6 +6869,8 @@
       "id": "splent-io/splent_feature_phpmyadmin",
       "org": "splent-io",
       "repo": "splent_feature_phpmyadmin",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_phpmyadmin",
       "short": "phpmyadmin",
       "version": "v1.2.1",
       "project_version": "1.2.1",
@@ -6836,14 +6936,14 @@
       "dependencies": [
         "splent_framework>=1.21.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.2.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_phpmyadmin",
         "description": "",
         "pushed_at": null,
@@ -6855,6 +6955,8 @@
       "id": "splent-io/splent_feature_post",
       "org": "splent-io",
       "repo": "splent_feature_post",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_post",
       "short": "post",
       "version": "v0.8.0",
       "project_version": "0.8.0",
@@ -6984,7 +7086,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "comments",
         "wordpress_import"
@@ -6994,7 +7096,7 @@
         "latest": "0.8.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_post",
         "description": "",
         "pushed_at": null,
@@ -7006,6 +7108,8 @@
       "id": "splent-io/splent_feature_profile",
       "org": "splent-io",
       "repo": "splent_feature_profile",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_profile",
       "short": "profile",
       "version": "v1.9.0",
       "project_version": "1.9.0",
@@ -7084,7 +7188,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "github",
         "identities",
@@ -7095,7 +7199,7 @@
         "latest": "1.9.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_profile",
         "description": "",
         "pushed_at": null,
@@ -7107,6 +7211,8 @@
       "id": "splent-io/splent_feature_projects",
       "org": "splent-io",
       "repo": "splent_feature_projects",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_projects",
       "short": "projects",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -7183,7 +7289,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "research_projects"
       ],
@@ -7192,7 +7298,7 @@
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
         "description": "",
         "pushed_at": null,
@@ -7204,6 +7310,8 @@
       "id": "splent-io/splent_feature_public",
       "org": "splent-io",
       "repo": "splent_feature_public",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_public",
       "short": "public",
       "version": "v1.13.0",
       "project_version": "1.13.0",
@@ -7275,14 +7383,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.13.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_public",
         "description": "",
         "pushed_at": null,
@@ -7294,6 +7402,8 @@
       "id": "splent-io/splent_feature_rating",
       "org": "splent-io",
       "repo": "splent_feature_rating",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_rating",
       "short": "rating",
       "version": "v0.7.1",
       "project_version": "0.7.1",
@@ -7386,14 +7496,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_rating",
         "description": "",
         "pushed_at": null,
@@ -7405,6 +7515,8 @@
       "id": "splent-io/splent_feature_recaptcha",
       "org": "splent-io",
       "repo": "splent_feature_recaptcha",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_recaptcha",
       "short": "recaptcha",
       "version": "v0.5.0",
       "project_version": "0.5.0",
@@ -7477,14 +7589,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
         "description": "",
         "pushed_at": null,
@@ -7496,6 +7608,8 @@
       "id": "splent-io/splent_feature_redis",
       "org": "splent-io",
       "repo": "splent_feature_redis",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_redis",
       "short": "redis",
       "version": "v1.7.1",
       "project_version": "1.7.1",
@@ -7583,7 +7697,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "session_redis"
       ],
@@ -7592,7 +7706,7 @@
         "latest": "1.7.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_redis",
         "description": "",
         "pushed_at": null,
@@ -7604,6 +7718,8 @@
       "id": "splent-io/splent_feature_research_projects",
       "org": "splent-io",
       "repo": "splent_feature_research_projects",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_research_projects",
       "short": "research_projects",
       "version": "v0.4.1",
       "project_version": "0.4.1",
@@ -7696,14 +7812,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
         "description": "",
         "pushed_at": null,
@@ -7715,6 +7831,8 @@
       "id": "splent-io/splent_feature_reset",
       "org": "splent-io",
       "repo": "splent_feature_reset",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_reset",
       "short": "reset",
       "version": "v2.4.0",
       "project_version": "2.4.0",
@@ -7801,14 +7919,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "2.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
         "description": "",
         "pushed_at": null,
@@ -7820,6 +7938,8 @@
       "id": "splent-io/splent_feature_search",
       "org": "splent-io",
       "repo": "splent_feature_search",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_search",
       "short": "search",
       "version": "v0.5.1",
       "project_version": "0.5.1",
@@ -7944,7 +8064,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "explore"
       ],
@@ -7953,7 +8073,7 @@
         "latest": "0.5.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_search",
         "description": "",
         "pushed_at": null,
@@ -7965,6 +8085,8 @@
       "id": "splent-io/splent_feature_session_filesystem",
       "org": "splent-io",
       "repo": "splent_feature_session_filesystem",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_session_filesystem",
       "short": "session_filesystem",
       "version": "v1.3.0",
       "project_version": "1.3.0",
@@ -8037,14 +8159,14 @@
         "splent_framework>=1.30.0",
         "cachelib>=0.13"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.3.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_session_filesystem",
         "description": "",
         "pushed_at": null,
@@ -8056,6 +8178,8 @@
       "id": "splent-io/splent_feature_session_redis",
       "org": "splent-io",
       "repo": "splent_feature_session_redis",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_session_redis",
       "short": "session_redis",
       "version": "v1.3.0",
       "project_version": "1.3.0",
@@ -8102,14 +8226,14 @@
       "cli_version": "1.1.1",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.3.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_session_redis",
         "description": "",
         "pushed_at": null,
@@ -8121,6 +8245,8 @@
       "id": "splent-io/splent_feature_settings",
       "org": "splent-io",
       "repo": "splent_feature_settings",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_settings",
       "short": "settings",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -8182,7 +8308,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "cloudflare",
         "recaptcha",
@@ -8193,7 +8319,7 @@
         "latest": "0.6.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_settings",
         "description": "",
         "pushed_at": null,
@@ -8205,6 +8331,8 @@
       "id": "splent-io/splent_feature_signup",
       "org": "splent-io",
       "repo": "splent_feature_signup",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_signup",
       "short": "signup",
       "version": "v0.5.0",
       "project_version": "0.5.0",
@@ -8279,14 +8407,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
         "description": "",
         "pushed_at": null,
@@ -8298,6 +8426,8 @@
       "id": "splent-io/splent_feature_skin_academic",
       "org": "splent-io",
       "repo": "splent_feature_skin_academic",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_academic",
       "short": "skin_academic",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -8344,14 +8474,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_academic",
         "description": "",
         "pushed_at": null,
@@ -8363,6 +8493,8 @@
       "id": "splent-io/splent_feature_skin_arcade",
       "org": "splent-io",
       "repo": "splent_feature_skin_arcade",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_arcade",
       "short": "skin_arcade",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -8409,14 +8541,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_arcade",
         "description": "",
         "pushed_at": null,
@@ -8428,6 +8560,8 @@
       "id": "splent-io/splent_feature_skin_lab",
       "org": "splent-io",
       "repo": "splent_feature_skin_lab",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_lab",
       "short": "skin_lab",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -8473,14 +8607,14 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_lab",
         "description": "",
         "pushed_at": null,
@@ -8492,6 +8626,8 @@
       "id": "splent-io/splent_feature_skin_store",
       "org": "splent-io",
       "repo": "splent_feature_skin_store",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_store",
       "short": "skin_store",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -8541,14 +8677,14 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
         "description": "",
         "pushed_at": null,
@@ -8560,6 +8696,8 @@
       "id": "splent-io/splent_feature_skin_terminal",
       "org": "splent-io",
       "repo": "splent_feature_skin_terminal",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_terminal",
       "short": "skin_terminal",
       "version": "v0.3.0",
       "project_version": "0.3.0",
@@ -8603,14 +8741,14 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_terminal",
         "description": "",
         "pushed_at": null,
@@ -8622,6 +8760,8 @@
       "id": "splent-io/splent_feature_slider",
       "org": "splent-io",
       "repo": "splent_feature_slider",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_slider",
       "short": "slider",
       "version": "v0.4.1",
       "project_version": "0.4.1",
@@ -8699,14 +8839,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
         "description": "",
         "pushed_at": null,
@@ -8718,6 +8858,8 @@
       "id": "splent-io/splent_feature_spl_registry",
       "org": "splent-io",
       "repo": "splent_feature_spl_registry",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -8908,14 +9050,14 @@
         "splent_framework>=1.30.0",
         "requests>=2.31"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.6.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
         "description": "",
         "pushed_at": null,
@@ -8927,6 +9069,8 @@
       "id": "splent-io/splent_feature_statistics",
       "org": "splent-io",
       "repo": "splent_feature_statistics",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_statistics",
       "short": "statistics",
       "version": "v0.7.2",
       "project_version": "0.7.2",
@@ -9022,14 +9166,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_statistics",
         "description": "",
         "pushed_at": null,
@@ -9041,6 +9185,8 @@
       "id": "splent-io/splent_feature_survey",
       "org": "splent-io",
       "repo": "splent_feature_survey",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_survey",
       "short": "survey",
       "version": "v0.2.1",
       "project_version": "0.2.1",
@@ -9136,14 +9282,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
         "description": "",
         "pushed_at": null,
@@ -9155,6 +9301,8 @@
       "id": "splent-io/splent_feature_team",
       "org": "splent-io",
       "repo": "splent_feature_team",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_team",
       "short": "team",
       "version": "v0.10.1",
       "project_version": "0.10.1",
@@ -9258,14 +9406,14 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.10.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
         "description": "",
         "pushed_at": null,
@@ -9277,6 +9425,8 @@
       "id": "splent-io/splent_feature_theme",
       "org": "splent-io",
       "repo": "splent_feature_theme",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_theme",
       "short": "theme",
       "version": "v0.17.0",
       "project_version": "0.17.0",
@@ -9412,7 +9562,7 @@
       "dependencies": [
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [
         "hub_shell",
         "skin_academic",
@@ -9425,7 +9575,7 @@
         "latest": "0.17.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
         "description": "",
         "pushed_at": null,
@@ -9437,6 +9587,8 @@
       "id": "splent-io/splent_feature_tools",
       "org": "splent-io",
       "repo": "splent_feature_tools",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_tools",
       "short": "tools",
       "version": "v0.4.0",
       "project_version": "0.4.0",
@@ -9515,14 +9667,14 @@
       "dependencies": [
         "splent_framework>=1.20.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_tools",
         "description": "",
         "pushed_at": null,
@@ -9534,6 +9686,8 @@
       "id": "splent-io/splent_feature_uvl",
       "org": "splent-io",
       "repo": "splent_feature_uvl",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_uvl",
       "short": "uvl",
       "version": "v0.6.1",
       "project_version": "0.6.1",
@@ -9744,14 +9898,14 @@
         "flask-cors==6.0.2",
         "splent_framework>=1.30.0"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.6.1",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_uvl",
         "description": "The UVL artifact type of a hub: feature models, their validation, formats, analysis and the bridge with flamapy IDE",
         "pushed_at": null,
@@ -9763,6 +9917,8 @@
       "id": "splent-io/splent_feature_wordpress_import",
       "org": "splent-io",
       "repo": "splent_feature_wordpress_import",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_wordpress_import",
       "short": "wordpress_import",
       "version": "v0.2.0",
       "project_version": "0.2.0",
@@ -9829,14 +9985,14 @@
         "splent_framework>=1.30.0",
         "requests>=2.31"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.0",
         "has_current": true
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_wordpress_import",
         "description": "",
         "pushed_at": null,
@@ -9848,6 +10004,8 @@
       "id": "splent-io/splent_feature_zenodo",
       "org": "splent-io",
       "repo": "splent_feature_zenodo",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_zenodo",
       "short": "zenodo",
       "version": "v0.6.0",
       "project_version": "0.6.0",
@@ -9976,14 +10134,14 @@
         "splent_framework>=1.30.0",
         "requests>=2.33,<3"
       ],
-      "source": "github",
+      "source": "forge",
       "used_by": [],
       "pypi": {
         "published": false,
         "latest": null,
         "has_current": false
       },
-      "github": {
+      "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_zenodo",
         "description": "",
         "pushed_at": null,
