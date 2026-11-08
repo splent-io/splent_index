@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T23:28:48+00:00",
+  "generated_at": "2026-11-08T23:35:08+00:00",
   "generator": "splent_cli/1.63.0",
   "sources": {
     "orgs": [
@@ -7362,8 +7362,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.7.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
