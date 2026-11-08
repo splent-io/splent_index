@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T20:46:22+00:00",
+  "generated_at": "2026-11-08T22:09:56+00:00",
   "generator": "splent_cli/1.62.0",
   "sources": {
     "orgs": [
@@ -3034,8 +3034,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "UVL configurator for the SPLENT marketplace. Pick an SPL and select features while a SAT solver says what each choice pulls in or rules out; the splent commands appear only for a complete product",
       "archetype": "light",
       "category": null,
@@ -3116,7 +3116,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_configurator",
