@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:11:23+00:00",
+  "generated_at": "2026-11-08T11:14:29+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -5453,8 +5453,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.4.2",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -5807,8 +5807,8 @@
       "org": "splent-io",
       "repo": "splent_feature_map",
       "short": "map",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "map feature",
       "archetype": "config",
       "category": null,
@@ -5833,6 +5833,9 @@
       },
       "requires": {
         "features": [],
+        "features_optional": [
+          "contact"
+        ],
         "env_vars": [
           "MAP_ADDRESS",
           "MAP_LAT",
@@ -5896,13 +5899,15 @@
       "refinement": null,
       "cli_version": "1.21.0",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.30.0"
+      ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.1",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_map",
