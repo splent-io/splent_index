@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:53:19+00:00",
+  "generated_at": "2026-11-08T11:56:26+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -8908,8 +8908,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.6.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
@@ -9760,8 +9760,8 @@
       "org": "splent-io",
       "repo": "splent_feature_wordpress_import",
       "short": "wordpress_import",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "WordPress importer that migrates a site's posts into the post and media features",
       "archetype": "service",
       "category": null,
@@ -9769,7 +9769,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "wordpress_import_bp"
+        ],
         "models": [],
         "commands": [
           "posts"
@@ -9780,7 +9782,13 @@
         ],
         "signals": [],
         "translations": [],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "posts": {
+            "usage": "[OPTIONS]",
+            "help": "Import a WordPress site's posts into the post and media features."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -9799,7 +9807,7 @@
         "templates": [],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [
         {
@@ -9814,6 +9822,7 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.30.0",
         "requests>=2.31"
       ],
       "source": "github",
@@ -9821,7 +9830,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_wordpress_import",
