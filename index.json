@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:33:57+00:00",
+  "generated_at": "2026-11-08T11:41:56+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -7696,8 +7696,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
@@ -8295,8 +8295,8 @@
       "org": "splent-io",
       "repo": "splent_feature_skin_academic",
       "short": "skin_academic",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "DIVERSO LAB academic look (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -8304,7 +8304,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "skin_academic_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [],
@@ -8314,7 +8316,12 @@
         "docker": []
       },
       "requires": {
-        "features": [],
+        "features": [
+          "theme"
+        ],
+        "features_manual": [
+          "theme"
+        ],
         "env_vars": [],
         "signals": []
       },
@@ -8325,7 +8332,7 @@
         ],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -8337,7 +8344,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -8353,8 +8360,8 @@
       "org": "splent-io",
       "repo": "splent_feature_skin_arcade",
       "short": "skin_arcade",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "InnoSoft Days arcade look (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -8374,7 +8381,12 @@
         "docker": []
       },
       "requires": {
-        "features": [],
+        "features": [
+          "theme"
+        ],
+        "features_manual": [
+          "theme"
+        ],
         "env_vars": [],
         "signals": []
       },
@@ -8397,7 +8409,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -9392,6 +9404,8 @@
       "source": "github",
       "used_by": [
         "hub_shell",
+        "skin_academic",
+        "skin_arcade",
         "skin_lab",
         "skin_terminal"
       ],
