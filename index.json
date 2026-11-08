@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T22:57:53+00:00",
-  "generator": "splent_cli/1.62.1",
+  "generated_at": "2026-11-08T23:22:04+00:00",
+  "generator": "splent_cli/1.63.0",
   "sources": {
     "orgs": [
       "splent-io"
     ],
     "repos": [],
+    "listed": [],
     "workspace": false,
     "marketplace": "https://marketplace.splent.io"
   },
@@ -10525,15 +10526,16 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.6.2",
-      "project_version": "0.6.2",
-      "description": "Registry of software product lines, and the relay that publishes their UVL models to UVLHub",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
+      "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
       "tags": [],
       "env": null,
       "provides": {
         "routes": [
+          "/api/v1/features",
           "/api/v1/spls",
           "/api/v1/spls/<name>",
           "/api/v1/spls/<name>/releases",
@@ -10544,11 +10546,14 @@
           "spl_registry_bp"
         ],
         "models": [
+          "FeatureListing",
           "Spl",
           "SplKeyCall",
           "SplRelease"
         ],
         "commands": [
+          "feature-visibility",
+          "features",
           "list",
           "reconcile",
           "set-owner",
@@ -10558,6 +10563,7 @@
         ],
         "hooks": [],
         "services": [
+          "FeatureListingService",
           "SplRegistryService"
         ],
         "signals": [],
@@ -10566,6 +10572,14 @@
         ],
         "docker": [],
         "commands_help": {
+          "feature-visibility": {
+            "usage": "REPOSITORY VALUE",
+            "help": "Put a listed feature back in the index, or take it out."
+          },
+          "features": {
+            "usage": "",
+            "help": "Every feature repository developers listed, withdrawn ones too."
+          },
           "list": {
             "usage": "",
             "help": "Every product line in the registry, with its pointer."
@@ -10602,6 +10616,7 @@
         ],
         "env_vars": [
           "SPL_REGISTRY_GATE_TIMEOUT_SECONDS",
+          "SPL_REGISTRY_MAX_FEATURES_PER_USER",
           "SPL_REGISTRY_MAX_RELEASES_PER_SPL",
           "SPL_REGISTRY_MAX_RELEASES_PER_USER",
           "SPL_REGISTRY_MAX_RELEASES_TOTAL",
@@ -10618,6 +10633,7 @@
       },
       "extensible": {
         "services": [
+          "FeatureListingService",
           "SplRegistryService"
         ],
         "templates": [
@@ -10625,6 +10641,7 @@
           "spl_registry/not_found.html"
         ],
         "models": [
+          "FeatureListing",
           "Spl",
           "SplKeyCall",
           "SplRelease"
@@ -10702,6 +10719,12 @@
         {
           "key": "SPL_REGISTRY_MAX_SPLS_PER_USER",
           "default": "5",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "SPL_REGISTRY_MAX_FEATURES_PER_USER",
+          "default": "50",
           "required": false,
           "help": ""
         }
@@ -10786,6 +10809,13 @@
           "default": 5,
           "min": 0,
           "help": "Product lines one developer may own."
+        },
+        "SPL_REGISTRY_MAX_FEATURES_PER_USER": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 50,
+          "min": 0,
+          "help": "Feature repositories one developer may list."
         }
       },
       "docker": null,
@@ -10800,7 +10830,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.2",
+        "latest": "0.7.0",
         "has_current": true
       },
       "repository": {
