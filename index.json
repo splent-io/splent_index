@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T06:02:31+00:00",
-  "generator": "splent_cli/1.60.0",
+  "generated_at": "2026-11-08T10:38:59+00:00",
+  "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
       "splent-io"
@@ -3600,8 +3600,8 @@
       "org": "splent-io",
       "repo": "splent_feature_edition_staff",
       "short": "edition_staff",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "WordPress-style editorial roles scoped to a single edition (editor/author/contributor), refining events with an author and gating the events/editions admin",
       "archetype": "full",
       "category": null,
@@ -3690,14 +3690,14 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
@@ -3712,8 +3712,8 @@
       "org": "splent-io",
       "repo": "splent_feature_editions",
       "short": "editions",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
       "archetype": "full",
       "category": null,
@@ -3858,7 +3858,7 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -3866,7 +3866,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
+        "latest": "0.3.0",
         "has_current": true
       },
       "github": {
@@ -4005,8 +4005,8 @@
       "org": "splent-io",
       "repo": "splent_feature_events",
       "short": "events",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -4052,10 +4052,9 @@
         }
       },
       "requires": {
-        "features": [
-          "media"
-        ],
+        "features": [],
         "features_optional": [
+          "media",
           "public",
           "team"
         ],
@@ -4118,7 +4117,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [
@@ -4127,7 +4126,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.6.0",
         "has_current": true
       },
       "github": {
@@ -6157,7 +6156,6 @@
       "source": "github",
       "used_by": [
         "editions",
-        "events",
         "partners",
         "research_projects",
         "slider",
@@ -8981,8 +8979,8 @@
       "org": "splent-io",
       "repo": "splent_feature_survey",
       "short": "survey",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -9073,13 +9071,13 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "has_current": true
       },
       "github": {
