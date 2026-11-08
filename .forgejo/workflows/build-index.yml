@@ -32,7 +32,9 @@ jobs:
         run: |
           pip install --quiet python-dotenv pyyaml
           pip install --quiet "git+https://git.splent.io/splent-io/splent_framework.git@main"
-          pip install --quiet "git+https://git.splent.io/splent-io/splent_cli.git@main"
+          # The uvl extra brings the solver. Without it every line keeps the
+          # structural reading, with no parameters and no required groups.
+          pip install --quiet "splent_cli[uvl] @ git+https://git.splent.io/splent-io/splent_cli.git@main"
 
       - name: Rebuild the index from the feature contracts
         env:
