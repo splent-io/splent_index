@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T16:55:41+00:00",
+  "generated_at": "2026-11-08T17:11:30+00:00",
   "generator": "splent_cli/1.61.0",
   "sources": {
     "orgs": [
@@ -1814,8 +1814,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
