@@ -12,8 +12,8 @@ ever stale or wrong, it is simply rebuilt.
 ## How it works
 
 - **Publishing a feature means releasing it.** `splent feature:release`
-  tags the repo, and this index picks the tag up on the next build. There
-  is no upload, no login, and no publish API.
+  tags the repo, and this index picks the tag up on the next build. Nothing
+  is uploaded. The contract is always read from the released tag.
 - **Publishing an SPL goes through the marketplace.** `splent spl:publish`
   sends the model to the marketplace, which publishes it on UVLHub and
   records its DOI. This index picks the line up from the marketplace's public
@@ -22,11 +22,13 @@ ever stale or wrong, it is simply rebuilt.
   --registry registry.toml --output index.json` on every push to `main`,
   every 6 hours and on demand, then commits `index.json` back. A push that
   only changes `index.json` does not trigger it again.
-- **Third-party features are curated, not uploaded.** Host your feature in
-  your own org on `git.splent.io`, which is the forge the build reads, and
-  release it there with `splent feature:release`. Then open a pull request
-  adding your org or repo to `registry.toml`. The indexer reads each
-  contract at its latest tag on every build.
+- **Third-party features are listed by their release.** Sign in once with
+  `splent login` and release with `splent feature:release`. The release
+  tells the marketplace where the repository is, and the next build reads
+  its contract at the latest tag. The build merges those listings, from
+  the marketplace's public `/api/v1/features`, with `registry.toml`, which
+  only names the official `splent-io` org. A listed repository that cannot
+  be read is reported as a problem and never stops the build.
 
 ## Consuming the index
 
