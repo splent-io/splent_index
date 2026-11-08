@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T10:42:08+00:00",
+  "generated_at": "2026-11-08T10:45:18+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -2372,8 +2372,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_comments",
@@ -2565,8 +2565,8 @@
       "org": "splent-io",
       "repo": "splent_feature_contact",
       "short": "contact",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -2614,7 +2614,9 @@
         "features_optional": [
           "mail"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "CONTACT_MAX_PER_HOUR"
+        ],
         "signals": []
       },
       "extensible": {
@@ -2634,20 +2636,27 @@
         ],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "CONTACT_MAX_PER_HOUR",
+          "default": "5",
+          "required": false,
+          "help": ""
+        }
+      ],
       "docker": null,
       "refinement": null,
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
@@ -9084,8 +9093,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.2.1",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
