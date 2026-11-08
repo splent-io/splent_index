@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T11:41:56+00:00",
+  "generated_at": "2026-11-08T11:47:46+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -8425,8 +8425,8 @@
       "org": "splent-io",
       "repo": "splent_feature_skin_lab",
       "short": "skin_lab",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "skin_lab feature",
       "archetype": "config",
       "category": null,
@@ -8434,7 +8434,9 @@
       "env": null,
       "provides": {
         "routes": [],
-        "blueprints": [],
+        "blueprints": [
+          "skin_lab_bp"
+        ],
         "models": [],
         "commands": [],
         "hooks": [
@@ -8459,7 +8461,7 @@
         "hooks": [
           "layout.head.css"
         ],
-        "routes": false
+        "routes": true
       },
       "config": [],
       "docker": null,
@@ -8471,7 +8473,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
@@ -8487,8 +8489,8 @@
       "org": "splent-io",
       "repo": "splent_feature_skin_store",
       "short": "skin_store",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -8513,6 +8515,10 @@
       },
       "requires": {
         "features": [],
+        "features_optional": [
+          "admin",
+          "auth"
+        ],
         "env_vars": [],
         "signals": []
       },
@@ -8535,7 +8541,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.4.0",
         "has_current": true
       },
       "github": {
