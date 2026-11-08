@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T10:48:31+00:00",
+  "generated_at": "2026-11-08T10:51:45+00:00",
   "generator": "splent_cli/1.60.2",
   "sources": {
     "orgs": [
@@ -16,8 +16,8 @@
       "org": "splent-io",
       "repo": "splent_feature_about",
       "short": "about",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -96,14 +96,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.20.0"
+        "splent_framework>=1.30.0"
       ],
       "source": "github",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -2007,8 +2007,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_careers",
