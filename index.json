@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T01:43:08+00:00",
+  "generated_at": "2026-11-08T01:45:43+00:00",
   "generator": "splent_cli/1.60.0",
   "sources": {
     "orgs": [
@@ -4270,8 +4270,8 @@
       "org": "splent-io",
       "repo": "splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.8.3",
-      "project_version": "0.8.3",
+      "version": "v0.8.4",
+      "project_version": "0.8.4",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard",
       "archetype": "full",
       "category": null,
@@ -4402,9 +4402,9 @@
       "source": "github",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.8.4",
+        "has_current": true
       },
       "github": {
         "url": "https://git.splent.io/splent-io/splent_feature_factlabel",
