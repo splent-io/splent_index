@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-08T14:30:31+00:00",
+  "generated_at": "2026-11-08T15:36:40+00:00",
   "generator": "splent_cli/1.61.0",
   "sources": {
     "orgs": [
@@ -6014,8 +6014,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -6025,7 +6025,7 @@
         "routes": [
           "/",
           "/marketplace",
-          "/marketplace/<short>",
+          "/marketplace/<path:short>",
           "/marketplace/publish",
           "/marketplace/spls"
         ],
@@ -6102,7 +6102,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.6.0",
         "has_current": true
       },
       "repository": {
@@ -8629,8 +8629,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_skin_store",
       "short": "skin_store",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -8654,7 +8654,12 @@
         "docker": []
       },
       "requires": {
-        "features": [],
+        "features": [
+          "theme"
+        ],
+        "features_manual": [
+          "theme"
+        ],
         "features_optional": [
           "admin",
           "auth"
@@ -8682,7 +8687,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
@@ -9568,6 +9573,7 @@
         "skin_academic",
         "skin_arcade",
         "skin_lab",
+        "skin_store",
         "skin_terminal"
       ],
       "pypi": {
