@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-11T18:05:08+00:00",
+  "generated_at": "2026-11-11T20:10:14+00:00",
   "generator": "splent_cli/1.63.0",
   "sources": {
     "orgs": [
@@ -6267,8 +6267,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_identities",
       "short": "identities",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -6407,7 +6407,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
+        "latest": "0.7.0",
         "has_current": true
       },
       "repository": {
