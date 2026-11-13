@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T18:31:02+00:00",
+  "generated_at": "2026-11-13T18:51:06+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -13220,6 +13220,242 @@
           ]
         ],
         "uvl": "features\n\tcms_spl\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\tskin\n\t\t\t\talternative\n\t\t\t\t\tskin_arcade {org 'splent-io', package 'splent_feature_skin_arcade'}\n\t\t\t\t\tskin_academic {org 'splent-io', package 'splent_feature_skin_academic'}\n\t\toptional\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\tevents {org 'splent-io', package 'splent_feature_events'}\n\t\t\tprojects {org 'splent-io', package 'splent_feature_projects'}\n\t\t\tresearch_projects {org 'splent-io', package 'splent_feature_research_projects'}\n\t\t\ttools {org 'splent-io', package 'splent_feature_tools'}\n\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\tslider {org 'splent-io', package 'splent_feature_slider'}\n\t\t\tpartners {org 'splent-io', package 'splent_feature_partners'}\n\t\t\tpost {org 'splent-io', package 'splent_feature_post'}\n\t\t\tcomments {org 'splent-io', package 'splent_feature_comments'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tcontact {org 'splent-io', package 'splent_feature_contact'}\n\t\t\tcaptcha\n\t\t\t\talternative\n\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\twordpress_import {org 'splent-io', package 'splent_feature_wordpress_import'}\n\t\t\tmap {org 'splent-io', package 'splent_feature_map'}\n\t\t\tcareers {org 'splent-io', package 'splent_feature_careers'}\n\t\t\teditions {org 'splent-io', package 'splent_feature_editions'}\n\t\t\tedition_staff {org 'splent-io', package 'splent_feature_edition_staff'}\n\t\t\tsurvey {org 'splent-io', package 'splent_feature_survey'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\tedition_staff => auth\n\tedition_staff => editions\n\tedition_staff => events\n\teditions => media\n\teditions => partners\n\teditions => events\n\tsignup => auth\n\twordpress_import => media\n\twordpress_import => post\n\tabout => media\n\tmedia => auth\n\tmedia => settings\n\tpost => auth\n\tadmin => auth\n\tsession_redis => redis\n\tresearch_projects => projects\n\tteam => media\n\tpost => media\n\tslider => media\n\tpartners => media\n\tcomments => post\n\tcontact => mail\n\ttheme => settings\n\tcloudflare => settings\n\trecaptcha => settings\n\tresearch_projects => media\n\ttools => media\n\tevents => media\n\tsurvey => auth\n\tautodeploy => admin\n",
+        "parameters": []
+      }
+    },
+    {
+      "name": "labcompute",
+      "description": "Reserva de recursos de cómputo compartidos de un laboratorio (servidores, GPU): cuentas con aprobación, calendario de reservas por franjas, estimación de memoria de modelos y almacén con cuotas",
+      "uvl": {
+        "mirror": "uvlhub.io",
+        "doi": "10.5281/zenodo.24204437",
+        "concept_doi": "",
+        "version": "1",
+        "file": "labcompute.uvl"
+      },
+      "model": {
+        "features": {
+          "auth": {
+            "org": "splent-io",
+            "package": "splent_feature_auth",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "public": {
+            "org": "splent-io",
+            "package": "splent_feature_public",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "theme": {
+            "org": "splent-io",
+            "package": "splent_feature_theme",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "settings": {
+            "org": "splent-io",
+            "package": "splent_feature_settings",
+            "presence": "mandatory",
+            "group": null,
+            "group_kind": null
+          },
+          "session_filesystem": {
+            "org": "splent-io",
+            "package": "splent_feature_session_filesystem",
+            "presence": "optional",
+            "group": "session_type",
+            "group_kind": "alternative"
+          },
+          "session_redis": {
+            "org": "splent-io",
+            "package": "splent_feature_session_redis",
+            "presence": "optional",
+            "group": "session_type",
+            "group_kind": "alternative"
+          },
+          "redis": {
+            "org": "splent-io",
+            "package": "splent_feature_redis",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "signup": {
+            "org": "splent-io",
+            "package": "splent_feature_signup",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "admin": {
+            "org": "splent-io",
+            "package": "splent_feature_admin",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mail": {
+            "org": "splent-io",
+            "package": "splent_feature_mail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "confirmemail": {
+            "org": "splent-io",
+            "package": "splent_feature_confirmemail",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "reset": {
+            "org": "splent-io",
+            "package": "splent_feature_reset",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "account_approval": {
+            "org": "splent-io",
+            "package": "splent_feature_account_approval",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "reservations": {
+            "org": "splent-io",
+            "package": "splent_feature_reservations",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "model_memory": {
+            "org": "splent-io",
+            "package": "splent_feature_model_memory",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "lab_storage": {
+            "org": "splent-io",
+            "package": "splent_feature_lab_storage",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "skin_console": {
+            "org": "splent-io",
+            "package": "splent_feature_skin_console",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "node_monitor": {
+            "org": "splent-io",
+            "package": "splent_feature_node_monitor",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          }
+        },
+        "alternative_groups": [
+          {
+            "owner": "session_type",
+            "kind": "alternative",
+            "members": [
+              "session_filesystem",
+              "session_redis"
+            ],
+            "required": true
+          }
+        ],
+        "constraints": [
+          [
+            "node_monitor",
+            "auth"
+          ],
+          [
+            "node_monitor",
+            "reservations"
+          ],
+          [
+            "skin_console",
+            "theme"
+          ],
+          [
+            "public",
+            "theme"
+          ],
+          [
+            "theme",
+            "settings"
+          ],
+          [
+            "session_redis",
+            "redis"
+          ],
+          [
+            "signup",
+            "auth"
+          ],
+          [
+            "admin",
+            "auth"
+          ],
+          [
+            "confirmemail",
+            "mail"
+          ],
+          [
+            "confirmemail",
+            "auth"
+          ],
+          [
+            "reset",
+            "mail"
+          ],
+          [
+            "reset",
+            "auth"
+          ],
+          [
+            "account_approval",
+            "auth"
+          ],
+          [
+            "account_approval",
+            "signup"
+          ],
+          [
+            "reservations",
+            "auth"
+          ],
+          [
+            "model_memory",
+            "reservations"
+          ],
+          [
+            "lab_storage",
+            "account_approval"
+          ],
+          [
+            "lab_storage",
+            "auth"
+          ],
+          [
+            "mail",
+            "auth"
+          ],
+          [
+            "model_memory",
+            "auth"
+          ]
+        ],
+        "uvl": "features\n\tlabcompute\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\taccount_approval {org 'splent-io', package 'splent_feature_account_approval'}\n\t\t\treservations {org 'splent-io', package 'splent_feature_reservations'}\n\t\t\tmodel_memory {org 'splent-io', package 'splent_feature_model_memory'}\n\t\t\tlab_storage {org 'splent-io', package 'splent_feature_lab_storage'}\n\t\t\tskin_console {org 'splent-io', package 'splent_feature_skin_console'}\n\t\t\tnode_monitor {org 'splent-io', package 'splent_feature_node_monitor'}\nconstraints\n\tnode_monitor => auth\n\tnode_monitor => reservations\n\tskin_console => theme\n\tpublic => theme\n\ttheme => settings\n\tsession_redis => redis\n\tsignup => auth\n\tadmin => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\taccount_approval => auth\n\taccount_approval => signup\n\treservations => auth\n\tmodel_memory => reservations\n\tlab_storage => account_approval\n\tlab_storage => auth\n\tmail => auth\n\tmodel_memory => auth\n",
         "parameters": []
       }
     },
