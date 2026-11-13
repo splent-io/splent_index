@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T18:03:16+00:00",
+  "generated_at": "2026-11-13T18:31:02+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -1384,8 +1384,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_auth",
       "short": "auth",
-      "version": "v1.28.0",
-      "project_version": "1.28.0",
+      "version": "v1.28.1",
+      "project_version": "1.28.1",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -1851,7 +1851,7 @@
       "pypi": {
         "published": true,
         "latest": "1.28.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -6533,8 +6533,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_storage",
       "short": "lab_storage",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "A folder with a quota on the lab's shared storage for every approved account, created over SSH by the storage server's helper, with a page for each person and one for administrators",
       "archetype": "full",
       "category": null,
@@ -6569,7 +6569,8 @@
           "auth"
         ],
         "features_optional": [
-          "account_approval"
+          "account_approval",
+          "file_manager"
         ],
         "env_vars": [
           "LAB_STORAGE_KNOWN_HOSTS",
@@ -6579,6 +6580,7 @@
         ],
         "signals": [
           "account-approved",
+          "file-manager-folder",
           "user-deleting"
         ]
       },
@@ -6641,7 +6643,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_lab_storage",
@@ -9843,8 +9845,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -9856,6 +9858,7 @@
           "/admin/bookings/<int:reservation_id>/approve",
           "/admin/bookings/<int:reservation_id>/reject",
           "/book",
+          "/bookings",
           "/bookings/<int:reservation_id>/cancel",
           "/bookings/<int:reservation_id>/extend",
           "/bookings/<int:reservation_id>/reschedule",
@@ -9913,6 +9916,7 @@
         "templates": [
           "reservations/admin_pending.html",
           "reservations/calendar.html",
+          "reservations/everyone.html",
           "reservations/help.html",
           "reservations/mine.html",
           "reservations/new.html"
@@ -9983,7 +9987,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
@@ -10461,8 +10465,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_settings",
       "short": "settings",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -10531,7 +10535,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_settings",
@@ -11164,8 +11168,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -11356,7 +11360,7 @@
         },
         {
           "key": "SPL_REGISTRY_MAX_SPLS_PER_USER",
-          "default": "5",
+          "default": "0",
           "required": false,
           "help": ""
         },
@@ -11444,9 +11448,9 @@
         "SPL_REGISTRY_MAX_SPLS_PER_USER": {
           "type": "int",
           "bind": "deploy",
-          "default": 5,
+          "default": 0,
           "min": 0,
-          "help": "Product lines one developer may own."
+          "help": "Product lines one developer may own; 0 is no limit."
         },
         "SPL_REGISTRY_MAX_FEATURES_PER_USER": {
           "type": "int",
@@ -11469,7 +11473,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
