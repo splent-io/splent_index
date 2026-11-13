@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T16:55:25+00:00",
+  "generated_at": "2026-11-13T17:13:56+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -7870,6 +7870,75 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_model_memory",
+      "org": "splent-io",
+      "repo": "splent_feature_model_memory",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_model_memory",
+      "short": "model_memory",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "How much memory a model needs, from the lab catalogue or Hugging Face, with a calculator on the booking form",
+      "archetype": "light",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/api/model-memory"
+        ],
+        "blueprints": [
+          "model_memory_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "reservations"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "model_memory/checker.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_model_memory",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_nginx",
       "org": "splent-io",
       "repo": "splent_feature_nginx",
@@ -7973,6 +8042,116 @@
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_node_monitor",
+      "org": "splent-io",
+      "repo": "splent_feature_node_monitor",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_node_monitor",
+      "short": "node_monitor",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "What each machine is doing, live: an agent per machine posts its CPU, memory, GPU and processes; signed-in people see them next to what is booked",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/machines",
+          "/machines/api/live",
+          "/machines/api/telemetry"
+        ],
+        "blueprints": [
+          "node_monitor_bp"
+        ],
+        "models": [
+          "NodeSample"
+        ],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "NodeMonitorService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "reservations"
+        ],
+        "env_vars": [
+          "NODE_MONITOR_TOKEN",
+          "SPARK_AGENT_INTERVAL",
+          "SPARK_AGENT_NODE",
+          "SPARK_AGENT_TOKEN",
+          "SPARK_AGENT_URL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "NodeMonitorService"
+        ],
+        "templates": [
+          "node_monitor/index.html"
+        ],
+        "models": [
+          "NodeSample"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "NODE_MONITOR_TOKEN",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NODE_MONITOR_STALE_SECONDS",
+          "default": "30",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NODE_MONITOR_HISTORY_MINUTES",
+          "default": "60",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NODE_MONITOR_POLL_SECONDS",
+          "default": "5",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_node_monitor",
         "description": "",
         "pushed_at": null,
         "stars": 0,
@@ -9797,7 +9976,10 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "forge",
-      "used_by": [],
+      "used_by": [
+        "model_memory",
+        "node_monitor"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.1.0",
