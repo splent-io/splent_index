@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T17:13:56+00:00",
+  "generated_at": "2026-11-13T18:03:16+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -200,8 +200,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_account_approval",
       "short": "account_approval",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
       "description": "Sign-ups file a request that an administrator approves or rejects",
       "archetype": "full",
       "category": null,
@@ -288,7 +288,7 @@
       "pypi": {
         "published": true,
         "latest": "0.1.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_account_approval",
@@ -305,8 +305,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_admin",
       "short": "admin",
-      "version": "v1.10.2",
-      "project_version": "1.10.2",
+      "version": "v1.10.3",
+      "project_version": "1.10.3",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -381,7 +381,7 @@
       "pypi": {
         "published": true,
         "latest": "1.10.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -10548,8 +10548,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_signup",
       "short": "signup",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons",
       "archetype": "light",
       "category": null,
@@ -10637,7 +10637,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
