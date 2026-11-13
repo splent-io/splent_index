@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T00:05:09+00:00",
+  "generated_at": "2026-11-13T06:19:02+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -3752,9 +3752,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": true,
-        "latest": "0.2.0",
-        "has_current": true
+        "published": false,
+        "latest": null,
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
@@ -5438,9 +5438,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": true,
-        "latest": "0.8.4",
-        "has_current": true
+        "published": false,
+        "latest": null,
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_factlabel",
@@ -6979,9 +6979,9 @@
         "reset"
       ],
       "pypi": {
-        "published": true,
-        "latest": "1.7.0",
-        "has_current": true
+        "published": false,
+        "latest": null,
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
