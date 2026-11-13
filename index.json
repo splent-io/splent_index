@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T21:13:42+00:00",
+  "generated_at": "2026-11-13T21:41:23+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -6653,8 +6653,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.4",
-      "project_version": "0.1.4",
+      "version": "v0.1.5",
+      "project_version": "0.1.5",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6665,6 +6665,7 @@
           "/sessions",
           "/sessions/<int:reservation_id>",
           "/sessions/<int:reservation_id>/chat",
+          "/sessions/<int:reservation_id>/continue",
           "/sessions/<int:reservation_id>/state",
           "/sessions/api/node/<int:node>",
           "/sessions/blocked",
@@ -6674,7 +6675,10 @@
           "lab_sessions_bp"
         ],
         "models": [
-          "LabSession"
+          "CachedModel",
+          "LabSession",
+          "SavedSession",
+          "SessionResume"
         ],
         "commands": [],
         "hooks": [],
@@ -6709,12 +6713,15 @@
         "templates": [
           "lab_sessions/blocked.html",
           "lab_sessions/chat.html",
-          "lab_sessions/none.html",
+          "lab_sessions/list.html",
           "lab_sessions/over.html",
           "lab_sessions/session.html"
         ],
         "models": [
-          "LabSession"
+          "CachedModel",
+          "LabSession",
+          "SavedSession",
+          "SessionResume"
         ],
         "hooks": [],
         "routes": true
@@ -8106,8 +8113,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_model_memory",
       "short": "model_memory",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "How much memory a model needs, from the lab catalogue or Hugging Face, with a calculator on the booking form",
       "archetype": "light",
       "category": null,
@@ -8115,7 +8122,8 @@
       "env": null,
       "provides": {
         "routes": [
-          "/api/model-memory"
+          "/api/model-memory",
+          "/models"
         ],
         "blueprints": [
           "model_memory_bp"
@@ -8140,7 +8148,8 @@
       "extensible": {
         "services": [],
         "templates": [
-          "model_memory/checker.html"
+          "model_memory/checker.html",
+          "model_memory/models.html"
         ],
         "models": [],
         "hooks": [],
@@ -10073,8 +10082,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.3",
-      "project_version": "0.2.3",
+      "version": "v0.2.4",
+      "project_version": "0.2.4",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
