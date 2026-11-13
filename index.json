@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T18:51:06+00:00",
+  "generated_at": "2026-11-13T19:00:26+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -8167,8 +8167,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_observability",
       "short": "observability",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Errors to GlitchTip, Sentry or email, and alerts by email, Matrix or Telegram on unhandled errors, failed readiness and degraded services",
       "archetype": "service",
       "category": "operations",
@@ -12596,8 +12596,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_zenodo",
       "short": "zenodo",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Zenodo as a publication provider of dataset: deposits a hub's datasets and gets their DOIs (the sandbox outside production)",
       "archetype": "light",
       "category": null,
