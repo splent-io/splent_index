@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T19:12:13+00:00",
+  "generated_at": "2026-11-13T19:23:16+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -1835,6 +1835,7 @@
         "hub_shell",
         "hubfile",
         "identities",
+        "lab_sessions",
         "lab_storage",
         "media",
         "orcid",
@@ -6646,6 +6647,111 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_lab_sessions",
+      "org": "splent-io",
+      "repo": "splent_feature_lab_sessions",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_lab_sessions",
+      "short": "lab_sessions",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/sessions",
+          "/sessions/<int:reservation_id>",
+          "/sessions/<int:reservation_id>/chat",
+          "/sessions/<int:reservation_id>/state",
+          "/sessions/api/node/<int:node>",
+          "/sessions/blocked",
+          "/sessions/gate"
+        ],
+        "blueprints": [
+          "lab_sessions_bp"
+        ],
+        "models": [
+          "LabSession"
+        ],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "LabSessionService"
+        ],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "reservations"
+        ],
+        "features_optional": [
+          "lab_storage"
+        ],
+        "env_vars": [
+          "LAB_SESSIONS_MACHINE_GB",
+          "LAB_SESSIONS_NODE_ADDRESSES",
+          "MODEL"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "LabSessionService"
+        ],
+        "templates": [
+          "lab_sessions/blocked.html",
+          "lab_sessions/chat.html",
+          "lab_sessions/over.html",
+          "lab_sessions/session.html"
+        ],
+        "models": [
+          "LabSession"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "LAB_SESSIONS_NODE_ADDRESSES",
+          "default": "10.200.0.11,10.200.0.12",
+          "required": false,
+          "help": "The machines on the WireGuard tunnel, in node order (node 1 first)."
+        },
+        {
+          "key": "LAB_SESSIONS_MACHINE_GB",
+          "default": "128",
+          "required": false,
+          "help": "Memory of each machine, to give a model its share of the GPU."
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_lab_sessions",
+        "description": "SPLENT feature: what a booking runs on its machine (model API, chat, JupyterLab) behind the portal",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_lab_storage",
       "org": "splent-io",
       "repo": "splent_feature_lab_storage",
@@ -10100,6 +10206,7 @@
       "dependencies": [],
       "source": "forge",
       "used_by": [
+        "lab_sessions",
         "model_memory",
         "node_monitor"
       ],
