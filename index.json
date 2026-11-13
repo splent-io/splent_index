@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T12:23:43+00:00",
+  "generated_at": "2026-11-13T16:55:25+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -188,6 +188,111 @@
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_academic_profile",
         "description": "SPLENT feature: academic affiliation on the user profile",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_account_approval",
+      "org": "splent-io",
+      "repo": "splent_feature_account_approval",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_account_approval",
+      "short": "account_approval",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Sign-ups file a request that an administrator approves or rejects",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/account-requests",
+          "/admin/account-requests/<int:request_id>/approve",
+          "/admin/account-requests/<int:request_id>/reject",
+          "/admin/account-requests/<int:request_id>/reopen"
+        ],
+        "blueprints": [
+          "account_approval_bp"
+        ],
+        "models": [
+          "AccountRequest"
+        ],
+        "commands": [
+          "pending"
+        ],
+        "hooks": [],
+        "services": [
+          "AccountApprovalService"
+        ],
+        "signals": [
+          "account-approved"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "pending": {
+            "usage": "",
+            "help": "List the account requests waiting for an administrator."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "signup"
+        ],
+        "env_vars": [
+          "ACCOUNT_APPROVAL_DOMAINS"
+        ],
+        "signals": [
+          "signup-submitting",
+          "user-deleting",
+          "user-enabled",
+          "user-registered"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "AccountApprovalService"
+        ],
+        "templates": [
+          "account_approval/admin_requests.html"
+        ],
+        "models": [
+          "AccountRequest"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "ACCOUNT_APPROVAL_DOMAINS",
+          "default": "",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_account_approval",
+        "description": "",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -584,9 +689,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.5.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apidocs",
@@ -1716,6 +1821,7 @@
       ],
       "source": "forge",
       "used_by": [
+        "account_approval",
         "admin",
         "apikeys",
         "autodeploy",
@@ -1729,10 +1835,12 @@
         "hub_shell",
         "hubfile",
         "identities",
+        "lab_storage",
         "media",
         "orcid",
         "profile",
         "rating",
+        "reservations",
         "reset",
         "signup",
         "spl_registry",
@@ -6419,6 +6527,131 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_lab_storage",
+      "org": "splent-io",
+      "repo": "splent_feature_lab_storage",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_lab_storage",
+      "short": "lab_storage",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "A folder with a quota on the lab's shared storage for every approved account, created over SSH by the storage server's helper, with a page for each person and one for administrators",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/storage",
+          "/admin/storage/<int:account_id>/quota",
+          "/admin/storage/user/<int:user_id>/create",
+          "/my-storage"
+        ],
+        "blueprints": [
+          "lab_storage_bp"
+        ],
+        "models": [
+          "StorageAccount"
+        ],
+        "commands": [],
+        "hooks": [],
+        "services": [
+          "LabStorageService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "features_optional": [
+          "account_approval"
+        ],
+        "env_vars": [
+          "LAB_STORAGE_KNOWN_HOSTS",
+          "LAB_STORAGE_MOUNT",
+          "LAB_STORAGE_SSH_KEY",
+          "LAB_STORAGE_SSH_TARGET"
+        ],
+        "signals": [
+          "account-approved",
+          "user-deleting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "LabStorageService"
+        ],
+        "templates": [
+          "lab_storage/admin_storage.html",
+          "lab_storage/mine.html"
+        ],
+        "models": [
+          "StorageAccount"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "LAB_STORAGE_SSH_TARGET",
+          "default": "diverso@192.168.100.1",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "LAB_STORAGE_SSH_KEY",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "LAB_STORAGE_KNOWN_HOSTS",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "LAB_STORAGE_QUOTA_GB",
+          "default": "100",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "LAB_STORAGE_MOUNT",
+          "default": "/almacen",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [
+        "paramiko>=3.4,<5"
+      ],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_lab_storage",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_legacy_urls",
       "org": "splent-io",
       "repo": "splent_feature_legacy_urls",
@@ -6979,9 +7212,9 @@
         "reset"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "1.7.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
@@ -7734,9 +7967,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "1.7.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
@@ -9425,6 +9658,160 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_reservations",
+      "org": "splent-io",
+      "repo": "splent_feature_reservations",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_reservations",
+      "short": "reservations",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/bookings",
+          "/admin/bookings/<int:reservation_id>/approve",
+          "/admin/bookings/<int:reservation_id>/reject",
+          "/book",
+          "/bookings/<int:reservation_id>/cancel",
+          "/bookings/<int:reservation_id>/extend",
+          "/bookings/<int:reservation_id>/reschedule",
+          "/bookings/ending-soon",
+          "/calendar",
+          "/my-bookings",
+          "/rules"
+        ],
+        "blueprints": [
+          "reservations_bp"
+        ],
+        "models": [
+          "Reservation"
+        ],
+        "commands": [
+          "upcoming"
+        ],
+        "hooks": [],
+        "services": [
+          "ReservationService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "upcoming": {
+            "usage": "",
+            "help": "List pending and confirmed bookings that have not ended."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "features_optional": [
+          "public"
+        ],
+        "env_vars": [
+          "RESERVATIONS_APPROVAL",
+          "RESERVATIONS_CODE_SIZES",
+          "RESERVATIONS_NODES",
+          "RESERVATIONS_TIMEZONE"
+        ],
+        "signals": [
+          "user-deleting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "ReservationService"
+        ],
+        "templates": [
+          "reservations/admin_pending.html",
+          "reservations/calendar.html",
+          "reservations/help.html",
+          "reservations/mine.html",
+          "reservations/new.html"
+        ],
+        "models": [
+          "Reservation"
+        ],
+        "hooks": [
+          "reservations.form.model"
+        ],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "RESERVATIONS_NODES",
+          "default": "Spark 1,Spark 2",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_NODE_MEMORY_GB",
+          "default": "110",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_APPROVAL",
+          "default": "never",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_MAX_AUTO_HOURS",
+          "default": "72",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_HORIZON_DAYS",
+          "default": "30",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_MAX_ACTIVE",
+          "default": "2",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_TIMEZONE",
+          "default": "Europe/Madrid",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_reservations",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_reset",
       "org": "splent-io",
       "repo": "splent_feature_reset",
@@ -10062,7 +10449,9 @@
         "splent_framework>=1.30.0"
       ],
       "source": "forge",
-      "used_by": [],
+      "used_by": [
+        "account_approval"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.5.0",
@@ -10213,6 +10602,73 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_skin_console",
+      "org": "splent-io",
+      "repo": "splent_feature_skin_console",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_skin_console",
+      "short": "skin_console",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Cloud-console skin: grey sheet, white hairline surfaces, navy rail, one blue",
+      "archetype": "config",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "skin_console_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "services": [],
+        "signals": [],
+        "translations": [],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "theme"
+        ],
+        "env_vars": [],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.head.css"
+        ],
+        "routes": true
+      },
+      "config": [],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_skin_console",
+        "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_skin_lab",
       "org": "splent-io",
       "repo": "splent_feature_skin_lab",
@@ -10343,9 +10799,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.4.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
@@ -11418,6 +11874,7 @@
         "hub_shell",
         "skin_academic",
         "skin_arcade",
+        "skin_console",
         "skin_lab",
         "skin_store",
         "skin_terminal"
