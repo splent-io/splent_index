@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T19:39:33+00:00",
+  "generated_at": "2026-11-13T19:50:12+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -5566,8 +5566,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_file_manager",
       "short": "file_manager",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "Each person's folder in the browser: list, resumable upload, download as file or zip, preview, folders, rename, move and delete, done as the folder's owner by filesd, a standard-library server; where the folder is comes from whichever feature keeps folders",
       "archetype": "light",
       "category": null,
