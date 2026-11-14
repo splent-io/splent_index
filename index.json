@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T00:25:06+00:00",
+  "generated_at": "2026-11-14T00:40:03+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -8113,8 +8113,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_model_memory",
       "short": "model_memory",
-      "version": "v0.1.3",
-      "project_version": "0.1.3",
+      "version": "v0.1.4",
+      "project_version": "0.1.4",
       "description": "How much memory a model needs, from the lab catalogue or Hugging Face, with a calculator on the booking form",
       "archetype": "light",
       "category": null,
