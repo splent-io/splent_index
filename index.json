@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T14:45:04+00:00",
+  "generated_at": "2026-11-14T15:03:51+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -6653,8 +6653,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.16",
-      "project_version": "0.1.16",
+      "version": "v0.1.17",
+      "project_version": "0.1.17",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6684,7 +6684,8 @@
           "LabIncident",
           "LabSession",
           "SavedSession",
-          "SessionResume"
+          "SessionResume",
+          "StartTime"
         ],
         "commands": [],
         "hooks": [],
@@ -6730,7 +6731,8 @@
           "LabIncident",
           "LabSession",
           "SavedSession",
-          "SessionResume"
+          "SessionResume",
+          "StartTime"
         ],
         "hooks": [],
         "routes": true
@@ -10093,8 +10095,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.12",
-      "project_version": "0.2.12",
+      "version": "v0.2.13",
+      "project_version": "0.2.13",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
