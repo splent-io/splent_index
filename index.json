@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T00:10:43+00:00",
+  "generated_at": "2026-11-14T00:25:06+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -8294,8 +8294,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_node_monitor",
       "short": "node_monitor",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "What each machine is doing, live: an agent per machine posts its CPU, memory, GPU and processes; signed-in people see them next to what is booked",
       "archetype": "full",
       "category": null,
