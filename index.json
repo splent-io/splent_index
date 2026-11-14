@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T19:13:19+00:00",
+  "generated_at": "2026-11-14T19:37:07+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -6767,8 +6767,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.21",
-      "project_version": "0.1.21",
+      "version": "v0.1.22",
+      "project_version": "0.1.22",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -10211,8 +10211,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.17",
-      "project_version": "0.2.17",
+      "version": "v0.2.18",
+      "project_version": "0.2.18",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10224,6 +10224,7 @@
           "/admin/bookings/<int:reservation_id>/approve",
           "/admin/bookings/<int:reservation_id>/reject",
           "/book",
+          "/book/next-free",
           "/book/room",
           "/bookings",
           "/bookings/<int:reservation_id>/cancel",
@@ -10248,6 +10249,7 @@
           "ReservationService"
         ],
         "signals": [
+          "reservation-decided",
           "reservation-pending"
         ],
         "translations": [
