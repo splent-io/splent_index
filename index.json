@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T12:09:30+00:00",
+  "generated_at": "2026-11-14T12:38:02+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -6653,8 +6653,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.14",
-      "project_version": "0.1.14",
+      "version": "v0.1.15",
+      "project_version": "0.1.15",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6665,6 +6665,9 @@
           "/sessions",
           "/sessions/<int:reservation_id>",
           "/sessions/<int:reservation_id>/chat",
+          "/sessions/<int:reservation_id>/chat/file",
+          "/sessions/<int:reservation_id>/chat/read",
+          "/sessions/<int:reservation_id>/chat/search",
           "/sessions/<int:reservation_id>/continue",
           "/sessions/<int:reservation_id>/state",
           "/sessions/api/node/<int:node>",
@@ -6702,6 +6705,7 @@
         "env_vars": [
           "LAB_SESSIONS_MACHINE_GB",
           "LAB_SESSIONS_NODE_ADDRESSES",
+          "LAB_SESSIONS_SEARCH_URL",
           "MODEL"
         ],
         "signals": []
@@ -6745,7 +6749,9 @@
       "refinement": null,
       "cli_version": "1.63.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "pypdf>=5,<7"
+      ],
       "source": "forge",
       "used_by": [],
       "pypi": {
