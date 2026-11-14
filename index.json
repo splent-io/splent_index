@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T20:03:46+00:00",
+  "generated_at": "2026-11-14T20:22:31+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -5689,8 +5689,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_file_manager",
       "short": "file_manager",
-      "version": "v0.1.5",
-      "project_version": "0.1.5",
+      "version": "v0.1.6",
+      "project_version": "0.1.6",
       "description": "Each person's folder in the browser: list, resumable upload, download as file or zip, preview, folders, rename, move and delete, done as the folder's owner by filesd, a standard-library server; where the folder is comes from whichever feature keeps folders",
       "archetype": "light",
       "category": null,
@@ -6776,8 +6776,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.26",
-      "project_version": "0.1.26",
+      "version": "v0.1.27",
+      "project_version": "0.1.27",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6910,8 +6910,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_storage",
       "short": "lab_storage",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "A folder with a quota on the lab's shared storage for every approved account, created over SSH by the storage server's helper, with a page for each person and one for administrators",
       "archetype": "full",
       "category": null,
@@ -7002,7 +7002,7 @@
         },
         {
           "key": "LAB_STORAGE_MOUNT",
-          "default": "/almacen",
+          "default": "/warehouse",
           "required": false,
           "help": ""
         }
