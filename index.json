@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T18:49:48+00:00",
+  "generated_at": "2026-11-14T18:59:11+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -386,6 +386,120 @@
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_alerts",
+      "org": "splent-io",
+      "repo": "splent_feature_alerts",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_alerts",
+      "short": "alerts",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
+      "description": "Mails the administrators account requests, bookings to approve, incidents on the machines and errors",
+      "archetype": "service",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [],
+        "blueprints": [
+          "alerts_bp"
+        ],
+        "models": [],
+        "commands": [
+          "test"
+        ],
+        "hooks": [],
+        "services": [
+          "AlertsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "test": {
+            "usage": "",
+            "help": "Send a test alert to ALERTS_TO now."
+          }
+        }
+      },
+      "requires": {
+        "features": [],
+        "features_optional": [
+          "account_approval",
+          "auth",
+          "lab_sessions",
+          "mail",
+          "reservations"
+        ],
+        "env_vars": [
+          "ALERTS_SITE_URL",
+          "ALERTS_TO"
+        ],
+        "signals": [
+          "lab-incident",
+          "reservation-pending",
+          "user-registered"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "AlertsService"
+        ],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "ALERTS_TO",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "ALERTS_SITE_URL",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "ALERTS_ERRORS",
+          "default": "true",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "ALERTS_QUIET_MINUTES",
+          "default": "30",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.63.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_alerts",
+        "description": "Mails the administrators account requests, bookings to approve, incidents and errors",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -10097,8 +10211,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.16",
-      "project_version": "0.2.16",
+      "version": "v0.2.17",
+      "project_version": "0.2.17",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
