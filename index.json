@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-14T18:34:02+00:00",
+  "generated_at": "2026-11-14T18:49:48+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -6653,8 +6653,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.20",
-      "project_version": "0.1.20",
+      "version": "v0.1.21",
+      "project_version": "0.1.21",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6692,7 +6692,9 @@
         "services": [
           "LabSessionService"
         ],
-        "signals": [],
+        "signals": [
+          "lab-incident"
+        ],
         "translations": [
           "es"
         ],
@@ -10095,8 +10097,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.15",
-      "project_version": "0.2.15",
+      "version": "v0.2.16",
+      "project_version": "0.2.16",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10131,7 +10133,9 @@
         "services": [
           "ReservationService"
         ],
-        "signals": [],
+        "signals": [
+          "reservation-pending"
+        ],
         "translations": [
           "es"
         ],
@@ -10152,6 +10156,7 @@
         ],
         "env_vars": [
           "RESERVATIONS_APPROVAL",
+          "RESERVATIONS_APPROVAL_MODES",
           "RESERVATIONS_CODE_SIZES",
           "RESERVATIONS_NODES",
           "RESERVATIONS_TIMEZONE"
@@ -10196,6 +10201,12 @@
         {
           "key": "RESERVATIONS_APPROVAL",
           "default": "never",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "RESERVATIONS_APPROVAL_MODES",
+          "default": "",
           "required": false,
           "help": ""
         },
