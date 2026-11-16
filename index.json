@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-16T12:05:09+00:00",
+  "generated_at": "2026-11-16T17:11:42+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -7037,8 +7037,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legacy_urls",
       "short": "legacy_urls",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Permanent redirects (301, 308) and gone answers (410) for the addresses a hub used to answer, imported from rows of path, target, status and ref, answered where the hub would answer 404, with an administrators' list",
       "archetype": "full",
       "category": "platform",
@@ -7109,9 +7109,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.2.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legacy_urls",
@@ -8904,8 +8904,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
       "archetype": "full",
       "category": null,
@@ -9052,7 +9052,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
