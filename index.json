@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-17T06:05:07+00:00",
+  "generated_at": "2026-11-17T09:31:18+00:00",
   "generator": "splent_cli/1.63.1",
   "sources": {
     "orgs": [
@@ -10944,8 +10944,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_signup",
       "short": "signup",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons",
       "archetype": "light",
       "category": null,
@@ -11032,8 +11032,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.6.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
