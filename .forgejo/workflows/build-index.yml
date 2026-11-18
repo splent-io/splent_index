@@ -66,3 +66,14 @@ jobs:
           git add index.json
           git commit -m "chore: rebuild marketplace index"
           git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@git.splent.io/splent-io/splent_index.git" HEAD:main
+
+  # An issue on this repository while the workflow fails on main, closed
+  # again by the first run that passes.
+  alert:
+    needs: [build]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://git.splent.io/splent-io/splent_ci_alert@v1
+        with:
+          needs: ${{ toJSON(needs) }}
