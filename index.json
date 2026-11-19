@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T10:45:24+00:00",
-  "generator": "splent_cli/1.66.0",
+  "generated_at": "2026-11-19T12:02:58+00:00",
+  "generator": "splent_cli/1.67.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -7287,8 +7287,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_local_publication",
       "short": "local_publication",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Publishing on the hub itself, under an identifier of its own (no DOI), the dataset's public id, with its landing at dataset's /records/<public_id>: the publication provider of a hub without Zenodo",
       "archetype": "service",
       "category": "publication",
@@ -7344,9 +7344,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.2.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_local_publication",
@@ -10512,8 +10512,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_search",
       "short": "search",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit, and a faceted browse of the public sources (words as they are typed, facets with their counts, orders, pages) answered from Elasticsearch when the product has it and from the sources' documents in memory when it does not",
       "archetype": "light",
       "category": null,
@@ -10649,7 +10649,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
