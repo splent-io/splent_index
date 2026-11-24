@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T22:54:20+00:00",
+  "generated_at": "2026-11-24T23:06:49+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -6793,8 +6793,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_groups",
       "short": "lab_groups",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "What a workgroup shares with its people's lab sessions: folders of data, read only in ~/groups, on the machines that have them",
       "archetype": "full",
       "category": null,
@@ -6892,8 +6892,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.36",
-      "project_version": "0.1.36",
+      "version": "v0.1.37",
+      "project_version": "0.1.37",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -7010,7 +7010,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.36",
+        "latest": "0.1.37",
         "has_current": true
       },
       "repository": {
@@ -13235,8 +13235,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_workgroups",
       "short": "workgroups",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Workgroups: people who work on the same thing; whoever makes one leads it and adds and takes out people; other features hang what a group shares on its page",
       "archetype": "full",
       "category": null,
