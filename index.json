@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T22:25:58+00:00",
+  "generated_at": "2026-11-24T22:32:24+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -1973,6 +1973,7 @@
         "hub_shell",
         "hubfile",
         "identities",
+        "lab_groups",
         "lab_sessions",
         "lab_storage",
         "media",
@@ -6786,6 +6787,105 @@
       }
     },
     {
+      "id": "splent-io/splent_feature_lab_groups",
+      "org": "splent-io",
+      "repo": "splent_feature_lab_groups",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_lab_groups",
+      "short": "lab_groups",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "What a workgroup shares with its people's lab sessions: folders of data, read only in ~/groups, on the machines that have them",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/workgroups/<slug>/lab-folders",
+          "/workgroups/<slug>/lab-folders/<int:folder_id>/delete"
+        ],
+        "blueprints": [
+          "lab_groups_bp"
+        ],
+        "models": [
+          "LabGroupFolder"
+        ],
+        "commands": [
+          "folders"
+        ],
+        "hooks": [],
+        "services": [
+          "LabGroupsService"
+        ],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "folders": {
+            "usage": "",
+            "help": "List the folders each workgroup shares with its sessions."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth",
+          "lab_sessions",
+          "reservations",
+          "workgroups"
+        ],
+        "features_optional": [
+          "lab_storage"
+        ],
+        "env_vars": [
+          "LAB_GROUPS_ROOTS"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [
+          "LabGroupsService"
+        ],
+        "templates": [],
+        "models": [
+          "LabGroupFolder"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "LAB_GROUPS_ROOTS",
+          "default": "/datos,/warehouse/datos",
+          "required": false,
+          "help": ""
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.69.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_lab_groups",
+        "description": "SPLENT feature: what a workgroup shares with its people's lab sessions, folders of data read only",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
       "id": "splent-io/splent_feature_lab_sessions",
       "org": "splent-io",
       "repo": "splent_feature_lab_sessions",
@@ -6905,7 +7005,9 @@
         "pypdf>=5,<7"
       ],
       "source": "forge",
-      "used_by": [],
+      "used_by": [
+        "lab_groups"
+      ],
       "pypi": {
         "published": true,
         "latest": "0.1.36",
@@ -10506,6 +10608,7 @@
       "dependencies": [],
       "source": "forge",
       "used_by": [
+        "lab_groups",
         "lab_sessions",
         "model_memory",
         "node_monitor"
@@ -13132,8 +13235,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_workgroups",
       "short": "workgroups",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "Workgroups: people who work on the same thing, led by someone who adds and takes out people; other features hang what a group shares on its page",
       "archetype": "full",
       "category": null,
@@ -13212,7 +13315,9 @@
       "requires_python": ">=3.13",
       "dependencies": [],
       "source": "forge",
-      "used_by": [],
+      "used_by": [
+        "lab_groups"
+      ],
       "pypi": {
         "published": false,
         "latest": null,
