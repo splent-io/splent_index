@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T21:39:55+00:00",
+  "generated_at": "2026-11-24T22:25:58+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -1985,6 +1985,7 @@
         "spl_registry",
         "survey",
         "uvl",
+        "workgroups",
         "zenodo"
       ],
       "pypi": {
@@ -6791,8 +6792,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.35",
-      "project_version": "0.1.35",
+      "version": "v0.1.36",
+      "project_version": "0.1.36",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6907,7 +6908,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.35",
+        "latest": "0.1.36",
         "has_current": true
       },
       "repository": {
@@ -10355,8 +10356,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.24",
-      "project_version": "0.2.24",
+      "version": "v0.2.25",
+      "project_version": "0.2.25",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10511,7 +10512,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.24",
+        "latest": "0.2.25",
         "has_current": true
       },
       "repository": {
@@ -13119,6 +13120,107 @@
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_wordpress_import",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_workgroups",
+      "org": "splent-io",
+      "repo": "splent_feature_workgroups",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_workgroups",
+      "short": "workgroups",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "Workgroups: people who work on the same thing, led by someone who adds and takes out people; other features hang what a group shares on its page",
+      "archetype": "full",
+      "category": null,
+      "tags": [],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/admin/workgroups",
+          "/workgroups",
+          "/workgroups/<slug>",
+          "/workgroups/<slug>/delete",
+          "/workgroups/<slug>/edit",
+          "/workgroups/<slug>/members",
+          "/workgroups/<slug>/members/<int:user_id>/remove",
+          "/workgroups/<slug>/members/<int:user_id>/role"
+        ],
+        "blueprints": [
+          "workgroups_bp"
+        ],
+        "models": [
+          "Workgroup",
+          "WorkgroupMember"
+        ],
+        "commands": [
+          "list"
+        ],
+        "hooks": [],
+        "services": [
+          "WorkgroupsService"
+        ],
+        "signals": [
+          "workgroup-member-added",
+          "workgroup-member-removed"
+        ],
+        "translations": [
+          "es"
+        ],
+        "docker": [],
+        "commands_help": {
+          "list": {
+            "usage": "",
+            "help": "List the workgroups with their leads and how many people each has."
+          }
+        }
+      },
+      "requires": {
+        "features": [
+          "auth"
+        ],
+        "env_vars": [],
+        "signals": [
+          "user-deleting"
+        ]
+      },
+      "extensible": {
+        "services": [
+          "WorkgroupsService"
+        ],
+        "templates": [
+          "workgroups/admin.html",
+          "workgroups/group.html",
+          "workgroups/mine.html"
+        ],
+        "models": [
+          "Workgroup",
+          "WorkgroupMember"
+        ],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.69.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": false,
+        "latest": null,
+        "has_current": false
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_workgroups",
+        "description": "SPLENT feature: workgroups, people who work on the same thing, led by someone who adds and takes out people",
         "pushed_at": null,
         "stars": 0,
         "private": false
