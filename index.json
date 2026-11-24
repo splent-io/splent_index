@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T12:05:54+00:00",
+  "generated_at": "2026-11-24T12:24:35+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -6776,8 +6776,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.33",
-      "project_version": "0.1.33",
+      "version": "v0.1.34",
+      "project_version": "0.1.34",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6891,9 +6891,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.34",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_lab_sessions",
@@ -8255,8 +8255,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_model_memory",
       "short": "model_memory",
-      "version": "v0.1.7",
-      "project_version": "0.1.7",
+      "version": "v0.1.8",
+      "project_version": "0.1.8",
       "description": "How much memory a model needs, from the lab catalogue or Hugging Face, with a calculator on the booking form",
       "archetype": "light",
       "category": null,
@@ -8307,9 +8307,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.8",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_model_memory",
@@ -10224,8 +10224,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.19",
-      "project_version": "0.2.19",
+      "version": "v0.2.20",
+      "project_version": "0.2.20",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10378,8 +10378,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": false
+        "latest": "0.2.20",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
