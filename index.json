@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T12:24:35+00:00",
+  "generated_at": "2026-11-24T12:47:58+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -13630,9 +13630,9 @@
       "description": "Reserva de recursos de cómputo compartidos de un laboratorio (servidores, GPU): cuentas con aprobación, calendario de reservas por franjas, estimación de memoria de modelos y almacén con cuotas",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.24206135",
+        "doi": "10.5281/zenodo.24500838",
         "concept_doi": "",
-        "version": "2",
+        "version": "3",
         "file": "labcompute.uvl"
       },
       "model": {
@@ -13776,6 +13776,20 @@
             "presence": "optional",
             "group": null,
             "group_kind": null
+          },
+          "alerts": {
+            "org": "splent-io",
+            "package": "splent_feature_alerts",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "autodeploy": {
+            "org": "splent-io",
+            "package": "splent_feature_autodeploy",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
           }
         },
         "alternative_groups": [
@@ -13790,6 +13804,14 @@
           }
         ],
         "constraints": [
+          [
+            "alerts",
+            "reservations"
+          ],
+          [
+            "autodeploy",
+            "admin"
+          ],
           [
             "lab_sessions",
             "auth"
@@ -13887,7 +13909,7 @@
             "auth"
           ]
         ],
-        "uvl": "features\n\tlabcompute\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\taccount_approval {org 'splent-io', package 'splent_feature_account_approval'}\n\t\t\treservations {org 'splent-io', package 'splent_feature_reservations'}\n\t\t\tmodel_memory {org 'splent-io', package 'splent_feature_model_memory'}\n\t\t\tlab_storage {org 'splent-io', package 'splent_feature_lab_storage'}\n\t\t\tskin_console {org 'splent-io', package 'splent_feature_skin_console'}\n\t\t\tnode_monitor {org 'splent-io', package 'splent_feature_node_monitor'}\n\t\t\tfile_manager {org 'splent-io', package 'splent_feature_file_manager'}\n\t\t\tlab_sessions {org 'splent-io', package 'splent_feature_lab_sessions'}\nconstraints\n\tlab_sessions => auth\n\tlab_sessions => lab_storage\n\tlab_sessions => reservations\n\tfile_manager => auth\n\tnode_monitor => auth\n\tnode_monitor => reservations\n\tskin_console => theme\n\tpublic => theme\n\ttheme => settings\n\tsession_redis => redis\n\tsignup => auth\n\tadmin => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\taccount_approval => auth\n\taccount_approval => signup\n\treservations => auth\n\tmodel_memory => reservations\n\tlab_storage => account_approval\n\tlab_storage => auth\n\tmail => auth\n\tmodel_memory => auth\n",
+        "uvl": "features\n\tlabcompute\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\taccount_approval {org 'splent-io', package 'splent_feature_account_approval'}\n\t\t\treservations {org 'splent-io', package 'splent_feature_reservations'}\n\t\t\tmodel_memory {org 'splent-io', package 'splent_feature_model_memory'}\n\t\t\tlab_storage {org 'splent-io', package 'splent_feature_lab_storage'}\n\t\t\tskin_console {org 'splent-io', package 'splent_feature_skin_console'}\n\t\t\tnode_monitor {org 'splent-io', package 'splent_feature_node_monitor'}\n\t\t\tfile_manager {org 'splent-io', package 'splent_feature_file_manager'}\n\t\t\tlab_sessions {org 'splent-io', package 'splent_feature_lab_sessions'}\n\t\t\talerts {org 'splent-io', package 'splent_feature_alerts'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\talerts => reservations\n\tautodeploy => admin\n\tlab_sessions => auth\n\tlab_sessions => lab_storage\n\tlab_sessions => reservations\n\tfile_manager => auth\n\tnode_monitor => auth\n\tnode_monitor => reservations\n\tskin_console => theme\n\tpublic => theme\n\ttheme => settings\n\tsession_redis => redis\n\tsignup => auth\n\tadmin => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\taccount_approval => auth\n\taccount_approval => signup\n\treservations => auth\n\tmodel_memory => reservations\n\tlab_storage => account_approval\n\tlab_storage => auth\n\tmail => auth\n\tmodel_memory => auth\n",
         "parameters": []
       }
     },
