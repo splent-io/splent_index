@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T19:53:06+00:00",
+  "generated_at": "2026-11-24T21:05:41+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -398,8 +398,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_alerts",
       "short": "alerts",
-      "version": "v0.1.4",
-      "project_version": "0.1.4",
+      "version": "v0.1.5",
+      "project_version": "0.1.5",
       "description": "Mails the administrators account requests, bookings to approve, incidents on the machines and errors, and the person who booked when it is decided, ready and about to end",
       "archetype": "service",
       "category": null,
@@ -517,7 +517,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.4",
+        "latest": "0.1.5",
         "has_current": true
       },
       "repository": {
@@ -6791,8 +6791,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.34",
-      "project_version": "0.1.34",
+      "version": "v0.1.35",
+      "project_version": "0.1.35",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6907,7 +6907,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.34",
+        "latest": "0.1.35",
         "has_current": true
       },
       "repository": {
@@ -8024,8 +8024,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_mcp",
       "short": "mcp",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.2",
+      "project_version": "0.1.2",
       "description": "The product as a Model Context Protocol server: an endpoint where an assistant uses, with an API token, the tools the other features declare in their mcp_tools.py",
       "archetype": "light",
       "category": "integration",
@@ -8105,8 +8105,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.0",
-        "has_current": true
+        "latest": "0.1.1",
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mcp",
@@ -10355,8 +10355,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.21",
-      "project_version": "0.2.21",
+      "version": "v0.2.22",
+      "project_version": "0.2.22",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10372,6 +10372,7 @@
           "/book/room",
           "/bookings",
           "/bookings/<int:reservation_id>/cancel",
+          "/bookings/<int:reservation_id>/change",
           "/bookings/<int:reservation_id>/extend",
           "/bookings/<int:reservation_id>/reschedule",
           "/bookings/ending-soon",
@@ -10432,6 +10433,7 @@
         "templates": [
           "reservations/admin_pending.html",
           "reservations/calendar.html",
+          "reservations/change.html",
           "reservations/everyone.html",
           "reservations/help.html",
           "reservations/mine.html",
@@ -10509,7 +10511,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.21",
+        "latest": "0.2.22",
         "has_current": true
       },
       "repository": {
