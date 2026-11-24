@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T13:23:15+00:00",
+  "generated_at": "2026-11-24T14:24:42+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -200,8 +200,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_account_approval",
       "short": "account_approval",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Sign-ups file a request that an administrator approves or rejects",
       "archetype": "full",
       "category": null,
@@ -1212,6 +1212,7 @@
       "source": "forge",
       "used_by": [
         "dataset_api",
+        "mcp",
         "spl_registry"
       ],
       "pypi": {
@@ -6910,8 +6911,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_storage",
       "short": "lab_storage",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.3.3",
+      "project_version": "0.3.3",
       "description": "A folder with a quota on the lab's shared storage for every approved account, created over SSH by the storage server's helper, with a page for each person and one for administrators",
       "archetype": "full",
       "category": null,
@@ -7980,6 +7981,105 @@
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
         "description": "",
+        "pushed_at": null,
+        "stars": 0,
+        "private": false
+      }
+    },
+    {
+      "id": "splent-io/splent_feature_mcp",
+      "org": "splent-io",
+      "repo": "splent_feature_mcp",
+      "host": "git.splent.io",
+      "ref": "splent-io/splent_feature_mcp",
+      "short": "mcp",
+      "version": "v0.1.0",
+      "project_version": "0.1.0",
+      "description": "The product as a Model Context Protocol server: an endpoint where an assistant uses, with an API token, the tools the other features declare in their mcp_tools.py",
+      "archetype": "light",
+      "category": "integration",
+      "tags": [
+        "mcp",
+        "api",
+        "assistants",
+        "ai"
+      ],
+      "env": null,
+      "provides": {
+        "routes": [
+          "/mcp",
+          "/mcp/connect"
+        ],
+        "blueprints": [
+          "mcp_bp"
+        ],
+        "models": [],
+        "commands": [],
+        "hooks": [],
+        "services": [],
+        "signals": [],
+        "translations": [
+          "es"
+        ],
+        "docker": []
+      },
+      "requires": {
+        "features": [
+          "apikeys"
+        ],
+        "env_vars": [
+          "MCP_INSTRUCTIONS",
+          "MCP_SERVER_NAME",
+          "MCP_TOOLS",
+          "SPLENT_APP"
+        ],
+        "signals": []
+      },
+      "extensible": {
+        "services": [],
+        "templates": [
+          "mcp/connect.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      },
+      "config": [
+        {
+          "key": "MCP_TOOLS",
+          "default": "",
+          "required": false,
+          "help": "The tools the product offers, comma separated (their names); empty offers every tool its features declare in their mcp_tools.py."
+        },
+        {
+          "key": "MCP_SERVER_NAME",
+          "default": "",
+          "required": false,
+          "help": "The name the server gives itself to the assistant; empty is <SPLENT_APP>-mcp."
+        },
+        {
+          "key": "MCP_INSTRUCTIONS",
+          "default": "",
+          "required": false,
+          "help": "What the server tells the assistant when it connects; empty says whose tools they are and that each acts as the token's account."
+        }
+      ],
+      "schema": {},
+      "docker": null,
+      "refinement": null,
+      "cli_version": "1.69.1",
+      "requires_python": ">=3.13",
+      "dependencies": [],
+      "source": "forge",
+      "used_by": [],
+      "pypi": {
+        "published": true,
+        "latest": "0.1.0",
+        "has_current": true
+      },
+      "repository": {
+        "url": "https://git.splent.io/splent-io/splent_feature_mcp",
+        "description": "SPLENT feature: the product as a Model Context Protocol (MCP) server for assistants",
         "pushed_at": null,
         "stars": 0,
         "private": false
@@ -10224,8 +10324,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.2.20",
-      "project_version": "0.2.20",
+      "version": "v0.2.21",
+      "project_version": "0.2.21",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10378,7 +10478,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.20",
+        "latest": "0.2.21",
         "has_current": true
       },
       "repository": {
@@ -12254,8 +12354,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.17.0",
-      "project_version": "0.17.0",
+      "version": "v0.17.1",
+      "project_version": "0.17.1",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12460,7 +12560,7 @@
       "pypi": {
         "published": true,
         "latest": "0.17.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
@@ -13630,9 +13730,9 @@
       "description": "Reserva de recursos de cómputo compartidos de un laboratorio (servidores, GPU): cuentas con aprobación, calendario de reservas por franjas, estimación de memoria de modelos y almacén con cuotas",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.24500838",
+        "doi": "10.5281/zenodo.24503945",
         "concept_doi": "",
-        "version": "3",
+        "version": "4",
         "file": "labcompute.uvl"
       },
       "model": {
@@ -13790,6 +13890,20 @@
             "presence": "optional",
             "group": null,
             "group_kind": null
+          },
+          "apikeys": {
+            "org": "splent-io",
+            "package": "splent_feature_apikeys",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "mcp": {
+            "org": "splent-io",
+            "package": "splent_feature_mcp",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
           }
         },
         "alternative_groups": [
@@ -13804,6 +13918,18 @@
           }
         ],
         "constraints": [
+          [
+            "mcp",
+            "apikeys"
+          ],
+          [
+            "mcp",
+            "auth"
+          ],
+          [
+            "apikeys",
+            "auth"
+          ],
           [
             "alerts",
             "reservations"
@@ -13909,7 +14035,7 @@
             "auth"
           ]
         ],
-        "uvl": "features\n\tlabcompute\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\taccount_approval {org 'splent-io', package 'splent_feature_account_approval'}\n\t\t\treservations {org 'splent-io', package 'splent_feature_reservations'}\n\t\t\tmodel_memory {org 'splent-io', package 'splent_feature_model_memory'}\n\t\t\tlab_storage {org 'splent-io', package 'splent_feature_lab_storage'}\n\t\t\tskin_console {org 'splent-io', package 'splent_feature_skin_console'}\n\t\t\tnode_monitor {org 'splent-io', package 'splent_feature_node_monitor'}\n\t\t\tfile_manager {org 'splent-io', package 'splent_feature_file_manager'}\n\t\t\tlab_sessions {org 'splent-io', package 'splent_feature_lab_sessions'}\n\t\t\talerts {org 'splent-io', package 'splent_feature_alerts'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\talerts => reservations\n\tautodeploy => admin\n\tlab_sessions => auth\n\tlab_sessions => lab_storage\n\tlab_sessions => reservations\n\tfile_manager => auth\n\tnode_monitor => auth\n\tnode_monitor => reservations\n\tskin_console => theme\n\tpublic => theme\n\ttheme => settings\n\tsession_redis => redis\n\tsignup => auth\n\tadmin => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\taccount_approval => auth\n\taccount_approval => signup\n\treservations => auth\n\tmodel_memory => reservations\n\tlab_storage => account_approval\n\tlab_storage => auth\n\tmail => auth\n\tmodel_memory => auth\n",
+        "uvl": "features\n\tlabcompute\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\taccount_approval {org 'splent-io', package 'splent_feature_account_approval'}\n\t\t\treservations {org 'splent-io', package 'splent_feature_reservations'}\n\t\t\tmodel_memory {org 'splent-io', package 'splent_feature_model_memory'}\n\t\t\tlab_storage {org 'splent-io', package 'splent_feature_lab_storage'}\n\t\t\tskin_console {org 'splent-io', package 'splent_feature_skin_console'}\n\t\t\tnode_monitor {org 'splent-io', package 'splent_feature_node_monitor'}\n\t\t\tfile_manager {org 'splent-io', package 'splent_feature_file_manager'}\n\t\t\tlab_sessions {org 'splent-io', package 'splent_feature_lab_sessions'}\n\t\t\talerts {org 'splent-io', package 'splent_feature_alerts'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\n\t\t\tapikeys {org 'splent-io', package 'splent_feature_apikeys'}\n\t\t\tmcp {org 'splent-io', package 'splent_feature_mcp'}\nconstraints\n\tmcp => apikeys\n\tmcp => auth\n\tapikeys => auth\n\talerts => reservations\n\tautodeploy => admin\n\tlab_sessions => auth\n\tlab_sessions => lab_storage\n\tlab_sessions => reservations\n\tfile_manager => auth\n\tnode_monitor => auth\n\tnode_monitor => reservations\n\tskin_console => theme\n\tpublic => theme\n\ttheme => settings\n\tsession_redis => redis\n\tsignup => auth\n\tadmin => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\taccount_approval => auth\n\taccount_approval => signup\n\treservations => auth\n\tmodel_memory => reservations\n\tlab_storage => account_approval\n\tlab_storage => auth\n\tmail => auth\n\tmodel_memory => auth\n",
         "parameters": []
       }
     },
