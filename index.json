@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T22:40:56+00:00",
+  "generated_at": "2026-11-24T22:54:20+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -13235,9 +13235,9 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_workgroups",
       "short": "workgroups",
-      "version": "v0.1.1",
-      "project_version": "0.1.1",
-      "description": "Workgroups: people who work on the same thing, led by someone who adds and takes out people; other features hang what a group shares on its page",
+      "version": "v0.2.0",
+      "project_version": "0.2.0",
+      "description": "Workgroups: people who work on the same thing; whoever makes one leads it and adds and takes out people; other features hang what a group shares on its page",
       "archetype": "full",
       "category": null,
       "tags": [],
@@ -13251,7 +13251,8 @@
           "/workgroups/<slug>/edit",
           "/workgroups/<slug>/members",
           "/workgroups/<slug>/members/<int:user_id>/remove",
-          "/workgroups/<slug>/members/<int:user_id>/role"
+          "/workgroups/<slug>/members/<int:user_id>/role",
+          "/workgroups/new"
         ],
         "blueprints": [
           "workgroups_bp"
@@ -13286,7 +13287,9 @@
         "features": [
           "auth"
         ],
-        "env_vars": [],
+        "env_vars": [
+          "WORKGROUPS_CREATORS"
+        ],
         "signals": [
           "user-deleting"
         ]
@@ -13298,7 +13301,8 @@
         "templates": [
           "workgroups/admin.html",
           "workgroups/group.html",
-          "workgroups/mine.html"
+          "workgroups/mine.html",
+          "workgroups/new.html"
         ],
         "models": [
           "Workgroup",
@@ -13307,7 +13311,14 @@
         "hooks": [],
         "routes": true
       },
-      "config": [],
+      "config": [
+        {
+          "key": "WORKGROUPS_CREATORS",
+          "default": "everyone",
+          "required": false,
+          "help": ""
+        }
+      ],
       "schema": {},
       "docker": null,
       "refinement": null,
