@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T18:05:10+00:00",
+  "generated_at": "2026-11-24T19:44:46+00:00",
   "generator": "splent_cli/1.69.1",
   "sources": {
     "orgs": [
@@ -12708,8 +12708,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -13016,7 +13016,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
+        "latest": "0.7.1",
         "has_current": true
       },
       "repository": {
