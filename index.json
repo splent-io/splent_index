@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-24T10:06:29+00:00",
+  "generated_at": "2026-11-24T10:34:39+00:00",
   "generator": "splent_cli/1.69.0",
   "sources": {
     "orgs": [
@@ -6196,8 +6196,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.13.1",
-      "project_version": "0.13.1",
+      "version": "v0.14.0",
+      "project_version": "0.14.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -12577,8 +12577,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -12603,8 +12603,10 @@
           "FeatureModel"
         ],
         "commands": [
+          "check",
           "generate",
-          "pending"
+          "pending",
+          "repair"
         ],
         "hooks": [
           "dataset.files.nouns",
@@ -12628,6 +12630,10 @@
         ],
         "docker": [],
         "commands_help": {
+          "check": {
+            "usage": "[OPTIONS]",
+            "help": "Run the upload check on the UVL models already stored and list those that fail it."
+          },
           "generate": {
             "usage": "[OPTIONS]",
             "help": "Generate the missing download formats (Glencoe, DIMACS, SPLOT) of the UVL models."
@@ -12635,6 +12641,10 @@
           "pending": {
             "usage": "[OPTIONS]",
             "help": "Show how many hubfiles are missing at least one download format."
+          },
+          "repair": {
+            "usage": "[OPTIONS]",
+            "help": "Repair the stored UVL models refused for names that start with an underscore."
           }
         }
       },
@@ -12666,7 +12676,7 @@
         "feature_versions": {
           "dataset": ">=0.6.0",
           "explore": ">=0.4.0",
-          "hubfile": ">=0.6.0"
+          "hubfile": ">=0.14.0"
         }
       },
       "extensible": {
@@ -12876,7 +12886,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_uvl",
