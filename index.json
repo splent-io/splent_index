@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T18:05:51+00:00",
+  "generated_at": "2026-11-25T18:25:24+00:00",
   "generator": "splent_cli/1.71.1",
   "sources": {
     "orgs": [
@@ -6892,8 +6892,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.37",
-      "project_version": "0.1.37",
+      "version": "v0.1.38",
+      "project_version": "0.1.38",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -7010,7 +7010,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.37",
+        "latest": "0.1.38",
         "has_current": true
       },
       "repository": {
@@ -8661,8 +8661,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_node_monitor",
       "short": "node_monitor",
-      "version": "v0.1.2",
-      "project_version": "0.1.2",
+      "version": "v0.1.3",
+      "project_version": "0.1.3",
       "description": "What each machine is doing, live: an agent per machine posts its CPU, memory, GPU and processes; signed-in people see them next to what is booked",
       "archetype": "full",
       "category": null,
@@ -8752,9 +8752,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.3",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_node_monitor",
