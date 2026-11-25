@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T09:35:34+00:00",
-  "generator": "splent_cli/1.71.0",
+  "generated_at": "2026-11-25T10:17:53+00:00",
+  "generator": "splent_cli/1.71.1",
   "sources": {
     "orgs": [
       "splent-io"
@@ -4020,8 +4020,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.19.0",
-      "project_version": "0.19.0",
+      "version": "v0.20.0",
+      "project_version": "0.20.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -4058,6 +4058,7 @@
         ],
         "commands": [
           "dump",
+          "publication-forget",
           "publication-reconcile",
           "purge",
           "withdraw"
@@ -4100,6 +4101,10 @@
           "dump": {
             "usage": "",
             "help": "Bring the ZIP of every public dataset in step now: append what is"
+          },
+          "publication-forget": {
+            "usage": "DATASET_ID [OPTIONS]",
+            "help": "Let a failed dataset go of a record its provider no longer answers for."
           },
           "publication-reconcile": {
             "usage": "[OPTIONS]",
@@ -4531,7 +4536,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.19.0",
+        "latest": "0.20.0",
         "has_current": true
       },
       "repository": {
