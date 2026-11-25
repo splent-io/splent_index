@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T07:12:28+00:00",
+  "generated_at": "2026-11-25T07:21:09+00:00",
   "generator": "splent_cli/1.69.3",
   "sources": {
     "orgs": [
@@ -4667,8 +4667,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset_transfer",
       "short": "dataset_transfer",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Offers of a dataset and its versions to another account (DL-17): an inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that lapse, locked answers, one live offer per lineage and a daily limit per account",
       "archetype": "full",
       "category": "governance",
@@ -5825,8 +5825,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_generator",
       "short": "generator",
-      "version": "v0.4.3",
-      "project_version": "0.4.3",
+      "version": "v0.4.4",
+      "project_version": "0.4.4",
       "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
       "archetype": "light",
       "category": null,
@@ -5900,7 +5900,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.3",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_generator",
@@ -6635,8 +6635,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_identities",
       "short": "identities",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -6776,7 +6776,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -7227,9 +7227,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.2.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legacy_urls",
@@ -7246,8 +7246,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legal",
       "short": "legal",
-      "version": "v0.4.2",
-      "project_version": "0.4.2",
+      "version": "v0.4.3",
+      "project_version": "0.4.3",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -7387,7 +7387,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.2",
+        "latest": "0.4.3",
         "has_current": true
       },
       "repository": {
@@ -7998,8 +7998,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8110,7 +8110,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -9752,8 +9752,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_projects",
       "short": "projects",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -9834,7 +9834,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "has_current": true
       },
       "repository": {
@@ -11094,8 +11094,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_settings",
       "short": "settings",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -11797,8 +11797,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.8.1",
+      "project_version": "0.8.1",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -12353,8 +12353,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_team",
       "short": "team",
-      "version": "v0.10.2",
-      "project_version": "0.10.2",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12474,7 +12474,7 @@
       "pypi": {
         "published": true,
         "latest": "0.10.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
@@ -12491,8 +12491,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.17.1",
-      "project_version": "0.17.1",
+      "version": "v0.17.2",
+      "project_version": "0.17.2",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12697,7 +12697,7 @@
       "pypi": {
         "published": true,
         "latest": "0.17.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
