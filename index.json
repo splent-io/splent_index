@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T07:00:08+00:00",
-  "generator": "splent_cli/1.69.2",
+  "generated_at": "2026-11-25T07:12:28+00:00",
+  "generator": "splent_cli/1.69.3",
   "sources": {
     "orgs": [
       "splent-io"
@@ -7227,9 +7227,9 @@
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": true,
-        "latest": "0.2.1",
-        "has_current": true
+        "published": false,
+        "latest": null,
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legacy_urls",
@@ -13122,8 +13122,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.1",
-        "has_current": false
+        "latest": "0.8.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_uvl",
