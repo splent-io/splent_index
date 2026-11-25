@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T06:05:11+00:00",
-  "generator": "splent_cli/1.69.1",
+  "generated_at": "2026-11-25T07:00:08+00:00",
+  "generator": "splent_cli/1.69.2",
   "sources": {
     "orgs": [
       "splent-io"
@@ -8780,8 +8780,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_observability",
       "short": "observability",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "Errors to GlitchTip, Sentry or email, and alerts by email, Matrix or Telegram on unhandled errors, failed readiness and degraded services",
       "archetype": "service",
       "category": "operations",
@@ -12814,8 +12814,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.7.1",
-      "project_version": "0.7.1",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -13123,7 +13123,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_uvl",
