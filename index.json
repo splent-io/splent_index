@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-26T12:05:12+00:00",
+  "generated_at": "2026-11-26T16:16:46+00:00",
   "generator": "splent_cli/1.71.1",
   "sources": {
     "orgs": [
@@ -6892,8 +6892,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.1.40",
-      "project_version": "0.1.40",
+      "version": "v0.1.41",
+      "project_version": "0.1.41",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -6909,6 +6909,7 @@
           "/sessions/<int:reservation_id>/chat/search",
           "/sessions/<int:reservation_id>/continue",
           "/sessions/<int:reservation_id>/state",
+          "/sessions/<int:reservation_id>/vscode",
           "/sessions/admin/incidents",
           "/sessions/admin/incidents/reviewed",
           "/sessions/admin/usage",
@@ -6956,6 +6957,7 @@
           "LAB_SESSIONS_MACHINE_GB",
           "LAB_SESSIONS_NODE_ADDRESSES",
           "LAB_SESSIONS_SEARCH_URL",
+          "LAB_SESSIONS_VSCODE_TUNNELS",
           "MODEL"
         ],
         "signals": []
@@ -6997,9 +6999,23 @@
           "default": "128",
           "required": false,
           "help": "Memory of each machine, to give a model its share of the GPU."
+        },
+        {
+          "key": "LAB_SESSIONS_VSCODE_TUNNELS",
+          "default": "false",
+          "required": false,
+          "help": "Whether a session's owner may open it in their desktop VS Code (a VS Code tunnel run in the lab, reached through Microsoft's tunnel service with the owner's GitHub account, outside the portal's gateway). Off by default."
         }
       ],
-      "schema": {},
+      "schema": {
+        "LAB_SESSIONS_VSCODE_TUNNELS": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": false,
+          "label": "Open sessions in desktop VS Code",
+          "help": "Lets each session's owner run a VS Code tunnel in their lab and reach it from their own VS Code, signing in with GitHub. The connection goes through Microsoft's tunnel service, not through the portal's gateway. Turning it off closes the tunnels that are open."
+        }
+      },
       "docker": null,
       "refinement": null,
       "cli_version": "1.63.1",
@@ -7013,7 +7029,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.1.40",
+        "latest": "0.1.41",
         "has_current": true
       },
       "repository": {
