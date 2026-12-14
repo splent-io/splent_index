@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T06:06:03+00:00",
+  "generated_at": "2026-12-14T11:25:33+00:00",
   "generator": "splent_cli/1.71.2",
   "sources": {
     "orgs": [
@@ -305,8 +305,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_admin",
       "short": "admin",
-      "version": "v1.10.3",
-      "project_version": "1.10.3",
+      "version": "v1.10.4",
+      "project_version": "1.10.4",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -318,7 +318,9 @@
           "/admin/<model_name>",
           "/admin/<model_name>/<int:id>",
           "/admin/<model_name>/<int:id>/delete",
-          "/admin/<model_name>/create"
+          "/admin/<model_name>/create",
+          "/admin/<model_name>/~<key>",
+          "/admin/<model_name>/~<key>/delete"
         ],
         "blueprints": [
           "admin_bp"
@@ -1522,8 +1524,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_auth",
       "short": "auth",
-      "version": "v1.28.1",
-      "project_version": "1.28.1",
+      "version": "v1.28.2",
+      "project_version": "1.28.2",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -1992,8 +1994,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.28.0",
-        "has_current": false
+        "latest": "1.28.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -10732,8 +10734,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reset",
       "short": "reset",
-      "version": "v2.4.1",
-      "project_version": "2.4.1",
+      "version": "v2.4.2",
+      "project_version": "2.4.2",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -10830,7 +10832,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.4.1",
+        "latest": "2.4.2",
         "has_current": true
       },
       "repository": {
