@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T11:37:44+00:00",
+  "generated_at": "2026-12-14T12:04:31+00:00",
   "generator": "splent_cli/1.71.2",
   "sources": {
     "orgs": [
@@ -10716,8 +10716,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.2.26",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
