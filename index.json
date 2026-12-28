@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:56:05+00:00",
+  "generated_at": "2026-12-28T22:57:36+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -1527,8 +1527,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_auth",
       "short": "auth",
-      "version": "v1.28.2",
-      "project_version": "1.28.2",
+      "version": "v1.29.0",
+      "project_version": "1.29.0",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -1960,7 +1960,7 @@
       "dependencies": [
         "email_validator",
         "pytz>=2024.1",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.40.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1998,7 +1998,7 @@
       "pypi": {
         "published": true,
         "latest": "1.28.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -9419,8 +9419,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_partners",
       "short": "partners",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9496,7 +9496,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.40.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9505,7 +9505,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -10749,8 +10749,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reset",
       "short": "reset",
-      "version": "v2.4.2",
-      "project_version": "2.4.2",
+      "version": "v2.5.0",
+      "project_version": "2.5.0",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -10796,7 +10796,7 @@
         ],
         "signals": [],
         "feature_versions": {
-          "auth": ">=1.22.0"
+          "auth": ">=1.29.0"
         }
       },
       "extensible": {
@@ -10841,14 +10841,14 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.40.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "2.4.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
