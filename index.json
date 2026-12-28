@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:44:03+00:00",
+  "generated_at": "2026-12-28T23:48:31+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -2015,8 +2015,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -2206,7 +2206,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
