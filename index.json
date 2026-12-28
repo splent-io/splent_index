@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:12:28+00:00",
+  "generated_at": "2026-12-28T22:18:26+00:00",
   "generator": "splent_cli/1.78.0",
   "sources": {
     "orgs": [
@@ -8582,8 +8582,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.14.1",
-        "has_current": false
+        "latest": "0.15.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
