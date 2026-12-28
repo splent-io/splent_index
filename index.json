@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:12:16+00:00",
+  "generated_at": "2026-12-28T23:17:13+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -1236,8 +1236,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.13.1",
-        "has_current": false
+        "latest": "0.14.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -11915,8 +11915,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.9.1",
-      "project_version": "0.9.1",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -12220,7 +12220,7 @@
       "pypi": {
         "published": true,
         "latest": "0.9.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
