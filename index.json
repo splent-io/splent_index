@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T18:03:21+00:00",
+  "generated_at": "2026-12-28T19:04:47+00:00",
   "generator": "splent_cli/1.77.0",
   "sources": {
     "orgs": [
@@ -8781,8 +8781,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_node_monitor",
       "short": "node_monitor",
-      "version": "v0.1.5",
-      "project_version": "0.1.5",
+      "version": "v0.1.6",
+      "project_version": "0.1.6",
       "description": "What each machine is doing, live: an agent per machine posts its CPU, memory, GPU and processes; signed-in people see them next to what is booked",
       "archetype": "full",
       "category": null,
@@ -8877,7 +8877,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.5",
+        "latest": "0.1.6",
         "has_current": true
       },
       "repository": {
@@ -10573,8 +10573,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10732,7 +10732,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
