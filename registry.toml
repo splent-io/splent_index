@@ -9,3 +9,7 @@
 [registry]
 orgs  = ["splent-io"]
 repos = []
+
+# Products of the orgs above are found on their own. This names the ones that
+# live elsewhere.
+products = ["github.com/diverso-lab/uvlhub"]
