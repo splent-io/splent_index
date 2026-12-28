@@ -60,11 +60,17 @@ jobs:
         # Not from PyPI: the published release predates forge support and still
         # spells out github.com in every URL builder.
         run: |
-          pip install --quiet python-dotenv pyyaml
-          pip install --quiet "git+https://git.splent.io/splent-io/splent_framework.git@main"
+          pip install --quiet uv
           # The uvl extra brings the solver. Without it every line keeps the
           # structural reading, with no parameters and no required groups.
-          pip install --quiet "splent_cli[uvl] @ git+https://git.splent.io/splent-io/splent_cli.git@main"
+          # uv applies the override, which pip has no way to: flamapy-sat pins
+          # a python-sat with no wheel for Python 3.13, and pip compiled it
+          # for four minutes. The products' workflow installs the same way.
+          overrides="$(mktemp)"
+          printf '%s\n' 'python-sat>=1.8.dev19' > "$overrides"
+          uv pip install --system --quiet --overrides "$overrides" \
+            "splent_framework @ git+https://git.splent.io/splent-io/splent_framework.git@main" \
+            "splent_cli[uvl] @ git+https://git.splent.io/splent-io/splent_cli.git@main"
 
       - name: Rebuild the index from the feature contracts
         if: steps.newer.outputs.skip != 'true'
