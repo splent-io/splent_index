@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T12:04:36+00:00",
+  "generated_at": "2026-12-28T12:38:16+00:00",
   "generator": "splent_cli/1.71.2",
   "sources": {
     "orgs": [
@@ -11665,8 +11665,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_skin_store",
       "short": "skin_store",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -11680,6 +11680,7 @@
         "models": [],
         "commands": [],
         "hooks": [
+          "layout.head",
           "layout.nav.end"
         ],
         "services": [],
@@ -11708,6 +11709,7 @@
         "templates": [],
         "models": [],
         "hooks": [
+          "layout.head",
           "layout.nav.end"
         ],
         "routes": true
@@ -11724,7 +11726,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
