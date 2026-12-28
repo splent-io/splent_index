@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:57:36+00:00",
+  "generated_at": "2026-12-28T23:12:16+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -850,8 +850,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.13.1",
-      "project_version": "0.13.1",
+      "version": "v0.14.0",
+      "project_version": "0.14.0",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -1237,7 +1237,7 @@
       "pypi": {
         "published": true,
         "latest": "0.13.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -1997,8 +1997,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.28.2",
-        "has_current": false
+        "latest": "1.29.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -9504,8 +9504,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.7.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -10847,8 +10847,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.4.2",
-        "has_current": false
+        "latest": "2.5.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
