@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:35:09+00:00",
+  "generated_at": "2026-12-28T23:37:28+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -10573,8 +10573,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10720,7 +10720,9 @@
       "refinement": null,
       "cli_version": "1.63.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.41.0"
+      ],
       "source": "forge",
       "used_by": [
         "lab_groups",
@@ -10732,7 +10734,7 @@
       "pypi": {
         "published": true,
         "latest": "0.3.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
