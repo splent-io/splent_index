@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T20:44:28+00:00",
+  "generated_at": "2026-12-28T21:18:27+00:00",
   "generator": "splent_cli/1.78.0",
   "sources": {
     "orgs": [
@@ -2836,8 +2836,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_careers",
