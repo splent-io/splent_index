@@ -18,6 +18,12 @@ on:
       # The job commits this file back; without the guard it retriggers itself.
       - index.json
 
+# Each release asks for a build. Only the last one matters, and a queue of them
+# holds the runner every other repository waits for.
+concurrency:
+  group: index
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
