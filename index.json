@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T21:52:47+00:00",
+  "generated_at": "2026-12-28T22:12:28+00:00",
   "generator": "splent_cli/1.78.0",
   "sources": {
     "orgs": [
@@ -8346,8 +8346,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_media",
       "short": "media",
-      "version": "v0.14.1",
-      "project_version": "0.14.1",
+      "version": "v0.15.0",
+      "project_version": "0.15.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -8570,7 +8570,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Pillow>=10",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.39.0"
       ],
       "source": "forge",
       "used_by": [
@@ -8583,7 +8583,7 @@
       "pypi": {
         "published": true,
         "latest": "0.14.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
