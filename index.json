@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T16:26:00+00:00",
+  "generated_at": "2026-12-28T16:32:57+00:00",
   "generator": "splent_cli/1.73.0",
   "sources": {
     "orgs": [
@@ -3290,9 +3290,9 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
-      "description": "UVL configurator for the SPLENT marketplace. Pick an SPL and select features while a SAT solver says what each choice pulls in or rules out; the splent commands appear only for a complete product",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
+      "description": "UVL configurator for the SPLENT marketplace. Pick an SPL and select features while a SAT solver says what each choice pulls in or rules out; a complete product comes with its splent commands and a download that starts with Docker alone",
       "archetype": "light",
       "category": null,
       "tags": [],
@@ -3301,6 +3301,7 @@
         "routes": [
           "/configurator",
           "/configurator/<spl_name>",
+          "/configurator/<spl_name>/download",
           "/configurator/<spl_name>/validate"
         ],
         "blueprints": [
@@ -3371,7 +3372,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.6.0",
         "has_current": true
       },
       "repository": {
@@ -16662,7 +16663,7 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/splent_marketplace_app",
-      "version": "v0.6.1",
+      "version": "v0.7.0",
       "description": "The SPLENT marketplace, where features, product lines and products are browsed, configured and published.",
       "spl": {
         "name": "marketplace_spl",
@@ -16702,7 +16703,7 @@
           "short": "configurator",
           "org": "splent-io",
           "package": "splent_feature_configurator",
-          "version": "v0.5.1",
+          "version": "v0.6.0",
           "env": null
         },
         {
