@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:39:57+00:00",
-  "generator": "splent_cli/1.79.0",
+  "generated_at": "2026-12-28T23:44:03+00:00",
+  "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -4009,8 +4009,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.2",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
@@ -12455,8 +12455,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
-        "has_current": false
+        "latest": "0.3.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
