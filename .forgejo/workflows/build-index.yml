@@ -9,7 +9,9 @@ name: Build marketplace index
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    # A product's page shows the README its repository has, so an hour is the
+    # longest the two can differ.
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths-ignore:
@@ -59,7 +61,8 @@ jobs:
         run: |
           git config user.name "forgejo-actions"
           git config user.email "actions@git.splent.io"
-          if git diff --quiet -- index.json; then
+          # The date it was built is not a change worth a commit.
+          if [ -z "$(git diff -I '"generated_at"' -- index.json)" ]; then
             echo "index unchanged, nothing to commit"
             exit 0
           fi
