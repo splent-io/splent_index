@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:37:28+00:00",
+  "generated_at": "2026-12-28T23:39:57+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -3866,8 +3866,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_curation",
       "short": "curation",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "The review queue of a hub (GV-2): the datasets a curated policy sends to review before they are published, and the withdrawals their owners ask for, approved or rejected with a note the owner is mailed; and the rule of which accounts publish without review",
       "archetype": "full",
       "category": "governance",
@@ -4003,14 +4003,14 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.41.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
@@ -9609,8 +9609,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_post",
       "short": "post",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9736,7 +9736,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.41.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9745,7 +9745,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
+        "latest": "0.9.0",
         "has_current": true
       },
       "repository": {
@@ -10733,8 +10733,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
@@ -11212,8 +11212,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_settings",
       "short": "settings",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -11271,7 +11271,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.41.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11281,7 +11281,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
+        "latest": "0.8.0",
         "has_current": true
       },
       "repository": {
@@ -12356,8 +12356,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_survey",
       "short": "survey",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.3.0",
+      "project_version": "0.3.0",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -12449,14 +12449,14 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.41.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.2.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
