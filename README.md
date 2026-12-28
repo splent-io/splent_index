@@ -33,7 +33,7 @@ ever stale or wrong, it is simply rebuilt.
 ## Consuming the index
 
 The marketplace web app reads this file by default. The `splent` CLI
-(`feature:search`, `feature:info`) reads the workspace copy that
+(`marketplace:search`, `feature:info`) reads the workspace copy that
 `splent marketplace:index` writes, and this file only when
 `SPLENT_INDEX_URL` points at it. Point a workspace at the published copy
 like this.
