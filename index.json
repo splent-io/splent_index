@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T21:29:12+00:00",
+  "generated_at": "2026-12-28T21:52:47+00:00",
   "generator": "splent_cli/1.78.0",
   "sources": {
     "orgs": [
@@ -16101,7 +16101,7 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/egc_wiki",
-      "version": "v0.1.1",
+      "version": "v0.2.0",
       "description": "A course wiki with teaching material, search and an archive of past years.",
       "spl": {
         "name": "openwiki_spl",
@@ -16113,70 +16113,70 @@
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.6.1",
+          "version": "v1.10.4",
           "env": null
         },
         {
           "short": "archive",
           "org": "splent-io",
           "package": "splent_feature_archive",
-          "version": "v0.3.1",
+          "version": "v0.4.0",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.19.4",
+          "version": "v1.28.2",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.1.2",
+          "version": "v0.5.1",
           "env": null
         },
         {
           "short": "courses",
           "org": "splent-io",
           "package": "splent_feature_courses",
-          "version": "v0.13.0",
+          "version": "v0.14.0",
           "env": null
         },
         {
           "short": "elasticsearch",
           "org": "splent-io",
           "package": "splent_feature_elasticsearch",
-          "version": "v0.1.1",
+          "version": "v0.3.2",
           "env": null
         },
         {
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.9.1",
+          "version": "v0.14.1",
           "env": null
         },
         {
           "short": "search",
           "org": "splent-io",
           "package": "splent_feature_search",
-          "version": "v0.4.1",
+          "version": "v0.5.3",
           "env": null
         },
         {
           "short": "session_filesystem",
           "org": "splent-io",
           "package": "splent_feature_session_filesystem",
-          "version": "v1.2.0",
+          "version": "v1.3.1",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.4.3",
+          "version": "v0.7.0",
           "env": null
         },
         {
@@ -16190,7 +16190,7 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.13.3",
+          "version": "v0.17.2",
           "env": null
         }
       ],
