@@ -18,23 +18,45 @@ on:
       # The job commits this file back; without the guard it retriggers itself.
       - index.json
 
-# Each release asks for a build. Only the last one matters, and a queue of them
-# holds the runner every other repository waits for.
+# Each release asks for a build, one at a time. A build that has started is left
+# to finish: cancelled by the next one, on a busy day none ever did. One that
+# has a newer one waiting behind it ends at once (see the first step).
 concurrency:
   group: index
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Leave it to a newer build, if one is waiting
+        id: newer
+        env:
+          RUNS: https://git.splent.io/api/v1/repos/splent-io/splent_index/actions/runs?limit=30
+          NUMBER: ${{ github.run_number }}
+        # If the list cannot be read, build.
+        run: |
+          curl -fsS -m 20 "$RUNS" -o runs.json || echo '{}' > runs.json
+          node -e '
+            const runs = JSON.parse(require("fs").readFileSync("runs.json")).workflow_runs || [];
+            const newer = runs.some(r => r.workflow_id === "build-index.yml" &&
+              r.index_in_repo > Number(process.env.NUMBER) &&
+              ["waiting", "blocked"].includes(r.status));
+            console.log(newer ? "a newer build is waiting" : "this is the newest build");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `skip=${newer}\n`);
+          '
+          rm runs.json
+
       - uses: actions/checkout@v4
+        if: steps.newer.outputs.skip != 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.newer.outputs.skip != 'true'
         with:
           python-version: "3.13"
 
       - name: Install the CLI from the forge
+        if: steps.newer.outputs.skip != 'true'
         # Not from PyPI: the published release predates forge support and still
         # spells out github.com in every URL builder.
         run: |
@@ -45,6 +67,7 @@ jobs:
           pip install --quiet "splent_cli[uvl] @ git+https://git.splent.io/splent-io/splent_cli.git@main"
 
       - name: Rebuild the index from the feature contracts
+        if: steps.newer.outputs.skip != 'true'
         env:
           SPLENT_FORGE_HOST: git.splent.io
           SPLENT_FORGE_SSH_PORT: "2223"
@@ -64,6 +87,7 @@ jobs:
         run: splent marketplace:index --registry registry.toml --output index.json
 
       - name: Commit the index back
+        if: steps.newer.outputs.skip != 'true'
         run: |
           git config user.name "forgejo-actions"
           git config user.email "actions@git.splent.io"

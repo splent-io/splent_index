@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T13:46:13+00:00",
+  "generated_at": "2026-12-28T14:28:38+00:00",
   "generator": "splent_cli/1.71.2",
   "sources": {
     "orgs": [
@@ -8113,8 +8113,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.8.1",
-      "project_version": "0.8.1",
+      "version": "v0.8.2",
+      "project_version": "0.8.2",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8229,7 +8229,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -11914,8 +11914,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.9.1",
+      "project_version": "0.9.1",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -12219,7 +12219,7 @@
       "pypi": {
         "published": true,
         "latest": "0.9.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
@@ -16467,12 +16467,202 @@
       }
     },
     {
+      "id": "splent-io/spark_ui",
+      "name": "spark_ui",
+      "org": "splent-io",
+      "host": "git.splent.io",
+      "ref": "splent-io/spark_ui",
+      "version": "v0.4.5",
+      "description": "The booking portal of a laboratory's shared machines, with a calendar of reservations, sessions on each machine and storage per person.",
+      "spl": {
+        "name": "labcompute",
+        "doi": "10.5281/zenodo.24571267",
+        "version": "6"
+      },
+      "features": [
+        {
+          "short": "account_approval",
+          "org": "splent-io",
+          "package": "splent_feature_account_approval",
+          "version": "v0.2.1",
+          "env": null
+        },
+        {
+          "short": "admin",
+          "org": "splent-io",
+          "package": "splent_feature_admin",
+          "version": "v1.10.4",
+          "env": null
+        },
+        {
+          "short": "alerts",
+          "org": "splent-io",
+          "package": "splent_feature_alerts",
+          "version": "v0.1.5",
+          "env": null
+        },
+        {
+          "short": "apikeys",
+          "org": "splent-io",
+          "package": "splent_feature_apikeys",
+          "version": "v0.12.2",
+          "env": null
+        },
+        {
+          "short": "auth",
+          "org": "splent-io",
+          "package": "splent_feature_auth",
+          "version": "v1.28.2",
+          "env": null
+        },
+        {
+          "short": "autodeploy",
+          "org": "splent-io",
+          "package": "splent_feature_autodeploy",
+          "version": "v0.5.1",
+          "env": null
+        },
+        {
+          "short": "file_manager",
+          "org": "splent-io",
+          "package": "splent_feature_file_manager",
+          "version": "v0.1.6",
+          "env": null
+        },
+        {
+          "short": "lab_groups",
+          "org": "splent-io",
+          "package": "splent_feature_lab_groups",
+          "version": "v0.1.1",
+          "env": null
+        },
+        {
+          "short": "lab_sessions",
+          "org": "splent-io",
+          "package": "splent_feature_lab_sessions",
+          "version": "v0.3.1",
+          "env": null
+        },
+        {
+          "short": "lab_storage",
+          "org": "splent-io",
+          "package": "splent_feature_lab_storage",
+          "version": "v0.3.3",
+          "env": null
+        },
+        {
+          "short": "lab_vscode",
+          "org": "splent-io",
+          "package": "splent_feature_lab_vscode",
+          "version": "v0.1.0",
+          "env": null
+        },
+        {
+          "short": "mail",
+          "org": "splent-io",
+          "package": "splent_feature_mail",
+          "version": "v1.8.0",
+          "env": null
+        },
+        {
+          "short": "mcp",
+          "org": "splent-io",
+          "package": "splent_feature_mcp",
+          "version": "v0.1.3",
+          "env": null
+        },
+        {
+          "short": "model_memory",
+          "org": "splent-io",
+          "package": "splent_feature_model_memory",
+          "version": "v0.1.8",
+          "env": null
+        },
+        {
+          "short": "node_monitor",
+          "org": "splent-io",
+          "package": "splent_feature_node_monitor",
+          "version": "v0.1.5",
+          "env": null
+        },
+        {
+          "short": "public",
+          "org": "splent-io",
+          "package": "splent_feature_public",
+          "version": "v1.13.0",
+          "env": null
+        },
+        {
+          "short": "reservations",
+          "org": "splent-io",
+          "package": "splent_feature_reservations",
+          "version": "v0.3.0",
+          "env": null
+        },
+        {
+          "short": "reset",
+          "org": "splent-io",
+          "package": "splent_feature_reset",
+          "version": "v2.4.2",
+          "env": null
+        },
+        {
+          "short": "session_filesystem",
+          "org": "splent-io",
+          "package": "splent_feature_session_filesystem",
+          "version": "v1.3.0",
+          "env": null
+        },
+        {
+          "short": "settings",
+          "org": "splent-io",
+          "package": "splent_feature_settings",
+          "version": "v0.6.1",
+          "env": null
+        },
+        {
+          "short": "signup",
+          "org": "splent-io",
+          "package": "splent_feature_signup",
+          "version": "v0.6.1",
+          "env": null
+        },
+        {
+          "short": "skin_console",
+          "org": "splent-io",
+          "package": "splent_feature_skin_console",
+          "version": "v0.1.2",
+          "env": null
+        },
+        {
+          "short": "theme",
+          "org": "splent-io",
+          "package": "splent_feature_theme",
+          "version": "v0.17.1",
+          "env": null
+        },
+        {
+          "short": "workgroups",
+          "org": "splent-io",
+          "package": "splent_feature_workgroups",
+          "version": "v0.2.1",
+          "env": null
+        }
+      ],
+      "cli_version": "1.63.1",
+      "readme": "# spark_ui\n\nThe booking portal of a laboratory's shared machines, with a calendar of reservations, sessions on each machine and storage per person. Derived from the `labcompute` product line.\n\n## Try it on your computer\n\nYou need Docker, Git and Make. On Windows, run everything inside WSL.\n\n### 1. Prepare the workspace\n\nThe last command opens the SPLENT terminal. If you\nalready have a workspace, only clone the product in it.\n\n```bash\ntouch ~/.gitconfig\nmkdir splent_workspace && cd splent_workspace\ngit clone https://git.splent.io/splent-io/splent_framework.git\ngit clone https://git.splent.io/splent-io/splent_cli.git\ngit clone https://git.splent.io/splent-io/spark_ui.git\ncd splent_cli && make setup\n```\n\n### 2. Start the product\n\nRun these in the SPLENT terminal. The first time takes\na few minutes. The last one prints the address to open.\n\n```bash\nsplent product:select spark_ui\nsplent product:derive --dev\nsplent product:port\n```\n\n## Put it in production\n\nYou need a Linux server with Docker and Git. The image is already built, so\nSPLENT is not installed there.\n\n### 1. Download it\n\n```bash\ngit clone https://git.splent.io/splent-io/spark_ui.git\ncd spark_ui/deploy\ncp .env.example .env\n```\n\n### 2. Set it up\n\nThis gives a random value to every required password that is\nstill empty. If `.env` has an empty `NGINX_SERVER_NAME`, write your domain in it.\n\n```bash\nfor v in $(grep -A1 \"^# required\" .env | grep -oE \"^[A-Z_]+_(SECRET|KEY|PASSWORD|TOKEN)\"); do\n  sed -i \"s|^$v=$|$v=$(openssl rand -hex 32)|\" .env\ndone\n```\n\n### 3. Start it\n\nIn a minute it answers on the server at\n`http://localhost:5745`.\n\n```bash\ndocker compose up -d\n```\n\nTo book real machines, write their addresses in `LAB_SESSIONS_NODE_ADDRESSES`\nand the storage server in `LAB_STORAGE_SSH_TARGET`, both in `.env`. The ones\nthere are examples.\n\n### 4. Create your account\n\nIt starts with no users. Write your own address, and\nit asks for a password.\n\n```bash\ndocker compose exec spark_ui_web_deploy splent feature:auth create-user you@example.com --role admin\n```\n\n### Update it later\n\nRun these in the same folder.\n\n```bash\ngit pull\ndocker compose pull\ndocker compose up -d\n```\n\n## Everyday commands\n\nRun them in the SPLENT terminal.\n\n| Command | What it does |\n|---------|--------------|\n| `splent product:up --dev` | Start the product |\n| `splent product:down --dev` | Stop it |\n| `splent product:logs` | See what the app says |\n| `splent feature:status` | See its features |\n| `splent doctor` | Diagnose the workspace |\n\nThe rest is in the [documentation](https://docs.splent.io).\n",
+      "repository": {
+        "url": "https://git.splent.io/splent-io/spark_ui",
+        "description": "Spark diverso: the booking portal of the lab DGX Spark machines (labcompute)"
+      }
+    },
+    {
       "id": "splent-io/splent_marketplace_app",
       "name": "splent_marketplace_app",
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/splent_marketplace_app",
-      "version": "v0.6.0",
+      "version": "v0.6.1",
       "description": "The SPLENT marketplace, where features, product lines and products are browsed, configured and published.",
       "spl": {
         "name": "marketplace_spl",
@@ -16519,7 +16709,7 @@
           "short": "marketplace",
           "org": "splent-io",
           "package": "splent_feature_marketplace",
-          "version": "v0.8.1",
+          "version": "v0.8.2",
           "env": null
         },
         {
@@ -16554,7 +16744,7 @@
           "short": "spl_registry",
           "org": "splent-io",
           "package": "splent_feature_spl_registry",
-          "version": "v0.9.0",
+          "version": "v0.9.1",
           "env": null
         },
         {
@@ -16578,8 +16768,8 @@
       "org": "diverso-lab",
       "host": "github.com",
       "ref": "github.com/diverso-lab/uvlhub",
-      "version": "v3.0.17",
-      "description": "",
+      "version": "v3.0.18",
+      "description": "The open repository of UVL feature models, integrated with Zenodo and flamapy.",
       "spl": {
         "name": "openhubs_spl",
         "doi": "10.5281/zenodo.23859989",
@@ -16924,7 +17114,7 @@
         }
       ],
       "cli_version": "1.61.0",
-      "readme": "# uvlhub\n\nThe open repository of UVL feature models, live at <https://www.uvlhub.io>.\nuvlhub 3.0 is built with SPLENT and derived from the `openhubs_spl` product line\n(OpenHubs).\n\nThis repository is a thin shell. It declares which features the product installs\n(see `pyproject.toml`) and SPLENT composes, validates and runs them.\n\n## Run it locally\n\nYour machine only needs **Docker**, **Git** and **GNU Make**. Python, Node and\nthe database all live inside containers, so nothing else has to be installed.\n\n### 1. Create a workspace\n\nA SPLENT product is not standalone. It lives in a workspace folder next to the\nSPLENT tooling repositories.\n\n```bash\nmkdir splent_workspace && cd splent_workspace\ngit clone https://git.splent.io/splent-io/splent_framework.git\ngit clone https://git.splent.io/splent-io/splent_cli.git\ngit clone https://github.com/diverso-lab/uvlhub.git uvlhub_splent\n```\n\nThose three are all you need to run the product. The variability model this\nproduct derives from is not one of them: `pyproject.toml` records its DOI under\n`[tool.splent.spl_model]`, so the CLI downloads it once from UVLHub and caches\nit under `.splent_cache/spls/`.\n\n### 2. Check your Git config file\n\nThe CLI container mounts your `~/.gitconfig`. If that file does not exist,\nDocker creates it as an empty directory and installing features fails later.\nCreate it once as a real file.\n\n```bash\nrm -rf ~/.gitconfig && touch ~/.gitconfig\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\n\n### 3. Start the SPLENT CLI\n\n```bash\ncd splent_cli\nmake setup\n```\n\nThat prepares the workspace `.env`, starts the CLI container and drops you\ninside it. Every `splent` command below runs in there. From the host you can\nalso use `docker exec splent_cli_container splent <command>`.\n\n### 4. Bring the product up\n\n```bash\nsplent product:select uvlhub_splent\nsplent product:resolve        # install the features declared in pyproject.toml\nsplent product:derive --dev   # build images, run migrations, start the stack\nsplent db:seed -y             # load demo data, optional\n```\n\nThe first derive downloads images and compiles assets, so give it a few minutes.\nWhen it finishes the app is served at <http://localhost:5012>, and\n`splent product:port` prints that URL again whenever you need it.\n\n## Everyday commands\n\n| Command | What it does |\n|---------|--------------|\n| `splent product:up --dev` | Start the stack |\n| `splent product:down --dev` | Stop the stack |\n| `splent product:restart` | Restart the Flask app |\n| `splent product:logs` | Tail the container logs |\n| `splent product:console` | Python shell with the app loaded |\n| `splent feature:status` | Features installed in this product |\n| `splent db:migrate` | Generate and apply a migration |\n| `splent product:port` | Print the local URL |\n\n## Frozen URLs\n\n`frozen_urls.toml` lists every public address uvlhub.io 2.12 hands out that\nthis product keeps answering, and `tests/test_frozen_urls.py` checks it\nagainst the app the product builds: the rules it serves, and the CORS and\nthe sign-in answer flamapyIDE relies on. `splent product:test` runs it with\nthe product's other tests, after the features', and so does the CI. To run\nthe product's tests alone, under the lock every test run shares:\n\n```bash\ndocker exec -u splent splent_cli_container bash -lc 'cd /workspace && flock /tmp/splent-test.lock splent product:test --own-tests'\n```\n\nIts docstring says how to run it against working copies of the features.\n\n## Continuous integration\n\nEvery push to `main` and every pull request runs\n`.forgejo/workflows/splent-validate.yml` on the forge. `splent\nproduct:sync-template --ci` wrote it, with one step of uvlhub's own in the\ntest job, \"Fetch the line's model\": without the model that job loaded the\nfeatures in `pyproject.toml` order, and the migrations of an empty\ndatabase failed. That edit means the commands that change the pins no\nlonger rewrite the file. `splent product:drift -v` shows what the\ntemplate has changed since; apply it with `product:sync-template --ci`\nand put the step back, until the CLI's template fetches the model itself.\n\n- **validate** resolves the pinned releases in a clean clone (anonymously,\n  so every pinned feature has to be public) and runs `product:validate`:\n  the selection against the `openhubs_spl` model, the features' contracts,\n  imports, refiners and parameters. Then `product:build --no-image`, and it\n  fails when what the build writes differs from what is committed:\n  `deploy/`, `splent.contracts.json`, `docker/spl/` and\n  `docker/requirements.lock`. Last, `check:vendor`: none of the commercial\n  theme uvlhub 2.x was drawn with, in the product or in any feature it\n  pins, for production or development. It searches by content, prose\n  included, so not even this readme names the theme.\n- **lint** runs Ruff 0.11.8, the CLI's, on `src/uvlhub_splent`.\n- **test**, once validate passes, stands in for the web container: MariaDB\n  11.4, Redis, Elasticsearch and MailHog as services, the framework and the\n  CLI at `[tool.splent.runtime]`, every migration applied to an empty\n  database, and `splent product:test`: the unit, integration and\n  functional tests of every feature at its pinned release with the\n  product's refiners, then the product's own under `tests/`.\n\nThe product's own tests are the public contract (`test_frozen_urls.py`),\nproduction as uvlhub deploys it (`test_deploy.py`: one host, files on\nvolumes, the probes, the Docker socket), the boot in production\n(`test_production.py`), the seed of a development database\n(`test_seeders.py`) and the application shell (`test_shell.py`).\n\n`splent-upgrade.yml` opens a pull request with newer feature releases\nevery Monday. Nothing deploys from the CI: a release is\n`splent product:release`, by hand.\n\n### When validate says the deploy artifacts differ\n\nThey are generated, never edited. After a change to the pins, to\n`docker/docker-compose.prod.yml` or to an env example, run the build and\ncommit what it changes:\n\n```bash\nsplent product:build --no-image\ngit add deploy splent.contracts.json docker/spl docker/requirements.lock pyproject.toml\n```\n\n### What the CI does not run\n\nThe definition of done asks for more than the CI checks today (DoD-2.3):\n\n- **CSRF.** The tests run with `WTF_CSRF_ENABLED = False`, the framework's\n  `TestingConfig`: the forms are posted without their token, so the\n  integration on MariaDB with CSRF on is not covered.\n- **End to end.** No browser runs: the features' `e2e` and `load` levels\n  are left out of `product:test`, and there is no Playwright and no\n  accessibility check (axe).\n- **The migrator.** `tests/migration_v2` needs a MariaDB of its own and is\n  skipped (`bash tests/migration_v2/run_with_throwaway_db.sh` runs it).\n- **The image.** The production image is not built, scanned or started,\n  and no dependency audit (pip-audit, npm audit) or secret scan runs.\n- **The front end.** No JavaScript, CSS or template lint, no compiled\n  assets, and Ruff does not read `tests/`.\n\n## Deploy to production\n\n`splent product:build` (the CI runs it) merges `docker/.env.prod.example` with\nwhat every pinned feature declares into `deploy/.env.example`, and\n`splent product:deploy` turns it into `deploy/.env` on the server, generating\nthe database and service passwords and asking for what only the operator\nknows. `docker/.env.prod.example` explains each value; this is the picture.\n\n```\nbrowser --443--> TLS terminator on the host --127.0.0.1:92--> nginx (splent_feature_nginx) --> uvlhub_splent_web_deploy:5000\n```\n\nThe nginx feature listens on HTTP only, so HTTPS comes from a terminator on\nthe host (nginx, Caddy, Traefik). Point it at nginx, `NGINX_HTTP_HOST_PORT`\n(92 with this product's port offset), not at the web port 5012: the Host\ncheck, the rate limit on the account forms, the long timeouts of the Zenodo\nroutes and the redacted access log are nginx's. The terminator has to\n\n- keep the Host it received (Caddy does by default; nginx needs\n  `proxy_set_header Host $host`);\n- set `X-Forwarded-For` and `X-Forwarded-Proto`;\n- wait as long as nginx does on the publishing routes, 600 s, or simply on\n  everything (nginx's own default is 60 s).\n\n`product:deploy` asks for:\n\n| Variable | What to give |\n|---|---|\n| `SERVER_NAME` | The public host, `www.uvlhub.io`. Every absolute link names it, and the app refuses any other Host (400, no page). |\n| `OAUTH_REDIRECT_BASE_URL` | `https://www.uvlhub.io`, the base of the ORCID and GitHub callbacks. |\n| `NGINX_SERVER_NAME` | The name nginx serves the site by, `www.uvlhub.io`. Any other Host is refused. |\n| `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | The SMTP account (STARTTLS on 587). The deploy offers a random `MAIL_PASSWORD`: type the real one. |\n| `ZENODO_ACCESS_TOKEN` | A Zenodo token with `deposit:write` and `deposit:actions`. |\n| `BACKUP_HOST_DIR`, `BACKUP_DESTINATION` | Where the backups go, which D19 has not decided yet: the directory of the host where another machine's disk is mounted, with `BACKUP_DESTINATION=/backups`, or an `s3://bucket/prefix` (then the mount goes from the compose file). |\n| `BACKUP_AGE_RECIPIENTS` | The `age1...` public keys the backups are encrypted to, made with `age-keygen` off the server. |\n\nand generates `SECRET_KEY`, the MariaDB passwords, `REDIS_PASSWORD` (redis\nruns with a password in production) and `ELASTICSEARCH_PASSWORD` (the node\nruns with security on, and the app signs in as `elastic`).\n\nand, optionally, `NGINX_REDIRECT_SERVER_NAMES=uvlhub.io`: the bare domain\ngets a 301 to `https://www.uvlhub.io` with its path, so old links keep\nworking and the app never sees another name.\n\nTwo values follow from the topology:\n\n- `NGINX_TRUSTED_PROXY_CIDRS=172.16.0.0/12` with `NGINX_BIND_HOST=127.0.0.1`.\n  nginx believes the terminator, which arrives from the docker network's\n  gateway (the `peer=` field of nginx's access log shows it), and nobody else\n  can reach the port.\n- `SPLENT_TRUSTED_PROXIES=1`. nginx is the only hop the app talks to, and it\n  forwards one `X-Forwarded-For` (the client), one `X-Forwarded-Proto` and\n  one `X-Forwarded-Host`. 2 would make the app look for two values in each\n  and ignore the one it finds: `http://` links, which GitHub refuses as a\n  callback, cookies without `Secure` and no HSTS.\n\nA publication runs in the background, and the request that starts it waits\nfor the DOI at most `DATASET_PUBLISH_WAIT=540` seconds; past it API v1\nanswers 503 `publication_pending` with where to follow it, and the web 202\n(dataset's D5, option a). nginx gives the publishing routes and the ZIP\ndownloads `NGINX_LONG_REQUEST_TIMEOUT=600s`, more than the wait, and\ngunicorn gets `GUNICORN_TIMEOUT=630`, a little more again.\n`DATASET_PUBLISH_MAX_IN_FLIGHT=0` puts no limit on the publications of one\naccount under way at once, since the marketplace publishes from one.\n\nLeft to the operator on purpose:\n\n- `ZENODO_ALLOW_PRODUCTION=true` goes into `deploy/.env` of the one\n  deployment that publishes the hub's real records, never into a file every\n  build reads, since its DOIs are permanent.\n- `ORCID_CLIENT_*` and `GITHUB_CLIENT_*`: empty turns that sign-in off.\n\n`NGINX_REDIRECT_SERVER_NAMES`, the pinned `X-Forwarded-Host` and nginx's\nhealthcheck take effect with the release of `splent_feature_nginx` after\n1.4.0, the version pinned today, and autodeploy's digest, migration step\nand `/readyz` wait with its release after 0.2.0.\n\n### One host\n\nuvlhub answers by `SERVER_NAME` alone. nginx closes the connection of any\nHost that is not `NGINX_SERVER_NAME`, redirects `NGINX_REDIRECT_SERVER_NAMES`\nto it, and forwards the Host it matched, never one a client sent in\n`X-Forwarded-Host`. The app checks again (`TRUSTED_HOSTS`, which defaults to\n`SERVER_NAME` and `localhost`, the name the deploy's probe uses inside the\ncontainer) and builds every absolute link, mails and callbacks included,\nwith `SERVER_NAME`. `tests/test_deploy.py` sends a forged Host and checks\nthe links.\n\n### Files, deploys and backups\n\n- Dataset files live under `PROTECTED_UPLOADS_DIR`, on the named volume\n  `uvlhub_splent_web_deploy_protected_uploads`. The compose file gives the\n  app the very path the volume is mounted at, so the two cannot disagree.\n  The public uploads and the database are on named volumes too.\n- The web service is healthy when `/readyz` answers 200: the database and\n  the session store answer.\n- `splent_feature_autodeploy` deploys every release in its own container,\n  the only one with the Docker socket. It runs the release by its digest,\n  backs up, migrates once in a one-off container, waits for `/readyz`, and\n  rolls back when the release is not ready, restoring the database when the\n  migration failed or changed the schema. Its README has the details.\n- Elasticsearch is derived from the database and the files and is not\n  backed up: after a restore, `splent feature:explore reindex` rebuilds it.\n- `splent_feature_backup` dumps the database and archives every storage\n  root (`BACKUP_PATHS`: the protected and public uploads and the archive,\n  the targets of those volumes), encrypted with age to\n  `BACKUP_AGE_RECIPIENTS`, to `BACKUP_DESTINATION`, off the host. The\n  server holds the public keys only. `feature:backup verify` checks that\n  every file a `Hubfile` row names is on disk with its size, and\n  `feature:backup restore latest --identity-file -` is the restore drill,\n  the private key coming from your machine on standard input; its README\n  has the real restore. `tests/test_deploy.py` checks that every storage\n  root is backed up.\n\n### Scheduled jobs\n\nThe features declare their periodic jobs in `[tool.splent.schedule]`, and\nthe app runs them: the framework's scheduler, on in the production profile,\nlives in the web container's server processes, and one of them leads by a\nlock in the product's Redis. Nothing is set up on the host, and a deploy\n(autodeploy included) takes the jobs along with the new image.\n\n| Job | When (UTC) | Command |\n|-----|------------|---------|\n| `backup.daily` | `15 3 * * *` | `feature:backup run --tag daily` |\n| `dataset.publication-reconcile` | `*/15 * * * *` | `feature:dataset publication-reconcile` |\n| `mail.retry` | `*/15 * * * *` | `feature:mail retry` |\n| `mail.purge` | `20 4 * * *` | `feature:mail purge` |\n| `hubfile.uploads-cleanup` | `0 * * * *` | `feature:hubfile uploads-cleanup` |\n| `dataset.dump` | `30 * * * *` | `feature:dataset dump` |\n| `apikeys.notify-expiring` | `40 3 * * *` | `feature:apikeys notify-expiring` |\n| `apikeys.purge` | `50 3 * * 0` | `feature:apikeys purge` |\n| `audit.purge` | `30 4 * * *` | `feature:audit purge` |\n| `uvl.check-watch` | `10 5 * * *` | `feature:uvl check --watch` |\n\n```bash\ndocker exec -u splent uvlhub_splent_web_deploy splent schedule:list\ndocker exec -u splent uvlhub_splent_web_deploy splent schedule:run uvl.check-watch\n```\n\n`schedule:list` shows each job with its next and last run and which\nprocess leads (`--check` exits with 1 when something needs attention);\n`schedule:run` runs one now. A run that fails or outlives its timeout is\nreported as degraded, which observability mails. To move a job, change its\ntimeout or turn it off, write it by its id in this pyproject's\n`[tool.splent.schedule]` (`\"mail.purge\" = \"off\"`); `SPLENT_SCHEDULER=off`\nin `deploy/.env` stops them all.\n\n- `backup run` takes the daily backup and prunes those older than\n  `BACKUP_RETENTION_DAYS` (30), keeping the newest `BACKUP_KEEP_MIN` (7),\n  and exits with 1 when it could not back up.\n- `publication-reconcile` settles what the publications left behind: it\n  keeps the DOI of a publication Zenodo minted while the hub was not\n  listening (a worker restarted half way), with its concept DOI, deletes\n  the draft of one that stopped before, sends the metadata changes that\n  waited (`sync_pending`), and lists what it could not settle, exiting\n  with 1 then. `--dry-run` only asks Zenodo.\n- `mail retry` sends again what lost its retries, `mail purge` drops what\n  is older than `MAIL_OUTBOX_KEEP_DAYS`.\n- `uploads-cleanup` removes the uploads that expired with their files.\n- `dataset dump` builds the ZIP of every public dataset, which Download all\n  sends, and brings it up to date when a publication's own update was lost.\n- `notify-expiring` mails the owners of the tokens about to expire, and\n  `apikeys purge` deletes the ones revoked or expired long ago.\n- `audit purge` deletes the audit events older than\n  `AUDIT_RETENTION_DAYS` (90, D19).\n- `uvl check --watch` checks the stored UVL models that are new or changed\n  since its last run, and raises one alert (email, through observability)\n  when models that pass no more, or never passed, appear. Its first run\n  checks every model (about 2.5 hours on uvlhub.io) and only records\n  which fail today, the LLM dataset's among them; a new uvlparser or\n  flamapy checks every model again. It always exits with 0.\n\nThe others exit with 0 when there is nothing to do.\n\n## Migrating uvlhub.io 2.12\n\n`python -m uvlhub_splent.migration_v2` is the migrator of the cutover: it\nrestores a dump of v2.12, builds an empty `uvlhub3` with the pinned\nfeatures' migrations and fills it, held to a versioned data contract\n(`src/uvlhub_splent/migration_v2/contract.toml`). Its tests run on a MariaDB\nof their own:\n\n```bash\nbash uvlhub_splent/tests/migration_v2/run_with_throwaway_db.sh -q\n```\n\n[docs/migration_v2.md](docs/migration_v2.md) has the stages, how to run\nit, the contract and where it departs from the plan.\n\n## When something looks wrong\n\n```bash\nsplent product:logs       # what the app actually says\nsplent doctor             # full workspace diagnosis\n```\n\n`splent product:validate` goes further and checks that the feature selection\nsatisfies the variability model, downloading the model first if this machine\nhas never seen it.\n\n## Documentation\n\nEverything else, from the feature catalog and the UVL variability model to the\nfull command reference and deployment, lives at\n[docs.splent.io](https://docs.splent.io).\n",
+      "readme": "# uvlhub\n\nThe open repository of UVL feature models, live at <https://www.uvlhub.io>.\nuvlhub 3.0 is built with SPLENT and derived from the `openhubs_spl` product line\n(OpenHubs).\n\nThis repository is a thin shell. It declares which features the product installs\n(see `pyproject.toml`) and SPLENT composes, validates and runs them.\n\n## Run it locally\n\nYour machine only needs **Docker**, **Git** and **GNU Make**. Python, Node and\nthe database all live inside containers, so nothing else has to be installed.\n\n### 1. Create a workspace\n\nA SPLENT product is not standalone. It lives in a workspace folder next to the\nSPLENT tooling repositories.\n\n```bash\nmkdir splent_workspace && cd splent_workspace\ngit clone https://git.splent.io/splent-io/splent_framework.git\ngit clone https://git.splent.io/splent-io/splent_cli.git\ngit clone https://github.com/diverso-lab/uvlhub.git uvlhub_splent\n```\n\nThose three are all you need to run the product. The variability model this\nproduct derives from is not one of them: `pyproject.toml` records its DOI under\n`[tool.splent.spl_model]`, so the CLI downloads it once from UVLHub and caches\nit under `.splent_cache/spls/`.\n\n### 2. Check your Git config file\n\nThe CLI container mounts your `~/.gitconfig`. If that file does not exist,\nDocker creates it as an empty directory and installing features fails later.\nCreate it once as a real file.\n\n```bash\n[ -d ~/.gitconfig ] && rmdir ~/.gitconfig\ntouch ~/.gitconfig\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\n\n### 3. Start the SPLENT CLI\n\n```bash\ncd splent_cli\nmake setup\n```\n\nThat prepares the workspace `.env`, starts the CLI container and drops you\ninside it. Every `splent` command below runs in there. From the host you can\nalso use `docker exec splent_cli_container splent <command>`.\n\n### 4. Bring the product up\n\n```bash\nsplent product:select uvlhub_splent\nsplent product:resolve        # install the features declared in pyproject.toml\nsplent product:derive --dev   # build images, run migrations, start the stack\nsplent db:seed -y             # load demo data, optional\n```\n\nThe first derive downloads images and compiles assets, so give it a few minutes.\nWhen it finishes the app is served at <http://localhost:5012>, and\n`splent product:port` prints that URL again whenever you need it.\n\n## Everyday commands\n\n| Command | What it does |\n|---------|--------------|\n| `splent product:up --dev` | Start the stack |\n| `splent product:down --dev` | Stop the stack |\n| `splent product:restart` | Restart the Flask app |\n| `splent product:logs` | Tail the container logs |\n| `splent product:console` | Python shell with the app loaded |\n| `splent feature:status` | Features installed in this product |\n| `splent db:migrate` | Generate and apply a migration |\n| `splent product:port` | Print the local URL |\n\n## Frozen URLs\n\n`frozen_urls.toml` lists every public address uvlhub.io 2.12 hands out that\nthis product keeps answering, and `tests/test_frozen_urls.py` checks it\nagainst the app the product builds: the rules it serves, and the CORS and\nthe sign-in answer flamapyIDE relies on. `splent product:test` runs it with\nthe product's other tests, after the features', and so does the CI. To run\nthe product's tests alone, under the lock every test run shares:\n\n```bash\ndocker exec -u splent splent_cli_container bash -lc 'cd /workspace && flock /tmp/splent-test.lock splent product:test --own-tests'\n```\n\nIts docstring says how to run it against working copies of the features.\n\n## Continuous integration\n\nEvery push to `main` and every pull request runs\n`.forgejo/workflows/splent-validate.yml` on the forge. `splent\nproduct:sync-template --ci` wrote it, with one step of uvlhub's own in the\ntest job, \"Fetch the line's model\": without the model that job loaded the\nfeatures in `pyproject.toml` order, and the migrations of an empty\ndatabase failed. That edit means the commands that change the pins no\nlonger rewrite the file. `splent product:drift -v` shows what the\ntemplate has changed since; apply it with `product:sync-template --ci`\nand put the step back, until the CLI's template fetches the model itself.\n\n- **validate** resolves the pinned releases in a clean clone (anonymously,\n  so every pinned feature has to be public) and runs `product:validate`:\n  the selection against the `openhubs_spl` model, the features' contracts,\n  imports, refiners and parameters. Then `product:build --no-image`, and it\n  fails when what the build writes differs from what is committed:\n  `deploy/`, `splent.contracts.json`, `docker/spl/` and\n  `docker/requirements.lock`. Last, `check:vendor`: none of the commercial\n  theme uvlhub 2.x was drawn with, in the product or in any feature it\n  pins, for production or development. It searches by content, prose\n  included, so not even this readme names the theme.\n- **lint** runs Ruff 0.11.8, the CLI's, on `src/uvlhub_splent`.\n- **test**, once validate passes, stands in for the web container: MariaDB\n  11.4, Redis, Elasticsearch and MailHog as services, the framework and the\n  CLI at `[tool.splent.runtime]`, every migration applied to an empty\n  database, and `splent product:test`: the unit, integration and\n  functional tests of every feature at its pinned release with the\n  product's refiners, then the product's own under `tests/`.\n\nThe product's own tests are the public contract (`test_frozen_urls.py`),\nproduction as uvlhub deploys it (`test_deploy.py`: one host, files on\nvolumes, the probes, the Docker socket), the boot in production\n(`test_production.py`), the seed of a development database\n(`test_seeders.py`) and the application shell (`test_shell.py`).\n\n`splent-upgrade.yml` opens a pull request with newer feature releases\nevery Monday. Nothing deploys from the CI: a release is\n`splent product:release`, by hand.\n\n### When validate says the deploy artifacts differ\n\nThey are generated, never edited. After a change to the pins, to\n`docker/docker-compose.prod.yml` or to an env example, run the build and\ncommit what it changes:\n\n```bash\nsplent product:build --no-image\ngit add deploy splent.contracts.json docker/spl docker/requirements.lock pyproject.toml\n```\n\n### What the CI does not run\n\nThe definition of done asks for more than the CI checks today (DoD-2.3):\n\n- **CSRF.** The tests run with `WTF_CSRF_ENABLED = False`, the framework's\n  `TestingConfig`: the forms are posted without their token, so the\n  integration on MariaDB with CSRF on is not covered.\n- **End to end.** No browser runs: the features' `e2e` and `load` levels\n  are left out of `product:test`, and there is no Playwright and no\n  accessibility check (axe).\n- **The migrator.** `tests/migration_v2` needs a MariaDB of its own and is\n  skipped (`bash tests/migration_v2/run_with_throwaway_db.sh` runs it).\n- **The image.** The production image is not built, scanned or started,\n  and no dependency audit (pip-audit, npm audit) or secret scan runs.\n- **The front end.** No JavaScript, CSS or template lint, no compiled\n  assets, and Ruff does not read `tests/`.\n\n## Deploy to production\n\n`splent product:build` (the CI runs it) merges `docker/.env.prod.example` with\nwhat every pinned feature declares into `deploy/.env.example`, and\n`splent product:deploy` turns it into `deploy/.env` on the server, generating\nthe database and service passwords and asking for what only the operator\nknows. `docker/.env.prod.example` explains each value; this is the picture.\n\n```\nbrowser --443--> TLS terminator on the host --127.0.0.1:92--> nginx (splent_feature_nginx) --> uvlhub_splent_web_deploy:5000\n```\n\nThe nginx feature listens on HTTP only, so HTTPS comes from a terminator on\nthe host (nginx, Caddy, Traefik). Point it at nginx, `NGINX_HTTP_HOST_PORT`\n(92 with this product's port offset), not at the web port 5012: the Host\ncheck, the rate limit on the account forms, the long timeouts of the Zenodo\nroutes and the redacted access log are nginx's. The terminator has to\n\n- keep the Host it received (Caddy does by default; nginx needs\n  `proxy_set_header Host $host`);\n- set `X-Forwarded-For` and `X-Forwarded-Proto`;\n- wait as long as nginx does on the publishing routes, 600 s, or simply on\n  everything (nginx's own default is 60 s).\n\n`product:deploy` asks for:\n\n| Variable | What to give |\n|---|---|\n| `SERVER_NAME` | The public host, `www.uvlhub.io`. Every absolute link names it, and the app refuses any other Host (400, no page). |\n| `OAUTH_REDIRECT_BASE_URL` | `https://www.uvlhub.io`, the base of the ORCID and GitHub callbacks. |\n| `NGINX_SERVER_NAME` | The name nginx serves the site by, `www.uvlhub.io`. Any other Host is refused. |\n| `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | The SMTP account (STARTTLS on 587). The deploy offers a random `MAIL_PASSWORD`: type the real one. |\n| `ZENODO_ACCESS_TOKEN` | A Zenodo token with `deposit:write` and `deposit:actions`. |\n| `BACKUP_HOST_DIR`, `BACKUP_DESTINATION` | Where the backups go, which D19 has not decided yet: the directory of the host where another machine's disk is mounted, with `BACKUP_DESTINATION=/backups`, or an `s3://bucket/prefix` (then the mount goes from the compose file). |\n| `BACKUP_AGE_RECIPIENTS` | The `age1...` public keys the backups are encrypted to, made with `age-keygen` off the server. |\n\nand generates `SECRET_KEY`, the MariaDB passwords, `REDIS_PASSWORD` (redis\nruns with a password in production) and `ELASTICSEARCH_PASSWORD` (the node\nruns with security on, and the app signs in as `elastic`).\n\nand, optionally, `NGINX_REDIRECT_SERVER_NAMES=uvlhub.io`: the bare domain\ngets a 301 to `https://www.uvlhub.io` with its path, so old links keep\nworking and the app never sees another name.\n\nTwo values follow from the topology:\n\n- `NGINX_TRUSTED_PROXY_CIDRS=172.16.0.0/12` with `NGINX_BIND_HOST=127.0.0.1`.\n  nginx believes the terminator, which arrives from the docker network's\n  gateway (the `peer=` field of nginx's access log shows it), and nobody else\n  can reach the port.\n- `SPLENT_TRUSTED_PROXIES=1`. nginx is the only hop the app talks to, and it\n  forwards one `X-Forwarded-For` (the client), one `X-Forwarded-Proto` and\n  one `X-Forwarded-Host`. 2 would make the app look for two values in each\n  and ignore the one it finds: `http://` links, which GitHub refuses as a\n  callback, cookies without `Secure` and no HSTS.\n\nA publication runs in the background, and the request that starts it waits\nfor the DOI at most `DATASET_PUBLISH_WAIT=540` seconds; past it API v1\nanswers 503 `publication_pending` with where to follow it, and the web 202\n(dataset's D5, option a). nginx gives the publishing routes and the ZIP\ndownloads `NGINX_LONG_REQUEST_TIMEOUT=600s`, more than the wait, and\ngunicorn gets `GUNICORN_TIMEOUT=630`, a little more again.\n`DATASET_PUBLISH_MAX_IN_FLIGHT=0` puts no limit on the publications of one\naccount under way at once, since the marketplace publishes from one.\n\nLeft to the operator on purpose:\n\n- `ZENODO_ALLOW_PRODUCTION=true` goes into `deploy/.env` of the one\n  deployment that publishes the hub's real records, never into a file every\n  build reads, since its DOIs are permanent.\n- `ORCID_CLIENT_*` and `GITHUB_CLIENT_*`: empty turns that sign-in off.\n\n`NGINX_REDIRECT_SERVER_NAMES`, the pinned `X-Forwarded-Host` and nginx's\nhealthcheck take effect with the release of `splent_feature_nginx` after\n1.4.0, the version pinned today, and autodeploy's digest, migration step\nand `/readyz` wait with its release after 0.2.0.\n\n### One host\n\nuvlhub answers by `SERVER_NAME` alone. nginx closes the connection of any\nHost that is not `NGINX_SERVER_NAME`, redirects `NGINX_REDIRECT_SERVER_NAMES`\nto it, and forwards the Host it matched, never one a client sent in\n`X-Forwarded-Host`. The app checks again (`TRUSTED_HOSTS`, which defaults to\n`SERVER_NAME` and `localhost`, the name the deploy's probe uses inside the\ncontainer) and builds every absolute link, mails and callbacks included,\nwith `SERVER_NAME`. `tests/test_deploy.py` sends a forged Host and checks\nthe links.\n\n### Files, deploys and backups\n\n- Dataset files live under `PROTECTED_UPLOADS_DIR`, on the named volume\n  `uvlhub_splent_web_deploy_protected_uploads`. The compose file gives the\n  app the very path the volume is mounted at, so the two cannot disagree.\n  The public uploads and the database are on named volumes too.\n- The web service is healthy when `/readyz` answers 200: the database and\n  the session store answer.\n- `splent_feature_autodeploy` deploys every release in its own container,\n  the only one with the Docker socket. It runs the release by its digest,\n  backs up, migrates once in a one-off container, waits for `/readyz`, and\n  rolls back when the release is not ready, restoring the database when the\n  migration failed or changed the schema. Its README has the details.\n- Elasticsearch is derived from the database and the files and is not\n  backed up: after a restore, `splent feature:explore reindex` rebuilds it.\n- `splent_feature_backup` dumps the database and archives every storage\n  root (`BACKUP_PATHS`: the protected and public uploads and the archive,\n  the targets of those volumes), encrypted with age to\n  `BACKUP_AGE_RECIPIENTS`, to `BACKUP_DESTINATION`, off the host. The\n  server holds the public keys only. `feature:backup verify` checks that\n  every file a `Hubfile` row names is on disk with its size, and\n  `feature:backup restore latest --identity-file -` is the restore drill,\n  the private key coming from your machine on standard input; its README\n  has the real restore. `tests/test_deploy.py` checks that every storage\n  root is backed up.\n\n### Scheduled jobs\n\nThe features declare their periodic jobs in `[tool.splent.schedule]`, and\nthe app runs them: the framework's scheduler, on in the production profile,\nlives in the web container's server processes, and one of them leads by a\nlock in the product's Redis. Nothing is set up on the host, and a deploy\n(autodeploy included) takes the jobs along with the new image.\n\n| Job | When (UTC) | Command |\n|-----|------------|---------|\n| `backup.daily` | `15 3 * * *` | `feature:backup run --tag daily` |\n| `dataset.publication-reconcile` | `*/15 * * * *` | `feature:dataset publication-reconcile` |\n| `mail.retry` | `*/15 * * * *` | `feature:mail retry` |\n| `mail.purge` | `20 4 * * *` | `feature:mail purge` |\n| `hubfile.uploads-cleanup` | `0 * * * *` | `feature:hubfile uploads-cleanup` |\n| `dataset.dump` | `30 * * * *` | `feature:dataset dump` |\n| `apikeys.notify-expiring` | `40 3 * * *` | `feature:apikeys notify-expiring` |\n| `apikeys.purge` | `50 3 * * 0` | `feature:apikeys purge` |\n| `audit.purge` | `30 4 * * *` | `feature:audit purge` |\n| `uvl.check-watch` | `10 5 * * *` | `feature:uvl check --watch` |\n\n```bash\ndocker exec -u splent uvlhub_splent_web_deploy splent schedule:list\ndocker exec -u splent uvlhub_splent_web_deploy splent schedule:run uvl.check-watch\n```\n\n`schedule:list` shows each job with its next and last run and which\nprocess leads (`--check` exits with 1 when something needs attention);\n`schedule:run` runs one now. A run that fails or outlives its timeout is\nreported as degraded, which observability mails. To move a job, change its\ntimeout or turn it off, write it by its id in this pyproject's\n`[tool.splent.schedule]` (`\"mail.purge\" = \"off\"`); `SPLENT_SCHEDULER=off`\nin `deploy/.env` stops them all.\n\n- `backup run` takes the daily backup and prunes those older than\n  `BACKUP_RETENTION_DAYS` (30), keeping the newest `BACKUP_KEEP_MIN` (7),\n  and exits with 1 when it could not back up.\n- `publication-reconcile` settles what the publications left behind: it\n  keeps the DOI of a publication Zenodo minted while the hub was not\n  listening (a worker restarted half way), with its concept DOI, deletes\n  the draft of one that stopped before, sends the metadata changes that\n  waited (`sync_pending`), and lists what it could not settle, exiting\n  with 1 then. `--dry-run` only asks Zenodo.\n- `mail retry` sends again what lost its retries, `mail purge` drops what\n  is older than `MAIL_OUTBOX_KEEP_DAYS`.\n- `uploads-cleanup` removes the uploads that expired with their files.\n- `dataset dump` builds the ZIP of every public dataset, which Download all\n  sends, and brings it up to date when a publication's own update was lost.\n- `notify-expiring` mails the owners of the tokens about to expire, and\n  `apikeys purge` deletes the ones revoked or expired long ago.\n- `audit purge` deletes the audit events older than\n  `AUDIT_RETENTION_DAYS` (90, D19).\n- `uvl check --watch` checks the stored UVL models that are new or changed\n  since its last run, and raises one alert (email, through observability)\n  when models that pass no more, or never passed, appear. Its first run\n  checks every model (about 2.5 hours on uvlhub.io) and only records\n  which fail today, the LLM dataset's among them; a new uvlparser or\n  flamapy checks every model again. It always exits with 0.\n\nThe others exit with 0 when there is nothing to do.\n\n## Migrating uvlhub.io 2.12\n\n`python -m uvlhub_splent.migration_v2` is the migrator of the cutover: it\nrestores a dump of v2.12, builds an empty `uvlhub3` with the pinned\nfeatures' migrations and fills it, held to a versioned data contract\n(`src/uvlhub_splent/migration_v2/contract.toml`). Its tests run on a MariaDB\nof their own:\n\n```bash\nbash uvlhub_splent/tests/migration_v2/run_with_throwaway_db.sh -q\n```\n\n[docs/migration_v2.md](docs/migration_v2.md) has the stages, how to run\nit, the contract and where it departs from the plan.\n\n## When something looks wrong\n\n```bash\nsplent product:logs       # what the app actually says\nsplent doctor             # full workspace diagnosis\n```\n\n`splent product:validate` goes further and checks that the feature selection\nsatisfies the variability model, downloading the model first if this machine\nhas never seen it.\n\n## Documentation\n\nEverything else, from the feature catalog and the UVL variability model to the\nfull command reference and deployment, lives at\n[docs.splent.io](https://docs.splent.io).\n",
       "repository": {
         "url": "https://github.com/diverso-lab/uvlhub",
         "description": null
