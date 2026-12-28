@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:17:13+00:00",
+  "generated_at": "2026-12-28T23:23:34+00:00",
   "generator": "splent_cli/1.79.0",
   "sources": {
     "orgs": [
@@ -8114,8 +8114,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.8.2",
-      "project_version": "0.8.2",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8230,7 +8230,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -10208,8 +10208,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -10297,7 +10297,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -12219,8 +12219,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.9.1",
-        "has_current": false
+        "latest": "0.10.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
