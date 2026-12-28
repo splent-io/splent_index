@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T19:04:47+00:00",
+  "generated_at": "2026-12-28T19:07:12+00:00",
   "generator": "splent_cli/1.77.0",
   "sources": {
     "orgs": [
@@ -7362,8 +7362,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legal",
       "short": "legal",
-      "version": "v0.4.3",
-      "project_version": "0.4.3",
+      "version": "v0.4.4",
+      "project_version": "0.4.4",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -7503,7 +7503,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.3",
+        "latest": "0.4.4",
         "has_current": true
       },
       "repository": {
@@ -10731,8 +10731,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reservations",
@@ -13698,9 +13698,9 @@
       "description": "Websites assembled from real content features (theme, team, events, news, projects and more) with a public shell and an admin back-office",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23301028",
+        "doi": "10.5281/zenodo.25727215",
         "concept_doi": "",
-        "version": "5",
+        "version": "6",
         "file": "cms_spl.uvl"
       },
       "model": {
@@ -13848,6 +13848,13 @@
           "contact": {
             "org": "splent-io",
             "package": "splent_feature_contact",
+            "presence": "optional",
+            "group": null,
+            "group_kind": null
+          },
+          "captcha": {
+            "org": "splent-io",
+            "package": "splent_feature_captcha",
             "presence": "optional",
             "group": null,
             "group_kind": null
@@ -14074,8 +14081,24 @@
             "settings"
           ],
           [
+            "skin_arcade",
+            "theme"
+          ],
+          [
+            "skin_academic",
+            "theme"
+          ],
+          [
+            "cloudflare",
+            "captcha"
+          ],
+          [
             "cloudflare",
             "settings"
+          ],
+          [
+            "recaptcha",
+            "captcha"
           ],
           [
             "recaptcha",
@@ -14102,7 +14125,7 @@
             "admin"
           ]
         ],
-        "uvl": "features\n\tcms_spl\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\tskin\n\t\t\t\talternative\n\t\t\t\t\tskin_arcade {org 'splent-io', package 'splent_feature_skin_arcade'}\n\t\t\t\t\tskin_academic {org 'splent-io', package 'splent_feature_skin_academic'}\n\t\toptional\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\tevents {org 'splent-io', package 'splent_feature_events'}\n\t\t\tprojects {org 'splent-io', package 'splent_feature_projects'}\n\t\t\tresearch_projects {org 'splent-io', package 'splent_feature_research_projects'}\n\t\t\ttools {org 'splent-io', package 'splent_feature_tools'}\n\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\tslider {org 'splent-io', package 'splent_feature_slider'}\n\t\t\tpartners {org 'splent-io', package 'splent_feature_partners'}\n\t\t\tpost {org 'splent-io', package 'splent_feature_post'}\n\t\t\tcomments {org 'splent-io', package 'splent_feature_comments'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tcontact {org 'splent-io', package 'splent_feature_contact'}\n\t\t\tcaptcha\n\t\t\t\talternative\n\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\twordpress_import {org 'splent-io', package 'splent_feature_wordpress_import'}\n\t\t\tmap {org 'splent-io', package 'splent_feature_map'}\n\t\t\tcareers {org 'splent-io', package 'splent_feature_careers'}\n\t\t\teditions {org 'splent-io', package 'splent_feature_editions'}\n\t\t\tedition_staff {org 'splent-io', package 'splent_feature_edition_staff'}\n\t\t\tsurvey {org 'splent-io', package 'splent_feature_survey'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\tedition_staff => auth\n\tedition_staff => editions\n\tedition_staff => events\n\teditions => media\n\teditions => partners\n\teditions => events\n\tsignup => auth\n\twordpress_import => media\n\twordpress_import => post\n\tabout => media\n\tmedia => auth\n\tmedia => settings\n\tpost => auth\n\tadmin => auth\n\tsession_redis => redis\n\tresearch_projects => projects\n\tteam => media\n\tpost => media\n\tslider => media\n\tpartners => media\n\tcomments => post\n\tcontact => mail\n\ttheme => settings\n\tcloudflare => settings\n\trecaptcha => settings\n\tresearch_projects => media\n\ttools => media\n\tevents => media\n\tsurvey => auth\n\tautodeploy => admin\n",
+        "uvl": "features\n\tcms_spl\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\tsession\n\t\t\t\talternative\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\tskin\n\t\t\t\talternative\n\t\t\t\t\tskin_arcade {org 'splent-io', package 'splent_feature_skin_arcade'}\n\t\t\t\t\tskin_academic {org 'splent-io', package 'splent_feature_skin_academic'}\n\t\toptional\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\tevents {org 'splent-io', package 'splent_feature_events'}\n\t\t\tprojects {org 'splent-io', package 'splent_feature_projects'}\n\t\t\tresearch_projects {org 'splent-io', package 'splent_feature_research_projects'}\n\t\t\ttools {org 'splent-io', package 'splent_feature_tools'}\n\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\tslider {org 'splent-io', package 'splent_feature_slider'}\n\t\t\tpartners {org 'splent-io', package 'splent_feature_partners'}\n\t\t\tpost {org 'splent-io', package 'splent_feature_post'}\n\t\t\tcomments {org 'splent-io', package 'splent_feature_comments'}\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\tcontact {org 'splent-io', package 'splent_feature_contact'}\n\t\t\tcaptcha {org 'splent-io', package 'splent_feature_captcha'}\n\t\t\t\talternative\n\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\twordpress_import {org 'splent-io', package 'splent_feature_wordpress_import'}\n\t\t\tmap {org 'splent-io', package 'splent_feature_map'}\n\t\t\tcareers {org 'splent-io', package 'splent_feature_careers'}\n\t\t\teditions {org 'splent-io', package 'splent_feature_editions'}\n\t\t\tedition_staff {org 'splent-io', package 'splent_feature_edition_staff'}\n\t\t\tsurvey {org 'splent-io', package 'splent_feature_survey'}\n\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\nconstraints\n\tedition_staff => auth\n\tedition_staff => editions\n\tedition_staff => events\n\teditions => media\n\teditions => partners\n\teditions => events\n\tsignup => auth\n\twordpress_import => media\n\twordpress_import => post\n\tabout => media\n\tmedia => auth\n\tmedia => settings\n\tpost => auth\n\tadmin => auth\n\tsession_redis => redis\n\tresearch_projects => projects\n\tteam => media\n\tpost => media\n\tslider => media\n\tpartners => media\n\tcomments => post\n\tcontact => mail\n\ttheme => settings\n\tskin_arcade => theme\n\tskin_academic => theme\n\tcloudflare => captcha\n\tcloudflare => settings\n\trecaptcha => captcha\n\trecaptcha => settings\n\tresearch_projects => media\n\ttools => media\n\tevents => media\n\tsurvey => auth\n\tautodeploy => admin\n",
         "parameters": []
       }
     },
