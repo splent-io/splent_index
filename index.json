@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T14:54:09+00:00",
+  "generated_at": "2026-12-29T14:57:29+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -9419,8 +9419,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_partners",
       "short": "partners",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9451,7 +9451,9 @@
           "PartnersService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "hello": {
@@ -9505,7 +9507,7 @@
       "pypi": {
         "published": true,
         "latest": "0.9.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -12614,8 +12616,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.18.0",
-      "project_version": "0.18.0",
+      "version": "v0.19.0",
+      "project_version": "0.19.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12820,7 +12822,7 @@
       "pypi": {
         "published": true,
         "latest": "0.18.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
