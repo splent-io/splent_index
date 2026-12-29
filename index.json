@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T00:05:17+00:00",
+  "generated_at": "2026-12-29T00:07:44+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -3504,8 +3504,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_contact",
       "short": "contact",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -3604,7 +3604,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
@@ -7597,8 +7597,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_mail",
       "short": "mail",
-      "version": "v1.9.0",
-      "project_version": "1.9.0",
+      "version": "v1.9.1",
+      "project_version": "1.9.1",
       "description": "Transactional email delivery via SMTP (MailService for other features)",
       "archetype": "full",
       "category": null,
@@ -7843,7 +7843,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.9.0",
+        "latest": "1.9.1",
         "has_current": true
       },
       "repository": {
@@ -9867,8 +9867,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_projects",
       "short": "projects",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -9950,7 +9950,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
