@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T06:44:23+00:00",
+  "generated_at": "2026-12-29T06:47:05+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -1236,8 +1236,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.14.1",
-        "has_current": false
+        "latest": "0.15.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -3054,8 +3054,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_cloudflare",
       "short": "cloudflare",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Cloudflare Turnstile as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -3138,14 +3138,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -3162,8 +3162,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_comments",
       "short": "comments",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Visitor comments on posts with moderation (public form + admin approval)",
       "archetype": "full",
       "category": null,
@@ -3266,14 +3266,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_comments",
@@ -7362,8 +7362,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legal",
       "short": "legal",
-      "version": "v0.4.4",
-      "project_version": "0.4.4",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -7497,14 +7497,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.4",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -9763,8 +9763,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_profile",
       "short": "profile",
-      "version": "v1.9.0",
-      "project_version": "1.9.0",
+      "version": "v1.10.0",
+      "project_version": "1.10.0",
       "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
       "archetype": "full",
       "category": null,
@@ -9839,7 +9839,7 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9849,7 +9849,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.9.0",
+        "latest": "1.10.0",
         "has_current": true
       },
       "repository": {
@@ -11299,8 +11299,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_signup",
       "short": "signup",
-      "version": "v0.6.2",
-      "project_version": "0.6.2",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons",
       "archetype": "light",
       "category": null,
@@ -11335,6 +11335,9 @@
         ],
         "env_vars": [
           "SIGNUP_MAX_PER_HOUR"
+        ],
+        "config_keys": [
+          "SIGNUP_BY_REQUEST"
         ],
         "signals": []
       },
@@ -11379,7 +11382,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11388,7 +11391,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
