@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T07:18:29+00:00",
+  "generated_at": "2026-12-29T10:57:56+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -16402,7 +16402,7 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/isia_wiki",
-      "version": "v0.2.0",
+      "version": "v0.3.0",
       "description": "The wiki of isia.us.es, with the teaching material of a Software Engineering course.",
       "spl": {
         "name": "openwiki_spl",
@@ -16414,21 +16414,21 @@
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.10.4",
+          "version": "v1.11.0",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.28.2",
+          "version": "v1.30.0",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.5.1",
+          "version": "v0.6.0",
           "env": null
         },
         {
@@ -16449,7 +16449,7 @@
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.14.1",
+          "version": "v0.16.0",
           "env": null
         },
         {
@@ -16470,7 +16470,7 @@
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.7.0",
+          "version": "v0.9.0",
           "env": null
         },
         {
@@ -16484,7 +16484,7 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.17.2",
+          "version": "v0.18.0",
           "env": null
         }
       ],
