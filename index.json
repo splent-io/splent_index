@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T20:36:00+00:00",
-  "generator": "splent_cli/1.85.0",
+  "generated_at": "2026-12-29T20:42:31+00:00",
+  "generator": "splent_cli/1.86.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -4544,8 +4544,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.20.0",
-        "has_current": false
+        "latest": "0.20.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset",
