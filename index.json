@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:25:35+00:00",
+  "generated_at": "2026-12-29T11:42:31+00:00",
   "generator": "splent_cli/1.81.0",
   "sources": {
     "orgs": [
@@ -1527,8 +1527,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_auth",
       "short": "auth",
-      "version": "v1.30.0",
-      "project_version": "1.30.0",
+      "version": "v1.30.1",
+      "project_version": "1.30.1",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -1960,7 +1960,7 @@
       "dependencies": [
         "email_validator",
         "pytz>=2024.1",
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.45.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1998,7 +1998,7 @@
       "pypi": {
         "published": true,
         "latest": "1.30.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
