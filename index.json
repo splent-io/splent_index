@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T12:15:28+00:00",
+  "generated_at": "2026-12-29T12:18:24+00:00",
   "generator": "splent_cli/1.81.0",
   "sources": {
     "orgs": [
@@ -16508,7 +16508,7 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/spark_ui",
-      "version": "v0.4.5",
+      "version": "v0.5.0",
       "description": "The booking portal of a laboratory's shared machines, with a calendar of reservations, sessions on each machine and storage per person.",
       "spl": {
         "name": "labcompute",
@@ -16527,7 +16527,7 @@
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.10.4",
+          "version": "v1.11.0",
           "env": null
         },
         {
@@ -16541,21 +16541,21 @@
           "short": "apikeys",
           "org": "splent-io",
           "package": "splent_feature_apikeys",
-          "version": "v0.12.2",
+          "version": "v0.15.0",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.28.2",
+          "version": "v1.30.1",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.5.1",
+          "version": "v0.6.0",
           "env": null
         },
         {
@@ -16576,7 +16576,7 @@
           "short": "lab_sessions",
           "org": "splent-io",
           "package": "splent_feature_lab_sessions",
-          "version": "v0.3.1",
+          "version": "v0.4.0",
           "env": null
         },
         {
@@ -16597,7 +16597,7 @@
           "short": "mail",
           "org": "splent-io",
           "package": "splent_feature_mail",
-          "version": "v1.8.0",
+          "version": "v1.10.1",
           "env": null
         },
         {
@@ -16618,7 +16618,7 @@
           "short": "node_monitor",
           "org": "splent-io",
           "package": "splent_feature_node_monitor",
-          "version": "v0.1.5",
+          "version": "v0.1.6",
           "env": null
         },
         {
@@ -16632,35 +16632,35 @@
           "short": "reservations",
           "org": "splent-io",
           "package": "splent_feature_reservations",
-          "version": "v0.3.0",
+          "version": "v0.4.0",
           "env": null
         },
         {
           "short": "reset",
           "org": "splent-io",
           "package": "splent_feature_reset",
-          "version": "v2.4.2",
+          "version": "v2.6.0",
           "env": null
         },
         {
           "short": "session_filesystem",
           "org": "splent-io",
           "package": "splent_feature_session_filesystem",
-          "version": "v1.3.0",
+          "version": "v1.3.1",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.6.1",
+          "version": "v0.9.0",
           "env": null
         },
         {
           "short": "signup",
           "org": "splent-io",
           "package": "splent_feature_signup",
-          "version": "v0.6.1",
+          "version": "v0.7.0",
           "env": null
         },
         {
@@ -16674,14 +16674,14 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.17.1",
+          "version": "v0.18.0",
           "env": null
         },
         {
           "short": "workgroups",
           "org": "splent-io",
           "package": "splent_feature_workgroups",
-          "version": "v0.2.1",
+          "version": "v0.2.2",
           "env": null
         }
       ],
