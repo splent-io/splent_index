@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T06:35:30+00:00",
+  "generated_at": "2026-12-29T06:38:02+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -2015,8 +2015,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.5.2",
-      "project_version": "0.5.2",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -2199,14 +2199,14 @@
       "cli_version": "1.28.2",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.5.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
@@ -4009,8 +4009,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
@@ -7597,8 +7597,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_mail",
       "short": "mail",
-      "version": "v1.9.1",
-      "project_version": "1.9.1",
+      "version": "v1.10.0",
+      "project_version": "1.10.0",
       "description": "Transactional email delivery via SMTP (MailService for other features)",
       "archetype": "full",
       "category": null,
@@ -7833,7 +7833,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.36.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -7844,7 +7844,7 @@
       "pypi": {
         "published": true,
         "latest": "1.9.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
@@ -8582,8 +8582,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.15.0",
-        "has_current": false
+        "latest": "0.16.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -10208,8 +10208,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -10290,14 +10290,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -10555,8 +10555,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
@@ -11212,8 +11212,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_settings",
       "short": "settings",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.9.0",
+      "project_version": "0.9.0",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -11271,7 +11271,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.41.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11282,7 +11282,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_settings",
@@ -12356,8 +12356,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_survey",
       "short": "survey",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -12449,14 +12449,14 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.41.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.3.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
@@ -12593,8 +12593,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.12.0",
-        "has_current": false
+        "latest": "0.13.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
