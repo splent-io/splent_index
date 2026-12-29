@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T20:26:06+00:00",
+  "generated_at": "2026-12-29T20:29:58+00:00",
   "generator": "splent_cli/1.85.0",
   "sources": {
     "orgs": [
@@ -5412,8 +5412,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_explore",
       "short": "explore",
-      "version": "v0.12.0",
-      "project_version": "0.12.0",
+      "version": "v0.12.1",
+      "project_version": "0.12.1",
       "description": "The page of a hub's search: /explore, /api/v1/search with its declared schema and the header search box, over the public sources the features register in the framework's search registry (a hub's datasets and files, their facets and orders), which the search feature browses with Elasticsearch or in memory. It names no kind of material, so another hub explores its own.",
       "archetype": "light",
       "category": null,
@@ -5508,6 +5508,12 @@
           "default": "true",
           "required": false,
           "help": "The header's search box, which asks /search as the reader types. A product whose header has the catalog's search (splent_feature_search), which finds the datasets through the source explore registers, turns it off."
+        },
+        {
+          "key": "SEARCH_PAGE",
+          "default": "false",
+          "required": false,
+          "help": "explore answers /search, where the search feature would serve its own page."
         }
       ],
       "schema": {
@@ -7580,8 +7586,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
-        "has_current": false
+        "latest": "0.2.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_local_publication",
@@ -9412,8 +9418,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.2",
-        "has_current": false
+        "latest": "0.5.3",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
@@ -10086,8 +10092,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_rating",
       "short": "rating",
-      "version": "v0.7.2",
-      "project_version": "0.7.2",
+      "version": "v0.7.3",
+      "project_version": "0.7.3",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -12260,8 +12266,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.7.3",
-      "project_version": "0.7.3",
+      "version": "v0.7.4",
+      "project_version": "0.7.4",
       "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history a migration carried over with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at their long-standing addresses",
       "archetype": "full",
       "category": null,
@@ -12353,7 +12359,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.45.0"
       ],
       "source": "forge",
       "used_by": [],
