@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:49:03+00:00",
+  "generated_at": "2026-12-29T11:51:29+00:00",
   "generator": "splent_cli/1.81.0",
   "sources": {
     "orgs": [
@@ -1375,8 +1375,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_audit",
       "short": "audit",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "An append-only audit trail: who did what, to what, from where and when, written by any feature through the framework's record_event, with an administrators' screen and retention",
       "archetype": "full",
       "category": "governance",
@@ -1503,14 +1503,14 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.36.0"
+        "splent_framework>=1.45.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.3.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_audit",
@@ -4009,8 +4009,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_curation",
@@ -4803,8 +4803,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset_transfer",
@@ -4918,8 +4918,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.3.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_edition_staff",
@@ -7271,8 +7271,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legacy_urls",
       "short": "legacy_urls",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
       "description": "Permanent redirects (301, 308) and gone answers (410) for the addresses a hub used to answer, imported from rows of path, target, status and ref, answered where the hub would answer 404, with an administrators' list",
       "archetype": "full",
       "category": "platform",
@@ -7338,13 +7338,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.45.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "has_current": true
       },
       "repository": {
@@ -12458,8 +12458,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
