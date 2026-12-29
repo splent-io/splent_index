@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T14:57:29+00:00",
+  "generated_at": "2026-12-29T14:58:59+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -4936,8 +4936,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_editions",
       "short": "editions",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.6.0",
+      "project_version": "0.6.0",
       "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
       "archetype": "full",
       "category": null,
@@ -5092,7 +5092,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -8346,8 +8346,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_media",
       "short": "media",
-      "version": "v0.16.1",
-      "project_version": "0.16.1",
+      "version": "v0.17.0",
+      "project_version": "0.17.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -8372,7 +8372,9 @@
         "models": [
           "MediaItem"
         ],
-        "commands": [],
+        "commands": [
+          "repair-thumbnails"
+        ],
         "hooks": [
           "home.section",
           "layout.authenticated_sidebar"
@@ -8385,7 +8387,13 @@
           "en",
           "es"
         ],
-        "docker": []
+        "docker": [],
+        "commands_help": {
+          "repair-thumbnails": {
+            "usage": "",
+            "help": "Give a thumbnail of its own to the images that share one."
+          }
+        }
       },
       "requires": {
         "features": [
@@ -8583,7 +8591,7 @@
       "pypi": {
         "published": true,
         "latest": "0.16.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -11680,8 +11688,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_skin_store",
       "short": "skin_store",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -11740,7 +11748,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.1",
+        "latest": "0.6.2",
         "has_current": true
       },
       "repository": {
@@ -12361,8 +12369,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_survey",
       "short": "survey",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -12461,7 +12469,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
