@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T15:00:32+00:00",
+  "generated_at": "2026-12-29T15:02:17+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -22,8 +22,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_about",
       "short": "about",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -110,7 +110,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -385,8 +385,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.11.0",
-        "has_current": false
+        "latest": "1.11.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -1254,8 +1254,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_archive",
       "short": "archive",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "archive feature",
       "archetype": "light",
       "category": null,
@@ -1358,7 +1358,7 @@
       "pypi": {
         "published": true,
         "latest": "0.4.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_archive",
@@ -3504,8 +3504,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_contact",
       "short": "contact",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -3604,7 +3604,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
@@ -5091,8 +5091,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": true
+        "latest": "0.5.0",
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -8590,8 +8590,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.17.0",
-        "has_current": true
+        "latest": "0.16.1",
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -9877,8 +9877,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_projects",
       "short": "projects",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -9960,7 +9960,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
@@ -10469,8 +10469,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_research_projects",
       "short": "research_projects",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Research projects extending projects with academic metadata",
       "archetype": "full",
       "category": null,
@@ -10566,7 +10566,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
@@ -11748,8 +11748,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.1",
-        "has_current": false
+        "latest": "0.6.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
@@ -11831,8 +11831,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_slider",
       "short": "slider",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Hero image slider for the home page (layout.hero hook + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -11862,7 +11862,9 @@
           "SliderService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": [],
         "commands_help": {
           "hello": {
@@ -11913,7 +11915,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
