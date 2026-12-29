@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T02:28:21+00:00",
+  "generated_at": "2026-12-29T03:18:26+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -5091,8 +5091,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
-        "has_current": false
+        "latest": "0.4.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -12593,8 +12593,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.11.0",
-        "has_current": false
+        "latest": "0.12.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
