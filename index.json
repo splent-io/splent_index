@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T15:02:17+00:00",
+  "generated_at": "2026-12-29T15:04:00+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -1357,8 +1357,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_archive",
@@ -3603,8 +3603,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
-        "has_current": false
+        "latest": "0.5.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
@@ -5091,8 +5091,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.6.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -5393,8 +5393,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
-        "has_current": false
+        "latest": "0.8.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
@@ -6642,8 +6642,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_identities",
       "short": "identities",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.8.1",
+      "project_version": "0.8.1",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -6783,7 +6783,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -8590,8 +8590,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.16.1",
-        "has_current": false
+        "latest": "0.17.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -9755,8 +9755,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.1",
-        "has_current": false
+        "latest": "0.11.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_post",
@@ -9959,8 +9959,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.6.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
@@ -10218,8 +10218,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -10241,7 +10241,9 @@
           "RecaptchaService"
         ],
         "signals": [],
-        "translations": [],
+        "translations": [
+          "es"
+        ],
         "docker": []
       },
       "requires": {
@@ -10307,7 +10309,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -10565,8 +10567,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.5.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_research_projects",
@@ -11914,8 +11916,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.5.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
@@ -12488,8 +12490,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_team",
       "short": "team",
-      "version": "v0.13.0",
-      "project_version": "0.13.0",
+      "version": "v0.13.1",
+      "project_version": "0.13.1",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12609,7 +12611,7 @@
       "pypi": {
         "published": true,
         "latest": "0.13.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
@@ -12849,8 +12851,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_tools",
       "short": "tools",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Research and SPL tools with a public list grouped by status, detail pages and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12930,7 +12932,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_tools",
