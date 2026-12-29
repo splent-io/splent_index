@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T00:00:55+00:00",
+  "generated_at": "2026-12-29T00:02:13+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -1236,8 +1236,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.14.0",
-        "has_current": false
+        "latest": "0.14.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -2601,8 +2601,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
@@ -2692,7 +2692,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "captcha==0.7.1",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.42.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -10849,8 +10849,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.5.0",
-        "has_current": false
+        "latest": "2.5.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
