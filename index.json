@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T06:38:02+00:00",
+  "generated_at": "2026-12-29T06:39:31+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -2205,8 +2205,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.2",
-        "has_current": false
+        "latest": "0.6.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_autodeploy",
@@ -7843,8 +7843,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.9.1",
-        "has_current": false
+        "latest": "1.10.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_mail",
@@ -10296,8 +10296,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.7.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -11281,8 +11281,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
-        "has_current": false
+        "latest": "0.9.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_settings",
@@ -12611,8 +12611,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.17.2",
-      "project_version": "0.17.2",
+      "version": "v0.18.0",
+      "project_version": "0.18.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12802,7 +12802,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -12817,7 +12817,7 @@
       "pypi": {
         "published": true,
         "latest": "0.17.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
