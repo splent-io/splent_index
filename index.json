@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T17:17:45+00:00",
-  "generator": "splent_cli/1.83.0",
+  "generated_at": "2026-12-29T17:49:15+00:00",
+  "generator": "splent_cli/1.84.0",
   "sources": {
     "orgs": [
       "splent-io"
