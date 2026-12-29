@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T17:11:43+00:00",
+  "generated_at": "2026-12-29T17:17:45+00:00",
   "generator": "splent_cli/1.83.0",
   "sources": {
     "orgs": [
@@ -16537,33 +16537,34 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/egc_wiki",
-      "version": "v0.3.0",
+      "version": "v0.4.0",
       "description": "A course wiki with teaching material, search and an archive of past years.",
       "spl": {
         "name": "openwiki_spl",
         "doi": "10.5281/zenodo.23300413",
-        "version": "3"
+        "version": "3",
+        "release": "1.1.0"
       },
       "features": [
         {
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.11.0",
+          "version": "v1.11.1",
           "env": null
         },
         {
           "short": "archive",
           "org": "splent-io",
           "package": "splent_feature_archive",
-          "version": "v0.4.0",
+          "version": "v0.4.1",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.30.0",
+          "version": "v1.30.1",
           "env": null
         },
         {
@@ -16591,7 +16592,7 @@
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.16.0",
+          "version": "v0.17.0",
           "env": null
         },
         {
@@ -16626,7 +16627,7 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.18.0",
+          "version": "v0.19.0",
           "env": null
         }
       ],
