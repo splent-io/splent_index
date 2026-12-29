@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T16:44:53+00:00",
-  "generator": "splent_cli/1.82.0",
+  "generated_at": "2026-12-29T16:47:42+00:00",
+  "generator": "splent_cli/1.83.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -8114,8 +8114,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.10.0",
+      "project_version": "0.10.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8129,7 +8129,8 @@
           "/marketplace/products",
           "/marketplace/products/<name>",
           "/marketplace/publish",
-          "/marketplace/spls"
+          "/marketplace/spls",
+          "/marketplace/spls/<name>/releases"
         ],
         "blueprints": [
           "marketplace_bp"
@@ -8169,6 +8170,7 @@
           "marketplace/product.html",
           "marketplace/products.html",
           "marketplace/publish.html",
+          "marketplace/releases.html",
           "marketplace/spls.html"
         ],
         "models": [],
@@ -8230,7 +8232,7 @@
       "pypi": {
         "published": true,
         "latest": "0.9.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -11934,8 +11936,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -12239,7 +12241,7 @@
       "pypi": {
         "published": true,
         "latest": "0.10.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_spl_registry",
