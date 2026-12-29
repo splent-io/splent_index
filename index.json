@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T02:24:08+00:00",
+  "generated_at": "2026-12-29T02:25:38+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -22,8 +22,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_about",
       "short": "about",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -103,14 +103,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.43.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -5271,8 +5271,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_events",
       "short": "events",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -5384,7 +5384,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.43.0"
       ],
       "source": "forge",
       "used_by": [
@@ -5394,7 +5394,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
@@ -9419,8 +9419,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_partners",
       "short": "partners",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.8.0",
+      "project_version": "0.8.0",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9496,7 +9496,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.40.0"
+        "splent_framework>=1.43.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9505,7 +9505,7 @@
       "pypi": {
         "published": true,
         "latest": "0.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
