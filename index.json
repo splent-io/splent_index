@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T20:20:05+00:00",
+  "generated_at": "2026-12-29T20:26:06+00:00",
   "generator": "splent_cli/1.85.0",
   "sources": {
     "orgs": [
@@ -3145,8 +3145,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.5.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_cloudflare",
@@ -5696,8 +5696,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.8.5",
-        "has_current": false
+        "latest": "0.8.6",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_factlabel",
@@ -5925,8 +5925,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_github",
       "short": "github",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
       "archetype": "full",
       "category": null,
@@ -6045,7 +6045,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_github",
@@ -6783,8 +6783,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.1",
-        "has_current": false
+        "latest": "0.8.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -7504,8 +7504,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
-        "has_current": false
+        "latest": "0.5.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -7522,8 +7522,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_local_publication",
       "short": "local_publication",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
       "description": "Publishing on the hub itself, under an identifier of its own (no DOI), the dataset's public id, with its landing at dataset's /records/<public_id>: the publication provider of a hub without Zenodo",
       "archetype": "service",
       "category": "publication",
@@ -7581,7 +7581,7 @@
       "pypi": {
         "published": true,
         "latest": "0.2.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_local_publication",
@@ -9264,8 +9264,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.5.2",
-      "project_version": "0.5.2",
+      "version": "v0.5.3",
+      "project_version": "0.5.3",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
       "archetype": "full",
       "category": null,
@@ -9413,7 +9413,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_orcid",
