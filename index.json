@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T23:58:18+00:00",
+  "generated_at": "2026-12-29T00:00:55+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -850,8 +850,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.14.0",
-      "project_version": "0.14.0",
+      "version": "v0.14.1",
+      "project_version": "0.14.1",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -1226,7 +1226,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "pytz>=2024.1",
-        "splent_framework>=1.36.0"
+        "splent_framework>=1.42.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1237,7 +1237,7 @@
       "pypi": {
         "published": true,
         "latest": "0.14.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -3036,8 +3036,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.3",
-        "has_current": false
+        "latest": "0.3.4",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_citation",
@@ -10751,8 +10751,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reset",
       "short": "reset",
-      "version": "v2.5.0",
-      "project_version": "2.5.0",
+      "version": "v2.5.1",
+      "project_version": "2.5.1",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -10843,14 +10843,14 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.40.0"
+        "splent_framework>=1.42.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "2.5.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
