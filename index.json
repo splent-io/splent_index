@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T15:04:00+00:00",
+  "generated_at": "2026-12-29T15:18:28+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -109,8 +109,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.6.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -4821,8 +4821,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_edition_staff",
       "short": "edition_staff",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "WordPress-style editorial roles scoped to a single edition (editor/author/contributor), refining events with an author and gating the events/editions admin",
       "archetype": "full",
       "category": null,
@@ -4918,7 +4918,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "has_current": true
       },
       "repository": {
@@ -6782,8 +6782,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.0",
-        "has_current": false
+        "latest": "0.8.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_identities",
@@ -10308,8 +10308,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
-        "has_current": false
+        "latest": "0.7.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_recaptcha",
@@ -12610,8 +12610,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.13.0",
-        "has_current": false
+        "latest": "0.13.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
@@ -12931,8 +12931,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
-        "has_current": false
+        "latest": "0.7.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_tools",
@@ -13289,8 +13289,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_wordpress_import",
       "short": "wordpress_import",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "WordPress importer that migrates a site's posts into the post and media features",
       "archetype": "service",
       "category": null,
@@ -13359,14 +13359,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.45.0",
         "requests>=2.31"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "has_current": true
       },
       "repository": {
