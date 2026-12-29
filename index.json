@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T06:41:50+00:00",
+  "generated_at": "2026-12-29T06:44:23+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -850,8 +850,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.14.1",
-      "project_version": "0.14.1",
+      "version": "v0.15.0",
+      "project_version": "0.15.0",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -1226,7 +1226,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "pytz>=2024.1",
-        "splent_framework>=1.42.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1237,7 +1237,7 @@
       "pypi": {
         "published": true,
         "latest": "0.14.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_apikeys",
@@ -1997,8 +1997,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.29.0",
-        "has_current": false
+        "latest": "1.30.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -2716,8 +2716,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_careers",
       "short": "careers",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "Job applications with stored candidates (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -2830,13 +2830,13 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.2",
+        "latest": "0.4.0",
         "has_current": true
       },
       "repository": {
@@ -3504,8 +3504,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_contact",
       "short": "contact",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -3597,13 +3597,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
+        "latest": "0.5.0",
         "has_current": true
       },
       "repository": {
@@ -10849,8 +10849,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.5.1",
-        "has_current": false
+        "latest": "2.6.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
@@ -11818,8 +11818,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_slider",
       "short": "slider",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.5.0",
+      "project_version": "0.5.0",
       "description": "Hero image slider for the home page (layout.hero hook + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -11893,14 +11893,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.44.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.4.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_slider",
