@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T14:58:59+00:00",
+  "generated_at": "2026-12-29T15:00:32+00:00",
   "generator": "splent_cli/1.82.0",
   "sources": {
     "orgs": [
@@ -308,8 +308,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_admin",
       "short": "admin",
-      "version": "v1.11.0",
-      "project_version": "1.11.0",
+      "version": "v1.11.1",
+      "project_version": "1.11.1",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -386,7 +386,7 @@
       "pypi": {
         "published": true,
         "latest": "1.11.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_admin",
@@ -5091,8 +5091,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
-        "has_current": false
+        "latest": "0.6.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -5271,8 +5271,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_events",
       "short": "events",
-      "version": "v0.8.0",
-      "project_version": "0.8.0",
+      "version": "v0.8.1",
+      "project_version": "0.8.1",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -5394,7 +5394,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
@@ -8590,8 +8590,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.16.1",
-        "has_current": false
+        "latest": "0.17.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -9514,8 +9514,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.9.0",
-        "has_current": false
+        "latest": "0.10.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -9619,8 +9619,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_post",
       "short": "post",
-      "version": "v0.11.1",
-      "project_version": "0.11.1",
+      "version": "v0.11.2",
+      "project_version": "0.11.2",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9756,7 +9756,7 @@
       "pypi": {
         "published": true,
         "latest": "0.11.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_post",
@@ -11748,8 +11748,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.2",
-        "has_current": true
+        "latest": "0.6.1",
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
@@ -12468,8 +12468,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.5.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_survey",
@@ -12829,8 +12829,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.18.0",
-        "has_current": false
+        "latest": "0.19.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
