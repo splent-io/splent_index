@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T00:02:13+00:00",
+  "generated_at": "2026-12-29T00:05:17+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -13367,8 +13367,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_workgroups",
       "short": "workgroups",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
       "description": "Workgroups: people who work on the same thing; whoever makes one leads it and adds and takes out people; other features hang what a group shares on its page",
       "archetype": "full",
       "category": null,
@@ -13462,9 +13462,9 @@
         "lab_groups"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.2.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_workgroups",
