@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T00:07:44+00:00",
+  "generated_at": "2026-12-29T00:18:27+00:00",
   "generator": "splent_cli/1.80.0",
   "sources": {
     "orgs": [
@@ -2716,8 +2716,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_careers",
       "short": "careers",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "Job applications with stored candidates (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -2836,7 +2836,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "has_current": true
       },
       "repository": {
@@ -3603,8 +3603,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
-        "has_current": false
+        "latest": "0.4.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_contact",
@@ -9949,8 +9949,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
-        "has_current": false
+        "latest": "0.4.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_projects",
