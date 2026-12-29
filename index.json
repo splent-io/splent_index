@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:51:29+00:00",
+  "generated_at": "2026-12-29T12:15:28+00:00",
   "generator": "splent_cli/1.81.0",
   "sources": {
     "orgs": [
@@ -15895,96 +15895,103 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/diversolab_app",
-      "version": "v0.1.2",
+      "version": "v0.2.0",
       "description": "The website of the DIVERSO LAB research group, with its team, projects, tools and news.",
       "spl": {
         "name": "cms_spl",
-        "doi": "10.5281/zenodo.23301028",
-        "version": "5"
+        "doi": "10.5281/zenodo.25727215",
+        "version": "6"
       },
       "features": [
         {
           "short": "about",
           "org": "splent-io",
           "package": "splent_feature_about",
-          "version": "v0.3.0",
+          "version": "v0.6.0",
           "env": null
         },
         {
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.6.1",
+          "version": "v1.11.0",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.19.4",
+          "version": "v1.30.1",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.5.1",
+          "version": "v0.6.0",
+          "env": null
+        },
+        {
+          "short": "captcha",
+          "org": "splent-io",
+          "package": "splent_feature_captcha",
+          "version": "v0.3.0",
           "env": null
         },
         {
           "short": "careers",
           "org": "splent-io",
           "package": "splent_feature_careers",
-          "version": "v0.1.0",
+          "version": "v0.4.1",
           "env": null
         },
         {
           "short": "cloudflare",
           "org": "splent-io",
           "package": "splent_feature_cloudflare",
-          "version": "v0.1.5",
+          "version": "v0.5.0",
           "env": null
         },
         {
           "short": "comments",
           "org": "splent-io",
           "package": "splent_feature_comments",
-          "version": "v0.2.0",
+          "version": "v0.5.1",
           "env": null
         },
         {
           "short": "contact",
           "org": "splent-io",
           "package": "splent_feature_contact",
-          "version": "v0.2.1",
+          "version": "v0.5.1",
           "env": null
         },
         {
           "short": "legal",
           "org": "splent-io",
           "package": "splent_feature_legal",
-          "version": "v0.1.2",
+          "version": "v0.5.1",
           "env": null
         },
         {
           "short": "mail",
           "org": "splent-io",
           "package": "splent_feature_mail",
-          "version": "v1.4.4",
+          "version": "v1.10.1",
           "env": null
         },
         {
           "short": "map",
           "org": "splent-io",
           "package": "splent_feature_map",
-          "version": "v0.2.1",
+          "version": "v0.3.0",
           "env": null
         },
         {
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.9.1",
+          "version": "v0.16.1",
           "env": null
         },
         {
@@ -15998,28 +16005,28 @@
           "short": "partners",
           "org": "splent-io",
           "package": "splent_feature_partners",
-          "version": "v0.4.0",
+          "version": "v0.9.0",
           "env": null
         },
         {
           "short": "post",
           "org": "splent-io",
           "package": "splent_feature_post",
-          "version": "v0.6.1",
+          "version": "v0.11.1",
           "env": null
         },
         {
           "short": "projects",
           "org": "splent-io",
           "package": "splent_feature_projects",
-          "version": "v0.2.4",
+          "version": "v0.6.0",
           "env": null
         },
         {
           "short": "public",
           "org": "splent-io",
           "package": "splent_feature_public",
-          "version": "v1.8.0",
+          "version": "v1.13.0",
           "env": null
         },
         {
@@ -16033,63 +16040,63 @@
           "short": "research_projects",
           "org": "splent-io",
           "package": "splent_feature_research_projects",
-          "version": "v0.3.2",
+          "version": "v0.5.0",
           "env": null
         },
         {
           "short": "session_redis",
           "org": "splent-io",
           "package": "splent_feature_session_redis",
-          "version": "v1.1.2",
+          "version": "v1.3.1",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.4.3",
+          "version": "v0.9.0",
           "env": null
         },
         {
           "short": "skin_academic",
           "org": "splent-io",
           "package": "splent_feature_skin_academic",
-          "version": "v0.3.0",
+          "version": "v0.4.0",
           "env": null
         },
         {
           "short": "slider",
           "org": "splent-io",
           "package": "splent_feature_slider",
-          "version": "v0.3.0",
+          "version": "v0.5.0",
           "env": null
         },
         {
           "short": "team",
           "org": "splent-io",
           "package": "splent_feature_team",
-          "version": "v0.4.0",
+          "version": "v0.13.0",
           "env": null
         },
         {
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.13.4",
+          "version": "v0.18.0",
           "env": null
         },
         {
           "short": "tools",
           "org": "splent-io",
           "package": "splent_feature_tools",
-          "version": "v0.3.1",
+          "version": "v0.7.0",
           "env": null
         },
         {
           "short": "wordpress_import",
           "org": "splent-io",
           "package": "splent_feature_wordpress_import",
-          "version": "v0.1.0",
+          "version": "v0.2.0",
           "env": null
         }
       ],
@@ -16691,7 +16698,7 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/splent_marketplace_app",
-      "version": "v0.7.0",
+      "version": "v0.8.0",
       "description": "The SPLENT marketplace, where features, product lines and products are browsed, configured and published.",
       "spl": {
         "name": "marketplace_spl",
@@ -16703,28 +16710,28 @@
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.10.2",
+          "version": "v1.11.0",
           "env": null
         },
         {
           "short": "apikeys",
           "org": "splent-io",
           "package": "splent_feature_apikeys",
-          "version": "v0.12.1",
+          "version": "v0.15.0",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.28.0",
+          "version": "v1.30.1",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.5.1",
+          "version": "v0.6.0",
           "env": null
         },
         {
@@ -16738,28 +16745,28 @@
           "short": "marketplace",
           "org": "splent-io",
           "package": "splent_feature_marketplace",
-          "version": "v0.8.2",
+          "version": "v0.9.0",
           "env": null
         },
         {
           "short": "session_filesystem",
           "org": "splent-io",
           "package": "splent_feature_session_filesystem",
-          "version": "v1.3.0",
+          "version": "v1.3.1",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.6.0",
+          "version": "v0.9.0",
           "env": null
         },
         {
           "short": "signup",
           "org": "splent-io",
           "package": "splent_feature_signup",
-          "version": "v0.5.0",
+          "version": "v0.7.0",
           "env": null
         },
         {
@@ -16773,14 +16780,14 @@
           "short": "spl_registry",
           "org": "splent-io",
           "package": "splent_feature_spl_registry",
-          "version": "v0.9.1",
+          "version": "v0.10.0",
           "env": null
         },
         {
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.17.0",
+          "version": "v0.18.0",
           "env": null
         }
       ],
