@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T13:29:03+00:00",
+  "generated_at": "2026-12-30T13:41:26+00:00",
   "generator": "splent_cli/1.96.1",
   "sources": {
     "orgs": [
@@ -22302,13 +22302,13 @@
       "org": "diverso-lab",
       "host": "github.com",
       "ref": "github.com/diverso-lab/uvlhub",
-      "version": "v3.1.0",
+      "version": "v3.1.1",
       "description": "The open repository of UVL feature models, integrated with Zenodo and flamapy.",
       "spl": {
         "name": "openhubs_spl",
         "doi": "10.5281/zenodo.23859989",
         "version": "11",
-        "release": "1.1.0"
+        "release": "1.1.1"
       },
       "features": [
         {
@@ -22322,56 +22322,56 @@
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.11.1",
+          "version": "v1.11.2",
           "env": null
         },
         {
           "short": "analytics",
           "org": "splent-io",
           "package": "splent_feature_analytics",
-          "version": "v0.2.0",
+          "version": "v0.2.1",
           "env": null
         },
         {
           "short": "apidocs",
           "org": "splent-io",
           "package": "splent_feature_apidocs",
-          "version": "v0.5.1",
+          "version": "v0.5.2",
           "env": null
         },
         {
           "short": "apikeys",
           "org": "splent-io",
           "package": "splent_feature_apikeys",
-          "version": "v0.15.0",
+          "version": "v0.15.1",
           "env": null
         },
         {
           "short": "audit",
           "org": "splent-io",
           "package": "splent_feature_audit",
-          "version": "v0.3.1",
+          "version": "v0.3.2",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.30.1",
+          "version": "v1.30.2",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.6.0",
+          "version": "v0.6.1",
           "env": null
         },
         {
           "short": "backup",
           "org": "splent-io",
           "package": "splent_feature_backup",
-          "version": "v0.3.1",
+          "version": "v0.3.2",
           "env": null
         },
         {
@@ -22385,210 +22385,210 @@
           "short": "captcha_image",
           "org": "splent-io",
           "package": "splent_feature_captcha_image",
-          "version": "v0.3.2",
+          "version": "v0.3.3",
           "env": null
         },
         {
           "short": "citation",
           "org": "splent-io",
           "package": "splent_feature_citation",
-          "version": "v0.3.4",
+          "version": "v0.3.5",
           "env": null
         },
         {
           "short": "confirmemail",
           "org": "splent-io",
           "package": "splent_feature_confirmemail",
-          "version": "v2.5.0",
+          "version": "v2.5.1",
           "env": null
         },
         {
           "short": "curation",
           "org": "splent-io",
           "package": "splent_feature_curation",
-          "version": "v0.4.1",
+          "version": "v0.4.2",
           "env": null
         },
         {
           "short": "dataset",
           "org": "splent-io",
           "package": "splent_feature_dataset",
-          "version": "v0.20.1",
+          "version": "v0.20.2",
           "env": null
         },
         {
           "short": "dataset_api",
           "org": "splent-io",
           "package": "splent_feature_dataset_api",
-          "version": "v0.5.3",
+          "version": "v0.5.4",
           "env": null
         },
         {
           "short": "dataset_transfer",
           "org": "splent-io",
           "package": "splent_feature_dataset_transfer",
-          "version": "v0.3.1",
+          "version": "v0.3.2",
           "env": null
         },
         {
           "short": "elasticsearch",
           "org": "splent-io",
           "package": "splent_feature_elasticsearch",
-          "version": "v0.3.2",
+          "version": "v0.3.3",
           "env": null
         },
         {
           "short": "explore",
           "org": "splent-io",
           "package": "splent_feature_explore",
-          "version": "v0.12.1",
+          "version": "v0.12.2",
           "env": null
         },
         {
           "short": "factlabel",
           "org": "splent-io",
           "package": "splent_feature_factlabel",
-          "version": "v0.8.6",
+          "version": "v0.8.7",
           "env": null
         },
         {
           "short": "generator",
           "org": "splent-io",
           "package": "splent_feature_generator",
-          "version": "v0.4.4",
+          "version": "v0.4.5",
           "env": null
         },
         {
           "short": "github",
           "org": "splent-io",
           "package": "splent_feature_github",
-          "version": "v0.5.2",
+          "version": "v0.5.3",
           "env": null
         },
         {
           "short": "hub_shell",
           "org": "splent-io",
           "package": "splent_feature_hub_shell",
-          "version": "v0.2.5",
+          "version": "v0.2.6",
           "env": null
         },
         {
           "short": "hubfile",
           "org": "splent-io",
           "package": "splent_feature_hubfile",
-          "version": "v0.15.1",
+          "version": "v0.15.2",
           "env": null
         },
         {
           "short": "icons",
           "org": "splent-io",
           "package": "splent_feature_icons",
-          "version": "v0.1.0",
+          "version": "v0.1.1",
           "env": null
         },
         {
           "short": "identities",
           "org": "splent-io",
           "package": "splent_feature_identities",
-          "version": "v0.8.2",
+          "version": "v0.8.3",
           "env": null
         },
         {
           "short": "legacy_urls",
           "org": "splent-io",
           "package": "splent_feature_legacy_urls",
-          "version": "v0.2.2",
+          "version": "v0.2.3",
           "env": null
         },
         {
           "short": "mail",
           "org": "splent-io",
           "package": "splent_feature_mail",
-          "version": "v1.10.1",
+          "version": "v1.10.2",
           "env": null
         },
         {
           "short": "mailhog",
           "org": "splent-io",
           "package": "splent_feature_mailhog",
-          "version": "v1.3.2",
+          "version": "v1.3.3",
           "env": "dev"
         },
         {
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.17.0",
+          "version": "v0.17.1",
           "env": null
         },
         {
           "short": "nginx",
           "org": "splent-io",
           "package": "splent_feature_nginx",
-          "version": "v1.7.1",
+          "version": "v1.7.2",
           "env": null
         },
         {
           "short": "observability",
           "org": "splent-io",
           "package": "splent_feature_observability",
-          "version": "v0.3.2",
+          "version": "v0.3.3",
           "env": null
         },
         {
           "short": "orcid",
           "org": "splent-io",
           "package": "splent_feature_orcid",
-          "version": "v0.5.3",
+          "version": "v0.5.4",
           "env": null
         },
         {
           "short": "phpmyadmin",
           "org": "splent-io",
           "package": "splent_feature_phpmyadmin",
-          "version": "v1.2.1",
+          "version": "v1.2.2",
           "env": "dev"
         },
         {
           "short": "profile",
           "org": "splent-io",
           "package": "splent_feature_profile",
-          "version": "v1.10.0",
+          "version": "v1.10.1",
           "env": null
         },
         {
           "short": "public",
           "org": "splent-io",
           "package": "splent_feature_public",
-          "version": "v1.13.0",
+          "version": "v1.13.1",
           "env": null
         },
         {
           "short": "rating",
           "org": "splent-io",
           "package": "splent_feature_rating",
-          "version": "v0.7.3",
+          "version": "v0.7.4",
           "env": null
         },
         {
           "short": "redis",
           "org": "splent-io",
           "package": "splent_feature_redis",
-          "version": "v1.7.1",
+          "version": "v1.7.2",
           "env": null
         },
         {
           "short": "reset",
           "org": "splent-io",
           "package": "splent_feature_reset",
-          "version": "v2.6.0",
+          "version": "v2.6.1",
           "env": null
         },
         {
           "short": "search",
           "org": "splent-io",
           "package": "splent_feature_search",
-          "version": "v0.5.3",
+          "version": "v0.5.4",
           "env": null
         },
         {
@@ -22602,49 +22602,49 @@
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.9.0",
+          "version": "v0.9.1",
           "env": null
         },
         {
           "short": "signup",
           "org": "splent-io",
           "package": "splent_feature_signup",
-          "version": "v0.7.0",
+          "version": "v0.7.1",
           "env": null
         },
         {
           "short": "statistics",
           "org": "splent-io",
           "package": "splent_feature_statistics",
-          "version": "v0.7.4",
+          "version": "v0.7.5",
           "env": null
         },
         {
           "short": "team",
           "org": "splent-io",
           "package": "splent_feature_team",
-          "version": "v0.13.2",
+          "version": "v0.13.3",
           "env": null
         },
         {
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.20.0",
+          "version": "v0.20.1",
           "env": null
         },
         {
           "short": "uvl",
           "org": "splent-io",
           "package": "splent_feature_uvl",
-          "version": "v0.10.0",
+          "version": "v0.10.1",
           "env": null
         },
         {
           "short": "zenodo",
           "org": "splent-io",
           "package": "splent_feature_zenodo",
-          "version": "v0.7.1",
+          "version": "v0.7.2",
           "env": null
         }
       ],
