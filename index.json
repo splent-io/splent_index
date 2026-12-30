@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T12:10:13+00:00",
-  "generator": "splent_cli/1.96.0",
+  "generated_at": "2026-12-30T12:30:46+00:00",
+  "generator": "splent_cli/1.96.1",
   "sources": {
     "orgs": [
       "splent-io"
@@ -109,8 +109,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.2",
-        "has_current": false
+        "latest": "0.6.3",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -308,8 +308,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_admin",
       "short": "admin",
-      "version": "v1.11.1",
-      "project_version": "1.11.1",
+      "version": "v1.11.2",
+      "project_version": "1.11.2",
       "description": "Auto-generated CRUD admin panel for all product models",
       "archetype": "light",
       "category": null,
@@ -379,13 +379,13 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.11.1",
+        "latest": "1.11.2",
         "has_current": true
       },
       "repository": {
@@ -540,8 +540,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_analytics",
       "short": "analytics",
-      "version": "v0.2.0",
-      "project_version": "0.2.0",
+      "version": "v0.2.1",
+      "project_version": "0.2.1",
       "description": "Cookieless analytics (Plausible or Matomo): no consent banner, the script with the request's CSP nonce, never on a page that holds a token nor on the sensitive routes",
       "archetype": "config",
       "category": "site",
@@ -683,13 +683,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.0",
+        "latest": "0.2.1",
         "has_current": true
       },
       "repository": {
@@ -707,8 +707,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_apidocs",
       "short": "apidocs",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "REST API documentation: an OpenAPI 3.1 document generated from the product's routes and what their views declare, read in a Swagger UI at /apidocs",
       "archetype": "config",
       "category": null,
@@ -826,13 +826,13 @@
       "dependencies": [
         "flasgger==0.9.7.2.dev2",
         "PyYAML>=6.0",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
@@ -850,8 +850,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_apikeys",
       "short": "apikeys",
-      "version": "v0.15.0",
-      "project_version": "0.15.0",
+      "version": "v0.15.1",
+      "project_version": "0.15.1",
       "description": "Developer API tokens: mint, verify, revoke, a registry where features declare the scopes they check, and a token decorator for the product's own API",
       "archetype": "full",
       "category": "security",
@@ -1226,7 +1226,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "pytz>=2024.1",
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1236,7 +1236,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.15.0",
+        "latest": "0.15.1",
         "has_current": true
       },
       "repository": {
@@ -1254,8 +1254,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_archive",
       "short": "archive",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "archive feature",
       "archetype": "light",
       "category": null,
@@ -1351,13 +1351,13 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
+        "latest": "0.4.2",
         "has_current": true
       },
       "repository": {
@@ -1375,8 +1375,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_audit",
       "short": "audit",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "An append-only audit trail: who did what, to what, from where and when, written by any feature through the framework's record_event, with an administrators' screen and retention",
       "archetype": "full",
       "category": "governance",
@@ -1503,13 +1503,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "has_current": true
       },
       "repository": {
@@ -1527,8 +1527,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_auth",
       "short": "auth",
-      "version": "v1.30.1",
-      "project_version": "1.30.1",
+      "version": "v1.30.2",
+      "project_version": "1.30.2",
       "description": "Accounts, login, logout, sessions and one password policy for every form that sets a password",
       "archetype": "full",
       "category": null,
@@ -1960,7 +1960,7 @@
       "dependencies": [
         "email_validator",
         "pytz>=2024.1",
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -1997,7 +1997,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.30.1",
+        "latest": "1.30.2",
         "has_current": true
       },
       "repository": {
@@ -2015,8 +2015,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_autodeploy",
       "short": "autodeploy",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "Release-gated continuous delivery: follows a registry image channel and redeploys the product safely, with backup, health check and rollback",
       "archetype": "light",
       "category": "operations",
@@ -2199,13 +2199,13 @@
       "cli_version": "1.28.2",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
+        "latest": "0.6.1",
         "has_current": true
       },
       "repository": {
@@ -2223,8 +2223,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_backup",
       "short": "backup",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "Daily encrypted backups of the database and the file volumes, off the host, with retention, a check of the files the database names and a restore drill",
       "archetype": "service",
       "category": "operations",
@@ -2458,16 +2458,16 @@
       "cli_version": "1.39.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.36.0",
+        "splent_framework>=1.47.0",
         "pyrage>=1.2.0",
         "boto3>=1.34"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.3.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_backup",
@@ -2601,8 +2601,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.3.3",
+      "project_version": "0.3.3",
       "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
@@ -2692,7 +2692,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "captcha==0.7.1",
-        "splent_framework>=1.42.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -2716,8 +2716,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_careers",
       "short": "careers",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "Job applications with stored candidates (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -2830,13 +2830,13 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
+        "latest": "0.4.2",
         "has_current": true
       },
       "repository": {
@@ -2854,8 +2854,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_citation",
       "short": "citation",
-      "version": "v0.3.4",
-      "project_version": "0.3.4",
+      "version": "v0.3.5",
+      "project_version": "0.3.5",
       "description": "How a hub's datasets are cited and described: BibTeX, RIS, APA, text and CSL-JSON, DataCite JSON, JSON-LD, Turtle and RDF/XML from one record with real dates and version relations, the signposting of the landing, cached QR codes with ETags, the canonical identity of a dataset and its concept DOI, the hub's own Cite us as data, and a sitemap of the landings",
       "archetype": "full",
       "category": null,
@@ -3028,7 +3028,7 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.42.0",
+        "splent_framework>=1.47.0",
         "rdflib==7.1.4",
         "qrcode[pil]==7.4.2"
       ],
@@ -3036,7 +3036,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.4",
+        "latest": "0.3.5",
         "has_current": true
       },
       "repository": {
@@ -3054,8 +3054,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_cloudflare",
       "short": "cloudflare",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Cloudflare Turnstile as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -3138,14 +3138,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0",
+        "splent_framework>=1.47.0",
         "requests>=2.32"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
@@ -3163,8 +3163,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_comments",
       "short": "comments",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Visitor comments on posts with moderation (public form + admin approval)",
       "archetype": "full",
       "category": null,
@@ -3267,13 +3267,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
@@ -3291,8 +3291,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "UVL configurator for the SPLENT marketplace. Pick an SPL and select features while a SAT solver says what each choice pulls in or rules out; a complete product comes with its splent commands and a download that starts with Docker alone",
       "archetype": "light",
       "category": null,
@@ -3367,13 +3367,13 @@
         "flamapy-fw>=2.5.0,<2.7",
         "flamapy-fm>=2.5.0,<2.7",
         "flamapy-sat>=2.5.0,<2.7",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
+        "latest": "0.6.1",
         "has_current": true
       },
       "repository": {
@@ -3391,8 +3391,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_confirmemail",
       "short": "confirmemail",
-      "version": "v2.5.0",
-      "project_version": "2.5.0",
+      "version": "v2.5.1",
+      "project_version": "2.5.1",
       "description": "Proves an address belongs to its account: a one-time link opening a page with a button that confirms it, never signing in or switching an account on, a page that mails a new link, the link that moves an account to a new address, and the link an account carried over from an older site is mailed at its first sign-in",
       "archetype": "full",
       "category": null,
@@ -3481,13 +3481,13 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.5.0",
+        "latest": "2.5.1",
         "has_current": true
       },
       "repository": {
@@ -3505,8 +3505,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_contact",
       "short": "contact",
-      "version": "v0.5.2",
-      "project_version": "0.5.2",
+      "version": "v0.5.3",
+      "project_version": "0.5.3",
       "description": "Contact form with stored messages (public form + admin inbox)",
       "archetype": "full",
       "category": null,
@@ -3598,13 +3598,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.2",
+        "latest": "0.5.3",
         "has_current": true
       },
       "repository": {
@@ -3622,8 +3622,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_courses",
       "short": "courses",
-      "version": "v0.14.0",
-      "project_version": "0.14.0",
+      "version": "v0.14.2",
+      "project_version": "0.14.2",
       "description": "courses feature",
       "archetype": "full",
       "category": null,
@@ -3839,7 +3839,7 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "markdown-it-py[linkify]>=3.0",
         "mdit-py-plugins>=0.4",
         "nh3>=0.2",
@@ -3849,7 +3849,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.14.0",
+        "latest": "0.14.2",
         "has_current": true
       },
       "repository": {
@@ -3867,8 +3867,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_curation",
       "short": "curation",
-      "version": "v0.4.1",
-      "project_version": "0.4.1",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "The review queue of a hub (GV-2): the datasets a curated policy sends to review before they are published, and the withdrawals their owners ask for, approved or rejected with a note the owner is mailed; and the rule of which accounts publish without review",
       "archetype": "full",
       "category": "governance",
@@ -4004,13 +4004,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.1",
+        "latest": "0.4.2",
         "has_current": true
       },
       "repository": {
@@ -4028,8 +4028,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.20.1",
-      "project_version": "0.20.1",
+      "version": "v0.20.2",
+      "project_version": "0.20.2",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -4523,7 +4523,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.36.0",
+        "splent_framework>=1.47.0",
         "qrcode[pil]==7.4.2",
         "markdown-it-py[linkify]>=3.0",
         "nh3>=0.3"
@@ -4544,7 +4544,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.20.1",
+        "latest": "0.20.2",
         "has_current": true
       },
       "repository": {
@@ -4562,8 +4562,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset_api",
       "short": "dataset_api",
-      "version": "v0.5.3",
-      "project_version": "0.5.3",
+      "version": "v0.5.4",
+      "project_version": "0.5.4",
       "description": "REST API v1 and v2 of the datasets and their files, out of dataset: fine token scopes, public reads of what is published, tokens limited to some datasets, versioned schemas and the audit trail of every write; v2 with public ids, cursor pages, problem+json, ETags and publication as a resource",
       "archetype": "light",
       "category": "api",
@@ -4624,13 +4624,13 @@
         "features": [
           "apikeys",
           "auth",
-          "dataset"
+          "dataset",
+          "dataset_transfer"
         ],
         "features_manual": [
           "auth"
         ],
         "features_optional": [
-          "dataset_transfer",
           "explore",
           "hubfile"
         ],
@@ -4655,14 +4655,14 @@
       "cli_version": "1.43.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.25.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.5.4",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset_api",
@@ -4679,8 +4679,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset_transfer",
       "short": "dataset_transfer",
-      "version": "v0.3.1",
-      "project_version": "0.3.1",
+      "version": "v0.3.2",
+      "project_version": "0.3.2",
       "description": "Offers of a dataset and its versions to another account (DL-17): an inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that lapse, locked answers, one live offer per lineage and a daily limit per account",
       "archetype": "full",
       "category": "governance",
@@ -4798,13 +4798,15 @@
       "cli_version": "1.46.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
-      "used_by": [],
+      "used_by": [
+        "dataset_api"
+      ],
       "pypi": {
         "published": true,
-        "latest": "0.3.1",
+        "latest": "0.3.2",
         "has_current": true
       },
       "repository": {
@@ -4822,8 +4824,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_edition_staff",
       "short": "edition_staff",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.3.3",
+      "project_version": "0.3.3",
       "description": "WordPress-style editorial roles scoped to a single edition (editor/author/contributor), refining events with an author and gating the events/editions admin",
       "archetype": "full",
       "category": null,
@@ -4913,13 +4915,13 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.2",
+        "latest": "0.3.3",
         "has_current": true
       },
       "repository": {
@@ -4937,8 +4939,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_editions",
       "short": "editions",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
       "archetype": "full",
       "category": null,
@@ -5084,7 +5086,7 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -5092,7 +5094,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.1",
+        "latest": "0.6.2",
         "has_current": true
       },
       "repository": {
@@ -5110,8 +5112,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_elasticsearch",
       "short": "elasticsearch",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.3.3",
+      "project_version": "0.3.3",
       "description": "Generic Elasticsearch infrastructure, secured in production, with an ElasticsearchService (index, search, aliases) that degrades gracefully",
       "archetype": "service",
       "category": null,
@@ -5247,14 +5249,14 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "elasticsearch>=8,<9"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.2",
+        "latest": "0.3.3",
         "has_current": true
       },
       "repository": {
@@ -5272,8 +5274,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_events",
       "short": "events",
-      "version": "v0.8.2",
-      "project_version": "0.8.2",
+      "version": "v0.8.3",
+      "project_version": "0.8.3",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -5385,7 +5387,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -5394,7 +5396,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.2",
+        "latest": "0.8.3",
         "has_current": true
       },
       "repository": {
@@ -5412,8 +5414,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_explore",
       "short": "explore",
-      "version": "v0.12.1",
-      "project_version": "0.12.1",
+      "version": "v0.12.2",
+      "project_version": "0.12.2",
       "description": "The page of a hub's search: /explore, /api/v1/search with its declared schema and the header search box, over the public sources the features register in the framework's search registry (a hub's datasets and files, their facets and orders), which the search feature browses with Elasticsearch or in memory. It names no kind of material, so another hub explores its own.",
       "archetype": "light",
       "category": null,
@@ -5529,7 +5531,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -5553,8 +5555,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_factlabel",
       "short": "factlabel",
-      "version": "v0.8.6",
-      "project_version": "0.8.6",
+      "version": "v0.8.7",
+      "project_version": "0.8.7",
       "description": "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard",
       "archetype": "full",
       "category": null,
@@ -5696,13 +5698,13 @@
       "dependencies": [
         "fmfactlabel==1.8.2",
         "beautifulsoup4==4.14.3",
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.8.6",
+        "latest": "0.8.7",
         "has_current": true
       },
       "repository": {
@@ -5839,8 +5841,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_generator",
       "short": "generator",
-      "version": "v0.4.4",
-      "project_version": "0.4.4",
+      "version": "v0.4.5",
+      "project_version": "0.4.5",
       "description": "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide",
       "archetype": "light",
       "category": null,
@@ -5907,13 +5909,13 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.4.4",
+        "latest": "0.4.5",
         "has_current": true
       },
       "repository": {
@@ -5931,8 +5933,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_github",
       "short": "github",
-      "version": "v0.5.2",
-      "project_version": "0.5.2",
+      "version": "v0.5.3",
+      "project_version": "0.5.3",
       "description": "Sign in and sign up with GitHub, and connect a GitHub account to an account from its profile",
       "archetype": "full",
       "category": null,
@@ -6044,13 +6046,13 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.2",
+        "latest": "0.5.3",
         "has_current": true
       },
       "repository": {
@@ -6068,8 +6070,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_hub_shell",
       "short": "hub_shell",
-      "version": "v0.2.5",
-      "project_version": "0.2.5",
+      "version": "v0.2.6",
+      "project_version": "0.2.6",
       "description": "The shell every hub of the OpenHubs line shares: the application and public layouts (shell('app'), shell('public')), the sidebar drawn from the menu registry, the header with its search slot, the footer, the flashed messages and the 400, 401, 403, 404 and 500 pages, on theme's site object and tokens, with AdminKit's Bootstrap, Inter and the chrome's icons from npm",
       "archetype": "config",
       "category": null,
@@ -6203,13 +6205,13 @@
       "cli_version": "1.46.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.5",
+        "latest": "0.2.6",
         "has_current": true
       },
       "repository": {
@@ -6227,8 +6229,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.15.1",
-      "project_version": "0.15.1",
+      "version": "v0.15.2",
+      "project_version": "0.15.2",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -6544,7 +6546,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.36.0",
+        "splent_framework>=1.47.0",
         "requests"
       ],
       "source": "forge",
@@ -6553,9 +6555,9 @@
         "uvl"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.15.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
@@ -6572,8 +6574,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_icons",
       "short": "icons",
-      "version": "v0.1.0",
-      "project_version": "0.1.0",
+      "version": "v0.1.1",
+      "project_version": "0.1.1",
       "description": "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()",
       "archetype": "light",
       "category": null,
@@ -6619,7 +6621,7 @@
       "cli_version": "1.49.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -6630,9 +6632,9 @@
         "hub_shell"
       ],
       "pypi": {
-        "published": false,
-        "latest": null,
-        "has_current": false
+        "published": true,
+        "latest": "0.1.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_icons",
@@ -6649,8 +6651,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_identities",
       "short": "identities",
-      "version": "v0.8.2",
-      "project_version": "0.8.2",
+      "version": "v0.8.3",
+      "project_version": "0.8.3",
       "description": "Sign-in provider accounts (ORCID, GitHub…) linked to users, and the one OAuth flow every provider registers on (register_oauth_provider): sign-in, connect, and new accounts through /account/complete-signup, a typed address opening one only through a mailed link. With the identities page, disconnecting, the rule that keeps a product without signup closed, and an optional hint on the login page",
       "archetype": "full",
       "category": null,
@@ -6780,7 +6782,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Authlib==1.6.12",
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -6789,7 +6791,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.2",
+        "latest": "0.8.3",
         "has_current": true
       },
       "repository": {
@@ -6906,8 +6908,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_lab_sessions",
       "short": "lab_sessions",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.1",
+      "project_version": "0.4.1",
       "description": "What a booking runs on its machine while it is on: the model behind an OpenAI API with a key per booking, a chat, and a JupyterLab in the browser, through a gateway in front of the portal",
       "archetype": "full",
       "category": null,
@@ -7028,6 +7030,7 @@
       "cli_version": "1.63.1",
       "requires_python": ">=3.13",
       "dependencies": [
+        "splent_framework>=1.47.0",
         "pypdf>=5,<7"
       ],
       "source": "forge",
@@ -7037,7 +7040,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.4.1",
         "has_current": true
       },
       "repository": {
@@ -7278,8 +7281,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legacy_urls",
       "short": "legacy_urls",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.2.3",
+      "project_version": "0.2.3",
       "description": "Permanent redirects (301, 308) and gone answers (410) for the addresses a hub used to answer, imported from rows of path, target, status and ref, answered where the hub would answer 404, with an administrators' list",
       "archetype": "full",
       "category": "platform",
@@ -7345,13 +7348,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.2",
+        "latest": "0.2.3",
         "has_current": true
       },
       "repository": {
@@ -7369,8 +7372,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legal",
       "short": "legal",
-      "version": "v0.5.3",
-      "project_version": "0.5.3",
+      "version": "v0.5.4",
+      "project_version": "0.5.4",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -7504,13 +7507,13 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.3",
+        "latest": "0.5.4",
         "has_current": true
       },
       "repository": {
@@ -7528,8 +7531,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_local_publication",
       "short": "local_publication",
-      "version": "v0.2.2",
-      "project_version": "0.2.2",
+      "version": "v0.2.3",
+      "project_version": "0.2.3",
       "description": "Publishing on the hub itself, under an identifier of its own (no DOI), the dataset's public id, with its landing at dataset's /records/<public_id>: the publication provider of a hub without Zenodo",
       "archetype": "service",
       "category": "publication",
@@ -7580,13 +7583,13 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.2",
+        "latest": "0.2.3",
         "has_current": true
       },
       "repository": {
@@ -7604,8 +7607,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_mail",
       "short": "mail",
-      "version": "v1.10.1",
-      "project_version": "1.10.1",
+      "version": "v1.10.2",
+      "project_version": "1.10.2",
       "description": "Transactional email delivery via SMTP (MailService for other features)",
       "archetype": "full",
       "category": null,
@@ -7840,7 +7843,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -7850,7 +7853,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.10.1",
+        "latest": "1.10.2",
         "has_current": true
       },
       "repository": {
@@ -7868,8 +7871,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_mailhog",
       "short": "mailhog",
-      "version": "v1.3.2",
-      "project_version": "1.3.2",
+      "version": "v1.3.3",
+      "project_version": "1.3.3",
       "description": "Mailhog SMTP trap for development — overrides mail SMTP settings",
       "archetype": "config",
       "category": null,
@@ -7934,13 +7937,13 @@
       "cli_version": "1.3.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.3.2",
+        "latest": "1.3.3",
         "has_current": true
       },
       "repository": {
@@ -7958,8 +7961,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_map",
       "short": "map",
-      "version": "v0.3.0",
-      "project_version": "0.3.0",
+      "version": "v0.3.1",
+      "project_version": "0.3.1",
       "description": "map feature",
       "archetype": "config",
       "category": null,
@@ -8097,13 +8100,13 @@
       "cli_version": "1.21.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.3.0",
+        "latest": "0.3.1",
         "has_current": true
       },
       "repository": {
@@ -8121,8 +8124,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.10.1",
+      "project_version": "0.10.1",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8232,13 +8235,13 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
+        "latest": "0.10.1",
         "has_current": true
       },
       "repository": {
@@ -8355,8 +8358,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_media",
       "short": "media",
-      "version": "v0.17.0",
-      "project_version": "0.17.0",
+      "version": "v0.17.1",
+      "project_version": "0.17.1",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -8587,7 +8590,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Pillow>=10",
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -8599,7 +8602,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.17.0",
+        "latest": "0.17.1",
         "has_current": true
       },
       "repository": {
@@ -8688,8 +8691,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_nginx",
       "short": "nginx",
-      "version": "v1.7.1",
-      "project_version": "1.7.1",
+      "version": "v1.7.2",
+      "project_version": "1.7.2",
       "description": "Nginx reverse proxy — routes traffic to the product web service",
       "archetype": "config",
       "category": null,
@@ -8774,13 +8777,13 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.7.1",
+        "latest": "1.7.2",
         "has_current": true
       },
       "repository": {
@@ -8798,8 +8801,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_node_monitor",
       "short": "node_monitor",
-      "version": "v0.1.6",
-      "project_version": "0.1.6",
+      "version": "v0.1.7",
+      "project_version": "0.1.7",
       "description": "What each machine is doing, live: an agent per machine posts its CPU, memory, GPU and processes; signed-in people see them next to what is booked",
       "archetype": "full",
       "category": null,
@@ -8889,12 +8892,14 @@
       "refinement": null,
       "cli_version": "1.63.1",
       "requires_python": ">=3.13",
-      "dependencies": [],
+      "dependencies": [
+        "splent_framework>=1.47.0"
+      ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.1.6",
+        "latest": "0.1.7",
         "has_current": true
       },
       "repository": {
@@ -8912,8 +8917,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_observability",
       "short": "observability",
-      "version": "v0.3.2",
-      "project_version": "0.3.2",
+      "version": "v0.3.3",
+      "project_version": "0.3.3",
       "description": "Errors to GlitchTip, Sentry or email, and alerts by email, Matrix or Telegram on unhandled errors, failed readiness and degraded services",
       "archetype": "service",
       "category": "operations",
@@ -9244,7 +9249,7 @@
       "cli_version": "1.42.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "sentry-sdk[flask]>=2.20,<3",
         "requests>=2.33,<3"
       ],
@@ -9270,8 +9275,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_orcid",
       "short": "orcid",
-      "version": "v0.5.3",
-      "project_version": "0.5.3",
+      "version": "v0.5.4",
+      "project_version": "0.5.4",
       "description": "Sign in and sign up with ORCID, connect an ORCID iD to an account from its profile, and tell other features which iDs are linked here (OrcidService)",
       "archetype": "full",
       "category": null,
@@ -9412,13 +9417,13 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.3",
+        "latest": "0.5.4",
         "has_current": true
       },
       "repository": {
@@ -9436,8 +9441,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_partners",
       "short": "partners",
-      "version": "v0.10.1",
-      "project_version": "0.10.1",
+      "version": "v0.10.2",
+      "project_version": "0.10.2",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9515,7 +9520,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9523,7 +9528,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.10.1",
+        "latest": "0.10.2",
         "has_current": true
       },
       "repository": {
@@ -9541,8 +9546,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_phpmyadmin",
       "short": "phpmyadmin",
-      "version": "v1.2.1",
-      "project_version": "1.2.1",
+      "version": "v1.2.2",
+      "project_version": "1.2.2",
       "description": "phpMyAdmin database management UI for development",
       "archetype": "config",
       "category": null,
@@ -9604,13 +9609,13 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.21.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.2.1",
+        "latest": "1.2.2",
         "has_current": true
       },
       "repository": {
@@ -9628,8 +9633,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_post",
       "short": "post",
-      "version": "v0.11.3",
-      "project_version": "0.11.3",
+      "version": "v0.11.4",
+      "project_version": "0.11.4",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9755,7 +9760,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9764,7 +9769,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.3",
+        "latest": "0.11.4",
         "has_current": true
       },
       "repository": {
@@ -9782,8 +9787,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_profile",
       "short": "profile",
-      "version": "v1.10.0",
-      "project_version": "1.10.0",
+      "version": "v1.10.1",
+      "project_version": "1.10.1",
       "description": "The name and surname of every account, with an edit page and a JSON endpoint that other features extend with fields, sections and keys",
       "archetype": "full",
       "category": null,
@@ -9858,7 +9863,7 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9868,7 +9873,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.10.0",
+        "latest": "1.10.1",
         "has_current": true
       },
       "repository": {
@@ -9886,8 +9891,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_projects",
       "short": "projects",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "Funded research projects, active and past, with public list/detail grouped by status and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -9960,7 +9965,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -9968,7 +9973,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.1",
+        "latest": "0.6.2",
         "has_current": true
       },
       "repository": {
@@ -9986,8 +9991,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_public",
       "short": "public",
-      "version": "v1.13.0",
-      "project_version": "1.13.0",
+      "version": "v1.13.1",
+      "project_version": "1.13.1",
       "description": "Public landing page with the unauthenticated home route",
       "archetype": "light",
       "category": null,
@@ -10068,13 +10073,13 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.13.0",
+        "latest": "1.13.1",
         "has_current": true
       },
       "repository": {
@@ -10092,8 +10097,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_rating",
       "short": "rating",
-      "version": "v0.7.3",
-      "project_version": "0.7.3",
+      "version": "v0.7.4",
+      "project_version": "0.7.4",
       "description": "Like and dislike votes on published datasets, counted per version lineage",
       "archetype": "full",
       "category": null,
@@ -10203,7 +10208,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -10227,8 +10232,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_recaptcha",
       "short": "recaptcha",
-      "version": "v0.7.2",
-      "project_version": "0.7.2",
+      "version": "v0.7.3",
+      "project_version": "0.7.3",
       "description": "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects",
       "archetype": "light",
       "category": null,
@@ -10311,14 +10316,14 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0",
+        "splent_framework>=1.47.0",
         "requests>=2.32"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.2",
+        "latest": "0.7.3",
         "has_current": true
       },
       "repository": {
@@ -10336,8 +10341,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_redis",
       "short": "redis",
-      "version": "v1.7.1",
-      "project_version": "1.7.1",
+      "version": "v1.7.2",
+      "project_version": "1.7.2",
       "description": "Redis server and connection settings: password, and a logical database each for sessions, tasks and caches",
       "archetype": "config",
       "category": null,
@@ -10455,7 +10460,7 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -10463,7 +10468,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.7.1",
+        "latest": "1.7.2",
         "has_current": true
       },
       "repository": {
@@ -10481,8 +10486,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_research_projects",
       "short": "research_projects",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Research projects extending projects with academic metadata",
       "archetype": "full",
       "category": null,
@@ -10571,13 +10576,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
@@ -10595,8 +10600,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reservations",
       "short": "reservations",
-      "version": "v0.4.0",
-      "project_version": "0.4.0",
+      "version": "v0.4.2",
+      "project_version": "0.4.2",
       "description": "Book the lab's machines by the hour: a week calendar, bookings confirmed at once or, if configured, an approval queue",
       "archetype": "full",
       "category": null,
@@ -10743,7 +10748,7 @@
       "cli_version": "1.63.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.41.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -10755,7 +10760,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.4.0",
+        "latest": "0.4.2",
         "has_current": true
       },
       "repository": {
@@ -10773,8 +10778,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reset",
       "short": "reset",
-      "version": "v2.6.0",
-      "project_version": "2.6.0",
+      "version": "v2.6.1",
+      "project_version": "2.6.1",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -10865,13 +10870,13 @@
       "cli_version": null,
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.6.0",
+        "latest": "2.6.1",
         "has_current": true
       },
       "repository": {
@@ -10889,8 +10894,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_search",
       "short": "search",
-      "version": "v0.5.3",
-      "project_version": "0.5.3",
+      "version": "v0.5.4",
+      "project_version": "0.5.4",
       "description": "Product-wide search over whatever the installed features declare searchable, with the owning feature deciding at request time who may see each hit, and a faceted browse of the public sources (words as they are typed, facets with their counts, orders, pages) answered from Elasticsearch when the product has it and from the sources' documents in memory when it does not",
       "archetype": "light",
       "category": null,
@@ -11018,7 +11023,7 @@
       "cli_version": "1.15.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11026,7 +11031,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.5.3",
+        "latest": "0.5.4",
         "has_current": true
       },
       "repository": {
@@ -11044,8 +11049,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_session_filesystem",
       "short": "session_filesystem",
-      "version": "v1.3.1",
-      "project_version": "1.3.1",
+      "version": "v1.3.2",
+      "project_version": "1.3.2",
       "description": "Filesystem-backed session storage via Flask-Session",
       "archetype": "config",
       "category": null,
@@ -11141,14 +11146,14 @@
       "cli_version": "1.1.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "cachelib>=0.13"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.3.1",
+        "latest": "1.3.2",
         "has_current": true
       },
       "repository": {
@@ -11234,8 +11239,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_settings",
       "short": "settings",
-      "version": "v0.9.0",
-      "project_version": "0.9.0",
+      "version": "v0.9.1",
+      "project_version": "0.9.1",
       "description": "Key-value site settings storage used by theme and admin",
       "archetype": "full",
       "category": null,
@@ -11293,7 +11298,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11303,7 +11308,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.9.0",
+        "latest": "0.9.1",
         "has_current": true
       },
       "repository": {
@@ -11321,8 +11326,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_signup",
       "short": "signup",
-      "version": "v0.7.0",
-      "project_version": "0.7.0",
+      "version": "v0.7.1",
+      "project_version": "0.7.1",
       "description": "Public self-registration for closed products, which other features extend with fields, checks and sign-in buttons",
       "archetype": "light",
       "category": null,
@@ -11357,9 +11362,6 @@
         ],
         "env_vars": [
           "SIGNUP_MAX_PER_HOUR"
-        ],
-        "config_keys": [
-          "SIGNUP_BY_REQUEST"
         ],
         "signals": []
       },
@@ -11404,7 +11406,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -11412,7 +11414,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.7.0",
+        "latest": "0.7.1",
         "has_current": true
       },
       "repository": {
@@ -11843,8 +11845,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_slider",
       "short": "slider",
-      "version": "v0.5.1",
-      "project_version": "0.5.1",
+      "version": "v0.5.2",
+      "project_version": "0.5.2",
       "description": "Hero image slider for the home page (layout.hero hook + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -11920,13 +11922,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.1",
+        "latest": "0.5.2",
         "has_current": true
       },
       "repository": {
@@ -11944,8 +11946,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_spl_registry",
       "short": "spl_registry",
-      "version": "v0.11.0",
-      "project_version": "0.11.0",
+      "version": "v0.11.2",
+      "project_version": "0.11.2",
       "description": "Registry of software product lines and listed feature repositories, and the relay that publishes UVL models to UVLHub",
       "archetype": "full",
       "category": null,
@@ -12241,14 +12243,14 @@
       "cli_version": "1.14.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "requests>=2.31"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.11.0",
+        "latest": "0.11.2",
         "has_current": true
       },
       "repository": {
@@ -12266,8 +12268,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_statistics",
       "short": "statistics",
-      "version": "v0.7.4",
-      "project_version": "0.7.4",
+      "version": "v0.7.5",
+      "project_version": "0.7.5",
       "description": "Hub statistics derived from the records: the /statistics dashboard and the home card, with datasets counted by lineage and by version, distinct authors, a deduplicated registry of use (a visitor a day, no cookies, robots, owners and drafts left out) that holds the daily history a migration carried over with its public note, slots the features fill with KPIs, tables, sections and exports, and the CSV/JSON exports at their long-standing addresses",
       "archetype": "full",
       "category": null,
@@ -12359,7 +12361,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -12383,8 +12385,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_survey",
       "short": "survey",
-      "version": "v0.5.0",
-      "project_version": "0.5.0",
+      "version": "v0.5.1",
+      "project_version": "0.5.1",
       "description": "Native questionnaires: a form builder (scale/text/choice questions), a public /survey/<slug> form, stored responses and admin aggregation",
       "archetype": "full",
       "category": null,
@@ -12476,13 +12478,13 @@
       "cli_version": "1.21.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.0",
+        "latest": "0.5.1",
         "has_current": true
       },
       "repository": {
@@ -12500,8 +12502,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_team",
       "short": "team",
-      "version": "v0.13.2",
-      "project_version": "0.13.2",
+      "version": "v0.13.3",
+      "project_version": "0.13.3",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12614,13 +12616,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.13.2",
+        "latest": "0.13.3",
         "has_current": true
       },
       "repository": {
@@ -12638,8 +12640,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.20.0",
-      "project_version": "0.20.0",
+      "version": "v0.20.1",
+      "project_version": "0.20.1",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12829,7 +12831,7 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [
@@ -12843,7 +12845,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.20.0",
+        "latest": "0.20.1",
         "has_current": true
       },
       "repository": {
@@ -12861,8 +12863,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_tools",
       "short": "tools",
-      "version": "v0.7.1",
-      "project_version": "0.7.1",
+      "version": "v0.7.2",
+      "project_version": "0.7.2",
       "description": "Research and SPL tools with a public list grouped by status, detail pages and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12935,13 +12937,13 @@
       "cli_version": "1.11.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.7.1",
+        "latest": "0.7.2",
         "has_current": true
       },
       "repository": {
@@ -12959,8 +12961,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_uvl",
       "short": "uvl",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.10.1",
+      "project_version": "0.10.1",
       "description": "The UVL artifact type of a hub: the UVL model as a file type (its mandatory check, its feature model, its Glencoe, DIMACS and SPLOT formats), its viewer and LaTeX export, the import by URL and the bridge with flamapyIDE",
       "archetype": "full",
       "category": null,
@@ -13275,13 +13277,13 @@
         "antlr4-python3-runtime==4.13.1",
         "dd==0.6.0",
         "flask-cors==6.0.2",
-        "splent_framework>=1.36.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
+        "latest": "0.10.1",
         "has_current": true
       },
       "repository": {
@@ -13299,8 +13301,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_wordpress_import",
       "short": "wordpress_import",
-      "version": "v0.2.1",
-      "project_version": "0.2.1",
+      "version": "v0.2.2",
+      "project_version": "0.2.2",
       "description": "WordPress importer that migrates a site's posts into the post and media features",
       "archetype": "service",
       "category": null,
@@ -13369,14 +13371,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.45.0",
+        "splent_framework>=1.47.0",
         "requests>=2.31"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.2.1",
+        "latest": "0.2.2",
         "has_current": true
       },
       "repository": {
@@ -13508,8 +13510,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_zenodo",
       "short": "zenodo",
-      "version": "v0.7.1",
-      "project_version": "0.7.1",
+      "version": "v0.7.2",
+      "project_version": "0.7.2",
       "description": "Zenodo as a publication provider of dataset: deposits a hub's datasets and gets their DOIs (the sandbox outside production)",
       "archetype": "light",
       "category": null,
@@ -13702,7 +13704,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.30.0",
+        "splent_framework>=1.47.0",
         "requests>=2.33,<3"
       ],
       "source": "forge",
