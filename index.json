@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:09:00+00:00",
+  "generated_at": "2026-12-30T16:18:35+00:00",
   "generator": "splent_cli/1.97.0",
   "sources": {
     "orgs": [
@@ -4544,8 +4544,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.20.2",
-        "has_current": false
+        "latest": "0.21.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset",
@@ -6558,8 +6558,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.15.2",
-        "has_current": false
+        "latest": "0.16.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
@@ -8907,8 +8907,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "1.7.2",
-        "has_current": false
+        "latest": "1.8.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
