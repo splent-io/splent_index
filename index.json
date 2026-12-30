@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T08:41:05+00:00",
+  "generated_at": "2026-12-30T08:42:38+00:00",
   "generator": "splent_cli/1.95.0",
   "sources": {
     "orgs": [
@@ -4937,8 +4937,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_editions",
       "short": "editions",
-      "version": "v0.6.0",
-      "project_version": "0.6.0",
+      "version": "v0.6.1",
+      "project_version": "0.6.1",
       "description": "Editions of a recurring event (archive, current edition, programme by day), refining events",
       "archetype": "full",
       "category": null,
@@ -5093,7 +5093,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -5272,8 +5272,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_events",
       "short": "events",
-      "version": "v0.8.1",
-      "project_version": "0.8.1",
+      "version": "v0.8.2",
+      "project_version": "0.8.2",
       "description": "Events (talks, workshops, competitions and ceremonies) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -5395,7 +5395,7 @@
       "pypi": {
         "published": true,
         "latest": "0.8.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
@@ -7369,8 +7369,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_legal",
       "short": "legal",
-      "version": "v0.5.2",
-      "project_version": "0.5.2",
+      "version": "v0.5.3",
+      "project_version": "0.5.3",
       "description": "Versioned legal documents (privacy notice, terms, cookies) with their history, acceptance at sign-up, the third parties and cookies the features declare, footer links and a panel",
       "archetype": "full",
       "category": null,
@@ -7511,7 +7511,7 @@
       "pypi": {
         "published": true,
         "latest": "0.5.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -9764,8 +9764,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.11.2",
-        "has_current": false
+        "latest": "0.11.3",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_post",
