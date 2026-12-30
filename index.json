@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T10:07:51+00:00",
+  "generated_at": "2026-12-30T10:36:50+00:00",
   "generator": "splent_cli/1.95.1",
   "sources": {
     "orgs": [
@@ -16761,6 +16761,564 @@
         ]
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-30",
+          "framework": "1.47.0",
+          "features": [
+            {
+              "short": "about",
+              "package": "splent_feature_about",
+              "version": "v0.6.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "academic_profile",
+              "package": "splent_feature_academic_profile",
+              "version": "v0.2.0",
+              "always": false,
+              "needs": [
+                "profile"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "admin",
+              "package": "splent_feature_admin",
+              "version": "v1.11.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "analytics",
+              "package": "splent_feature_analytics",
+              "version": "v0.2.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "apidocs",
+              "package": "splent_feature_apidocs",
+              "version": "v0.5.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "apikeys",
+              "package": "splent_feature_apikeys",
+              "version": "v0.15.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "audit",
+              "package": "splent_feature_audit",
+              "version": "v0.3.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "auth",
+              "package": "splent_feature_auth",
+              "version": "v1.30.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "autodeploy",
+              "package": "splent_feature_autodeploy",
+              "version": "v0.6.0",
+              "always": false,
+              "needs": [
+                "admin"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "backup",
+              "package": "splent_feature_backup",
+              "version": "v0.3.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "captcha",
+              "package": "splent_feature_captcha",
+              "version": "v0.3.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "captcha_image",
+              "package": "splent_feature_captcha_image",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "citation",
+              "package": "splent_feature_citation",
+              "version": "v0.3.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "cloudflare",
+              "package": "splent_feature_cloudflare",
+              "version": "v0.5.1",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "confirmemail",
+              "package": "splent_feature_confirmemail",
+              "version": "v2.5.0",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "curation",
+              "package": "splent_feature_curation",
+              "version": "v0.4.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "dataset",
+              "package": "splent_feature_dataset",
+              "version": "v0.20.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "dataset_api",
+              "package": "splent_feature_dataset_api",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [
+                "apikeys"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "dataset_transfer",
+              "package": "splent_feature_dataset_transfer",
+              "version": "v0.3.1",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "elasticsearch",
+              "package": "splent_feature_elasticsearch",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "explore",
+              "package": "splent_feature_explore",
+              "version": "v0.12.1",
+              "always": false,
+              "needs": [
+                "search"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "factlabel",
+              "package": "splent_feature_factlabel",
+              "version": "v0.8.6",
+              "always": false,
+              "needs": [
+                "uvl"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "generator",
+              "package": "splent_feature_generator",
+              "version": "v0.4.4",
+              "always": false,
+              "needs": [
+                "uvl"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "github",
+              "package": "splent_feature_github",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "identities",
+                "profile"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "hub_shell",
+              "package": "splent_feature_hub_shell",
+              "version": "v0.2.5",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "hubfile",
+              "package": "splent_feature_hubfile",
+              "version": "v0.15.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "icons",
+              "package": "splent_feature_icons",
+              "version": "v0.1.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "identities",
+              "package": "splent_feature_identities",
+              "version": "v0.8.2",
+              "always": false,
+              "needs": [
+                "profile"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "legacy_urls",
+              "package": "splent_feature_legacy_urls",
+              "version": "v0.2.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "legal",
+              "package": "splent_feature_legal",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "local_publication",
+              "package": "splent_feature_local_publication",
+              "version": "v0.2.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "mail",
+              "package": "splent_feature_mail",
+              "version": "v1.10.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "mailhog",
+              "package": "splent_feature_mailhog",
+              "version": "v1.3.2",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": "dev",
+              "since": "1.0.0"
+            },
+            {
+              "short": "media",
+              "package": "splent_feature_media",
+              "version": "v0.17.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "nginx",
+              "package": "splent_feature_nginx",
+              "version": "v1.7.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "observability",
+              "package": "splent_feature_observability",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "orcid",
+              "package": "splent_feature_orcid",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [
+                "identities",
+                "profile"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "phpmyadmin",
+              "package": "splent_feature_phpmyadmin",
+              "version": "v1.2.1",
+              "always": false,
+              "needs": [],
+              "env": "dev",
+              "since": "1.0.0"
+            },
+            {
+              "short": "profile",
+              "package": "splent_feature_profile",
+              "version": "v1.10.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "public",
+              "package": "splent_feature_public",
+              "version": "v1.13.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "rating",
+              "package": "splent_feature_rating",
+              "version": "v0.7.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "recaptcha",
+              "package": "splent_feature_recaptcha",
+              "version": "v0.7.2",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "redis",
+              "package": "splent_feature_redis",
+              "version": "v1.7.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "reset",
+              "package": "splent_feature_reset",
+              "version": "v2.6.0",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "search",
+              "package": "splent_feature_search",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "session_filesystem",
+              "package": "splent_feature_session_filesystem",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "session_redis",
+              "package": "splent_feature_session_redis",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [
+                "redis"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "settings",
+              "package": "splent_feature_settings",
+              "version": "v0.9.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "signup",
+              "package": "splent_feature_signup",
+              "version": "v0.7.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "statistics",
+              "package": "splent_feature_statistics",
+              "version": "v0.7.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "team",
+              "package": "splent_feature_team",
+              "version": "v0.13.2",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "theme",
+              "package": "splent_feature_theme",
+              "version": "v0.20.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "uvl",
+              "package": "splent_feature_uvl",
+              "version": "v0.10.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "zenodo",
+              "package": "splent_feature_zenodo",
+              "version": "v0.7.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            }
+          ],
+          "changes": {
+            "bump": "minor",
+            "added": [],
+            "removed": [],
+            "upgrades": [
+              {
+                "short": "about",
+                "from": "v0.6.1",
+                "to": "v0.6.2"
+              },
+              {
+                "short": "legal",
+                "from": "v0.5.2",
+                "to": "v0.5.3"
+              },
+              {
+                "short": "team",
+                "from": "v0.13.1",
+                "to": "v0.13.2"
+              },
+              {
+                "short": "theme",
+                "from": "v0.19.0",
+                "to": "v0.20.0"
+              }
+            ]
+          }
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-29",
