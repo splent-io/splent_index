@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T08:42:38+00:00",
+  "generated_at": "2026-12-30T08:53:01+00:00",
   "generator": "splent_cli/1.95.0",
   "sources": {
     "orgs": [
@@ -22,8 +22,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_about",
       "short": "about",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -109,7 +109,7 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.6.1",
+        "latest": "0.6.2",
         "has_current": true
       },
       "repository": {
@@ -5092,8 +5092,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.6.0",
-        "has_current": false
+        "latest": "0.6.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_editions",
@@ -5394,8 +5394,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.8.1",
-        "has_current": false
+        "latest": "0.8.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_events",
@@ -7510,8 +7510,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.5.2",
-        "has_current": false
+        "latest": "0.5.3",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_legal",
@@ -9523,8 +9523,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.10.0",
-        "has_current": false
+        "latest": "0.10.1",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -12620,8 +12620,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "0.13.1",
-        "has_current": false
+        "latest": "0.13.2",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
@@ -12638,8 +12638,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_theme",
       "short": "theme",
-      "version": "v0.19.0",
-      "project_version": "0.19.0",
+      "version": "v0.20.0",
+      "project_version": "0.20.0",
       "description": "Theme engine with the dual-shell public layout, design tokens and composable blocks",
       "archetype": "light",
       "category": null,
@@ -12844,7 +12844,7 @@
       "pypi": {
         "published": true,
         "latest": "0.19.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_theme",
