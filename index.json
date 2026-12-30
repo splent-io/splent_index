@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T11:55:57+00:00",
+  "generated_at": "2026-12-30T12:10:13+00:00",
   "generator": "splent_cli/1.96.0",
   "sources": {
     "orgs": [
@@ -22,8 +22,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_about",
       "short": "about",
-      "version": "v0.6.2",
-      "project_version": "0.6.2",
+      "version": "v0.6.3",
+      "project_version": "0.6.3",
       "description": "About the organisation page with ordered rich-text sections and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -103,14 +103,14 @@
       "cli_version": "1.19.0",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.44.0"
+        "splent_framework>=1.47.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "0.6.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_about",
@@ -15330,6 +15330,308 @@
         "parameters": []
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-30",
+          "framework": "1.47.0",
+          "cli": "1.96.0",
+          "features": [
+            {
+              "short": "account_approval",
+              "package": "splent_feature_account_approval",
+              "version": "v0.2.1",
+              "always": false,
+              "needs": [
+                "signup"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "admin",
+              "package": "splent_feature_admin",
+              "version": "v1.11.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "alerts",
+              "package": "splent_feature_alerts",
+              "version": "v0.1.5",
+              "always": false,
+              "needs": [
+                "reservations"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "apikeys",
+              "package": "splent_feature_apikeys",
+              "version": "v0.15.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "auth",
+              "package": "splent_feature_auth",
+              "version": "v1.30.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "autodeploy",
+              "package": "splent_feature_autodeploy",
+              "version": "v0.6.0",
+              "always": false,
+              "needs": [
+                "admin"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "confirmemail",
+              "package": "splent_feature_confirmemail",
+              "version": "v2.5.0",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "file_manager",
+              "package": "splent_feature_file_manager",
+              "version": "v0.1.6",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "lab_groups",
+              "package": "splent_feature_lab_groups",
+              "version": "v0.1.1",
+              "always": false,
+              "needs": [
+                "account_approval",
+                "lab_sessions",
+                "lab_storage",
+                "reservations",
+                "signup",
+                "workgroups"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "lab_sessions",
+              "package": "splent_feature_lab_sessions",
+              "version": "v0.4.0",
+              "always": false,
+              "needs": [
+                "account_approval",
+                "lab_storage",
+                "reservations",
+                "signup"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "lab_storage",
+              "package": "splent_feature_lab_storage",
+              "version": "v0.3.3",
+              "always": false,
+              "needs": [
+                "account_approval",
+                "signup"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "lab_vscode",
+              "package": "splent_feature_lab_vscode",
+              "version": "v0.1.0",
+              "always": false,
+              "needs": [
+                "account_approval",
+                "lab_sessions",
+                "lab_storage",
+                "reservations",
+                "signup"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "mail",
+              "package": "splent_feature_mail",
+              "version": "v1.10.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "mcp",
+              "package": "splent_feature_mcp",
+              "version": "v0.1.3",
+              "always": false,
+              "needs": [
+                "apikeys"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "model_memory",
+              "package": "splent_feature_model_memory",
+              "version": "v0.1.8",
+              "always": false,
+              "needs": [
+                "reservations"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "node_monitor",
+              "package": "splent_feature_node_monitor",
+              "version": "v0.1.6",
+              "always": false,
+              "needs": [
+                "reservations"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "public",
+              "package": "splent_feature_public",
+              "version": "v1.13.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "redis",
+              "package": "splent_feature_redis",
+              "version": "v1.7.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "reservations",
+              "package": "splent_feature_reservations",
+              "version": "v0.4.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "reset",
+              "package": "splent_feature_reset",
+              "version": "v2.6.0",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "session_filesystem",
+              "package": "splent_feature_session_filesystem",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "session_redis",
+              "package": "splent_feature_session_redis",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [
+                "redis"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "settings",
+              "package": "splent_feature_settings",
+              "version": "v0.9.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "signup",
+              "package": "splent_feature_signup",
+              "version": "v0.7.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "skin_console",
+              "package": "splent_feature_skin_console",
+              "version": "v0.1.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "theme",
+              "package": "splent_feature_theme",
+              "version": "v0.20.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "workgroups",
+              "package": "splent_feature_workgroups",
+              "version": "v0.2.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            }
+          ],
+          "changes": {
+            "bump": "minor",
+            "added": [],
+            "removed": [],
+            "upgrades": [
+              {
+                "short": "theme",
+                "from": "v0.19.0",
+                "to": "v0.20.0"
+              }
+            ]
+          }
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-29",
