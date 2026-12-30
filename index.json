@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:18:35+00:00",
+  "generated_at": "2026-12-30T16:42:52+00:00",
   "generator": "splent_cli/1.97.0",
   "sources": {
     "orgs": [
@@ -8916,7 +8916,8 @@
         "pushed_at": null,
         "stars": 0,
         "private": false
-      }
+      },
+      "uvl": "// What a product chooses about nginx. Every node stands for a value of\n// [tool.splent.config], the ones with uvl = true in config_schema.\nfeatures\n\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\tmandatory\n\t\t\tnginx_exposure {param 'NGINX_EXPOSURE'}\n\t\t\t\talternative\n\t\t\t\t\tnginx_edge {value 'edge'}\n\t\t\t\t\tnginx_behind_proxy {value 'behind_proxy'}\n\t\toptional\n\t\t\tnginx_guard_forms {param 'NGINX_GUARD_FORMS'}\n"
     },
     {
       "id": "splent-io/splent_feature_node_monitor",
