@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:42:52+00:00",
-  "generator": "splent_cli/1.97.0",
+  "generated_at": "2026-12-30T16:46:00+00:00",
+  "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -8360,8 +8360,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_media",
       "short": "media",
-      "version": "v0.18.0",
-      "project_version": "0.18.0",
+      "version": "v0.19.0",
+      "project_version": "0.19.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -8571,6 +8571,7 @@
           "bind": "deploy",
           "default": 104857600,
           "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit.",
+          "uvl": true,
           "front": "request_size"
         },
         "PROTECTED_UPLOADS_DIR": {
@@ -8593,7 +8594,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Pillow>=10",
-        "splent_framework>=1.48.0"
+        "splent_framework>=1.49.0"
       ],
       "source": "forge",
       "used_by": [
@@ -8606,7 +8607,7 @@
       "pypi": {
         "published": true,
         "latest": "0.18.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -8614,7 +8615,8 @@
         "pushed_at": null,
         "stars": 0,
         "private": false
-      }
+      },
+      "uvl": "// What a product chooses about the media library. Every node stands for a\n// value of [tool.splent.config], the ones with uvl = true in config_schema.\nfeatures\n\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\tmandatory\n\t\t\tInteger media_max_upload_mb {param 'MEDIA_MAX_UPLOAD_SIZE'}\n"
     },
     {
       "id": "splent-io/splent_feature_model_memory",
@@ -14285,6 +14287,405 @@
         "parameters": []
       },
       "releases": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-30",
+          "framework": "1.48.0",
+          "cli": "1.97.0",
+          "features": [
+            {
+              "short": "about",
+              "package": "splent_feature_about",
+              "version": "v0.6.3",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "admin",
+              "package": "splent_feature_admin",
+              "version": "v1.11.2",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "auth",
+              "package": "splent_feature_auth",
+              "version": "v1.31.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "autodeploy",
+              "package": "splent_feature_autodeploy",
+              "version": "v0.6.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "captcha",
+              "package": "splent_feature_captcha",
+              "version": "v0.3.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "careers",
+              "package": "splent_feature_careers",
+              "version": "v0.4.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "cloudflare",
+              "package": "splent_feature_cloudflare",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "comments",
+              "package": "splent_feature_comments",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "media",
+                "post"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "contact",
+              "package": "splent_feature_contact",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "edition_staff",
+              "package": "splent_feature_edition_staff",
+              "version": "v0.3.3",
+              "always": false,
+              "needs": [
+                "editions",
+                "events",
+                "media",
+                "partners"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "editions",
+              "package": "splent_feature_editions",
+              "version": "v0.6.2",
+              "always": false,
+              "needs": [
+                "events",
+                "media",
+                "partners"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "events",
+              "package": "splent_feature_events",
+              "version": "v0.8.3",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "legal",
+              "package": "splent_feature_legal",
+              "version": "v0.5.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "mail",
+              "package": "splent_feature_mail",
+              "version": "v1.10.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "map",
+              "package": "splent_feature_map",
+              "version": "v0.3.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "media",
+              "package": "splent_feature_media",
+              "version": "v0.18.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "nginx",
+              "package": "splent_feature_nginx",
+              "version": "v1.8.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "partners",
+              "package": "splent_feature_partners",
+              "version": "v0.10.2",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "post",
+              "package": "splent_feature_post",
+              "version": "v0.11.4",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "projects",
+              "package": "splent_feature_projects",
+              "version": "v0.6.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "public",
+              "package": "splent_feature_public",
+              "version": "v1.13.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "recaptcha",
+              "package": "splent_feature_recaptcha",
+              "version": "v0.7.3",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "redis",
+              "package": "splent_feature_redis",
+              "version": "v1.7.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "research_projects",
+              "package": "splent_feature_research_projects",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "media",
+                "projects"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "session_filesystem",
+              "package": "splent_feature_session_filesystem",
+              "version": "v1.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "session_redis",
+              "package": "splent_feature_session_redis",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [
+                "redis"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "settings",
+              "package": "splent_feature_settings",
+              "version": "v0.9.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "signup",
+              "package": "splent_feature_signup",
+              "version": "v0.8.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "skin_academic",
+              "package": "splent_feature_skin_academic",
+              "version": "v0.4.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "skin_arcade",
+              "package": "splent_feature_skin_arcade",
+              "version": "v0.4.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "slider",
+              "package": "splent_feature_slider",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "survey",
+              "package": "splent_feature_survey",
+              "version": "v0.5.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "team",
+              "package": "splent_feature_team",
+              "version": "v0.13.3",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "theme",
+              "package": "splent_feature_theme",
+              "version": "v0.20.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "tools",
+              "package": "splent_feature_tools",
+              "version": "v0.7.2",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "wordpress_import",
+              "package": "splent_feature_wordpress_import",
+              "version": "v0.2.2",
+              "always": false,
+              "needs": [
+                "media",
+                "post"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            }
+          ],
+          "changes": {
+            "bump": "minor",
+            "added": [],
+            "removed": [],
+            "upgrades": [
+              {
+                "short": "auth",
+                "from": "v1.30.2",
+                "to": "v1.31.0"
+              },
+              {
+                "short": "media",
+                "from": "v0.17.1",
+                "to": "v0.18.0"
+              },
+              {
+                "short": "nginx",
+                "from": "v1.7.2",
+                "to": "v1.8.0"
+              },
+              {
+                "short": "signup",
+                "from": "v0.7.1",
+                "to": "v0.8.0"
+              }
+            ]
+          }
+        },
         {
           "version": "1.1.2",
           "date": "2026-12-30",
