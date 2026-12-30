@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T11:18:28+00:00",
-  "generator": "splent_cli/1.95.2",
+  "generated_at": "2026-12-30T11:55:57+00:00",
+  "generator": "splent_cli/1.96.0",
   "sources": {
     "orgs": [
       "splent-io"
@@ -14960,7 +14960,8 @@
           ],
           "changes": null
         }
-      ]
+      ],
+      "held": {}
     },
     {
       "name": "labcompute",
@@ -15620,7 +15621,8 @@
           ],
           "changes": null
         }
-      ]
+      ],
+      "held": {}
     },
     {
       "name": "marketplace_spl",
@@ -15939,7 +15941,8 @@
           ],
           "changes": null
         }
-      ]
+      ],
+      "held": {}
     },
     {
       "name": "openhubs_spl",
@@ -17857,7 +17860,8 @@
           ],
           "changes": null
         }
-      ]
+      ],
+      "held": {}
     },
     {
       "name": "openwiki_spl",
@@ -18673,7 +18677,8 @@
           ],
           "changes": null
         }
-      ]
+      ],
+      "held": {}
     },
     {
       "name": "sample_splent_spl",
@@ -18849,7 +18854,8 @@
         "uvl": "features\n\tsample_splent_spl\n\t\tmandatory\n\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\tmandatory\n\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\toptional\n\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\toptional\n\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\toptional\n\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\toptional\n\t\t\tprofile {org 'splent-io', package 'splent_feature_profile'}\n\t\toptional\n\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\toptional\n\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\toptional\n\t\t\tmailhog {org 'splent-io', package 'splent_feature_mailhog'}\n\t\toptional\n\t\t\tphpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}\n\t\toptional\n\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\tmandatory\n\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\tmandatory\n\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\tmandatory\n\t\t\tsession_type\n\t\t\t\talternative\n\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\nconstraints\n\tpublic => theme\n\ttheme => settings\n\tadmin => auth\n\tprofile => auth\n\tconfirmemail => mail\n\tconfirmemail => auth\n\treset => mail\n\treset => auth\n\tmailhog => mail\n\tsession_redis => redis\n",
         "parameters": []
       },
-      "releases": []
+      "releases": [],
+      "held": {}
     }
   ],
   "products": [
