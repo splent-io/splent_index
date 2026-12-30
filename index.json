@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T10:56:45+00:00",
+  "generated_at": "2026-12-30T11:18:28+00:00",
   "generator": "splent_cli/1.95.2",
   "sources": {
     "orgs": [
@@ -14162,6 +14162,7 @@
           "version": "1.1.0",
           "date": "2026-12-30",
           "framework": "1.47.0",
+          "cli": "1.95.0",
           "features": [
             {
               "short": "about",
@@ -14590,6 +14591,7 @@
           "version": "1.0.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.85.0",
           "features": [
             {
               "short": "about",
@@ -15331,6 +15333,7 @@
           "version": "1.0.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.85.0",
           "features": [
             {
               "short": "account_approval",
@@ -15790,6 +15793,7 @@
           "version": "1.0.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.85.0",
           "features": [
             {
               "short": "admin",
@@ -16765,6 +16769,7 @@
           "version": "1.1.0",
           "date": "2026-12-30",
           "framework": "1.47.0",
+          "cli": "1.95.0",
           "features": [
             {
               "short": "about",
@@ -17323,6 +17328,7 @@
           "version": "1.0.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.86.0",
           "features": [
             {
               "short": "about",
@@ -18077,6 +18083,7 @@
           "version": "1.1.1",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.84.0",
           "features": [
             {
               "short": "admin",
@@ -18267,6 +18274,7 @@
           "version": "1.1.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.83.0",
           "features": [
             {
               "short": "admin",
@@ -18483,6 +18491,7 @@
           "version": "1.0.0",
           "date": "2026-12-29",
           "framework": "1.46.0",
+          "cli": "1.83.0",
           "features": [
             {
               "short": "admin",
