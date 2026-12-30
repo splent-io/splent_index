@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T13:18:26+00:00",
+  "generated_at": "2026-12-30T13:21:30+00:00",
   "generator": "splent_cli/1.96.1",
   "sources": {
     "orgs": [
@@ -21599,83 +21599,83 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/egc_wiki",
-      "version": "v0.4.0",
+      "version": "v0.5.0",
       "description": "A course wiki with teaching material, search and an archive of past years.",
       "spl": {
         "name": "openwiki_spl",
         "doi": "10.5281/zenodo.23300413",
         "version": "3",
-        "release": "1.1.0"
+        "release": "1.2.0"
       },
       "features": [
         {
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.11.1",
+          "version": "v1.11.2",
           "env": null
         },
         {
           "short": "archive",
           "org": "splent-io",
           "package": "splent_feature_archive",
-          "version": "v0.4.1",
+          "version": "v0.4.2",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.30.1",
+          "version": "v1.30.2",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.6.0",
+          "version": "v0.6.1",
           "env": null
         },
         {
           "short": "courses",
           "org": "splent-io",
           "package": "splent_feature_courses",
-          "version": "v0.14.0",
+          "version": "v0.14.2",
           "env": null
         },
         {
           "short": "elasticsearch",
           "org": "splent-io",
           "package": "splent_feature_elasticsearch",
-          "version": "v0.3.2",
+          "version": "v0.3.3",
           "env": null
         },
         {
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.17.0",
+          "version": "v0.17.1",
           "env": null
         },
         {
           "short": "search",
           "org": "splent-io",
           "package": "splent_feature_search",
-          "version": "v0.5.3",
+          "version": "v0.5.4",
           "env": null
         },
         {
           "short": "session_filesystem",
           "org": "splent-io",
           "package": "splent_feature_session_filesystem",
-          "version": "v1.3.1",
+          "version": "v1.3.2",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.9.0",
+          "version": "v0.9.1",
           "env": null
         },
         {
@@ -21689,11 +21689,11 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.19.0",
+          "version": "v0.20.1",
           "env": null
         }
       ],
-      "cli_version": "1.15.0",
+      "cli_version": "1.96.1",
       "readme": "# egc_wiki\n\nA course wiki with teaching material, search and an archive of past years. Derived from the `openwiki_spl` product line.\n\n## Try it on your computer\n\nYou need Docker, Git and Make. On Windows, run everything inside WSL.\n\n### 1. Prepare the workspace\n\nThe last command opens the SPLENT terminal. If you\nalready have a workspace, only clone the product in it.\n\n```bash\ntouch ~/.gitconfig\nmkdir splent_workspace && cd splent_workspace\ngit clone https://git.splent.io/splent-io/splent_framework.git\ngit clone https://git.splent.io/splent-io/splent_cli.git\ngit clone https://git.splent.io/splent-io/egc_wiki.git\ncd splent_cli && make setup\n```\n\n### 2. Start the product\n\nRun these in the SPLENT terminal. The first time takes\na few minutes. The last one prints the address to open.\n\n```bash\nsplent product:select egc_wiki\nsplent product:derive --dev\nsplent product:port\n```\n\n## Put it in production\n\nYou need a Linux server with Docker and Git. The image is already built, so\nSPLENT is not installed there.\n\n### 1. Download it\n\n```bash\ngit clone https://git.splent.io/splent-io/egc_wiki.git\ncd egc_wiki/deploy\ncp .env.example .env\n```\n\n### 2. Set it up\n\nThis gives a random value to every required password that is\nstill empty. If `.env` has an empty `NGINX_SERVER_NAME`, write your domain in it.\n\n```bash\nfor v in $(grep -A1 \"^# required\" .env | grep -oE \"^[A-Z_]+_(SECRET|KEY|PASSWORD|TOKEN)\"); do\n  sed -i \"s|^$v=$|$v=$(openssl rand -hex 32)|\" .env\ndone\n```\n\n### 3. Start it\n\nIn a minute it answers on the server at\n`http://localhost:5281`.\n\n```bash\ndocker compose up -d\n```\n\n### 4. Create your account\n\nIt starts with no users. Write your own address, and\nit asks for a password.\n\n```bash\ndocker compose exec egc_wiki_web_deploy splent feature:auth create-user you@example.com --role admin\n```\n\n### Update it later\n\nRun these in the same folder.\n\n```bash\ngit pull\ndocker compose pull\ndocker compose up -d\n```\n\n## Everyday commands\n\nRun them in the SPLENT terminal.\n\n| Command | What it does |\n|---------|--------------|\n| `splent product:up --dev` | Start the product |\n| `splent product:down --dev` | Stop it |\n| `splent product:logs` | See what the app says |\n| `splent feature:status` | See its features |\n| `splent doctor` | Diagnose the workspace |\n\nThe rest is in the [documentation](https://docs.splent.io).\n",
       "repository": {
         "url": "https://git.splent.io/splent-io/egc_wiki",
@@ -21904,76 +21904,76 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/isia_wiki",
-      "version": "v0.4.0",
+      "version": "v0.5.0",
       "description": "The wiki of isia.us.es, with the teaching material of a Software Engineering course.",
       "spl": {
         "name": "openwiki_spl",
         "doi": "10.5281/zenodo.23300413",
         "version": "3",
-        "release": "1.1.0"
+        "release": "1.2.0"
       },
       "features": [
         {
           "short": "admin",
           "org": "splent-io",
           "package": "splent_feature_admin",
-          "version": "v1.11.1",
+          "version": "v1.11.2",
           "env": null
         },
         {
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.30.1",
+          "version": "v1.30.2",
           "env": null
         },
         {
           "short": "autodeploy",
           "org": "splent-io",
           "package": "splent_feature_autodeploy",
-          "version": "v0.6.0",
+          "version": "v0.6.1",
           "env": null
         },
         {
           "short": "courses",
           "org": "splent-io",
           "package": "splent_feature_courses",
-          "version": "v0.14.0",
+          "version": "v0.14.2",
           "env": null
         },
         {
           "short": "elasticsearch",
           "org": "splent-io",
           "package": "splent_feature_elasticsearch",
-          "version": "v0.3.2",
+          "version": "v0.3.3",
           "env": null
         },
         {
           "short": "media",
           "org": "splent-io",
           "package": "splent_feature_media",
-          "version": "v0.17.0",
+          "version": "v0.17.1",
           "env": null
         },
         {
           "short": "search",
           "org": "splent-io",
           "package": "splent_feature_search",
-          "version": "v0.5.3",
+          "version": "v0.5.4",
           "env": null
         },
         {
           "short": "session_filesystem",
           "org": "splent-io",
           "package": "splent_feature_session_filesystem",
-          "version": "v1.3.1",
+          "version": "v1.3.2",
           "env": null
         },
         {
           "short": "settings",
           "org": "splent-io",
           "package": "splent_feature_settings",
-          "version": "v0.9.0",
+          "version": "v0.9.1",
           "env": null
         },
         {
@@ -21987,11 +21987,11 @@
           "short": "theme",
           "org": "splent-io",
           "package": "splent_feature_theme",
-          "version": "v0.19.0",
+          "version": "v0.20.1",
           "env": null
         }
       ],
-      "cli_version": "1.15.0",
+      "cli_version": "1.96.1",
       "readme": "# isia_wiki\n\nThe wiki of isia.us.es, with the teaching material of a Software Engineering course. Derived from the `openwiki_spl` product line.\n\n## Try it on your computer\n\nYou need Docker, Git and Make. On Windows, run everything inside WSL.\n\n### 1. Prepare the workspace\n\nThe last command opens the SPLENT terminal. If you\nalready have a workspace, only clone the product in it.\n\n```bash\ntouch ~/.gitconfig\nmkdir splent_workspace && cd splent_workspace\ngit clone https://git.splent.io/splent-io/splent_framework.git\ngit clone https://git.splent.io/splent-io/splent_cli.git\ngit clone https://git.splent.io/splent-io/isia_wiki.git\ncd splent_cli && make setup\n```\n\n### 2. Start the product\n\nRun these in the SPLENT terminal. The first time takes\na few minutes. The last one prints the address to open.\n\n```bash\nsplent product:select isia_wiki\nsplent product:derive --dev\nsplent product:port\n```\n\n## Put it in production\n\nYou need a Linux server with Docker and Git. The image is already built, so\nSPLENT is not installed there.\n\n### 1. Download it\n\n```bash\ngit clone https://git.splent.io/splent-io/isia_wiki.git\ncd isia_wiki/deploy\ncp .env.example .env\n```\n\n### 2. Set it up\n\nThis gives a random value to every required password that is\nstill empty. If `.env` has an empty `NGINX_SERVER_NAME`, write your domain in it.\n\n```bash\nfor v in $(grep -A1 \"^# required\" .env | grep -oE \"^[A-Z_]+_(SECRET|KEY|PASSWORD|TOKEN)\"); do\n  sed -i \"s|^$v=$|$v=$(openssl rand -hex 32)|\" .env\ndone\n```\n\n### 3. Start it\n\nIn a minute it answers on the server at\n`http://localhost:5859`.\n\n```bash\ndocker compose up -d\n```\n\n### 4. Create your account\n\nIt starts with no users. Write your own address, and\nit asks for a password.\n\n```bash\ndocker compose exec isia_wiki_web_deploy splent feature:auth create-user you@example.com --role admin\n```\n\n### Update it later\n\nRun these in the same folder.\n\n```bash\ngit pull\ndocker compose pull\ndocker compose up -d\n```\n\n## Everyday commands\n\nRun them in the SPLENT terminal.\n\n| Command | What it does |\n|---------|--------------|\n| `splent product:up --dev` | Start the product |\n| `splent product:down --dev` | Stop it |\n| `splent product:logs` | See what the app says |\n| `splent feature:status` | See its features |\n| `splent doctor` | Diagnose the workspace |\n\nThe rest is in the [documentation](https://docs.splent.io).\n",
       "repository": {
         "url": "https://git.splent.io/splent-io/isia_wiki",
