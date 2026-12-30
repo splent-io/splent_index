@@ -49,6 +49,10 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.newer.outputs.skip != 'true'
+        with:
+          # Not the commit it was asked on: the build it waited for may have
+          # committed an index since, and the two would conflict.
+          ref: main
 
       - uses: actions/setup-python@v5
         if: steps.newer.outputs.skip != 'true'
