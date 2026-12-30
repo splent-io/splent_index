@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T08:30:41+00:00",
+  "generated_at": "2026-12-30T08:41:05+00:00",
   "generator": "splent_cli/1.95.0",
   "sources": {
     "orgs": [
@@ -9436,8 +9436,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_partners",
       "short": "partners",
-      "version": "v0.10.0",
-      "project_version": "0.10.0",
+      "version": "v0.10.1",
+      "project_version": "0.10.1",
       "description": "Partner logos and links (home section + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9524,7 +9524,7 @@
       "pypi": {
         "published": true,
         "latest": "0.10.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_partners",
@@ -9628,8 +9628,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_post",
       "short": "post",
-      "version": "v0.11.2",
-      "project_version": "0.11.2",
+      "version": "v0.11.3",
+      "project_version": "0.11.3",
       "description": "Blog posts with categories (public list/detail + admin CRUD)",
       "archetype": "full",
       "category": null,
@@ -9765,7 +9765,7 @@
       "pypi": {
         "published": true,
         "latest": "0.11.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_post",
@@ -12500,8 +12500,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_team",
       "short": "team",
-      "version": "v0.13.1",
-      "project_version": "0.13.1",
+      "version": "v0.13.2",
+      "project_version": "0.13.2",
       "description": "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD",
       "archetype": "full",
       "category": null,
@@ -12621,7 +12621,7 @@
       "pypi": {
         "published": true,
         "latest": "0.13.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_team",
