@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:02:33+00:00",
+  "generated_at": "2026-12-30T16:05:51+00:00",
   "generator": "splent_cli/1.97.0",
   "sources": {
     "orgs": [
@@ -1997,8 +1997,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "1.30.2",
-        "has_current": false
+        "latest": "1.31.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_auth",
@@ -2601,8 +2601,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_captcha_image",
       "short": "captcha_image",
-      "version": "v0.3.3",
-      "project_version": "0.3.3",
+      "version": "v0.4.0",
+      "project_version": "0.4.0",
       "description": "An image captcha the product draws itself, with digits read out for whoever cannot see it, no keys and no third party, as the provider of captcha",
       "archetype": "light",
       "category": "security",
@@ -2692,7 +2692,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "captcha==0.7.1",
-        "splent_framework>=1.47.0"
+        "splent_framework>=1.48.0"
       ],
       "source": "forge",
       "used_by": [],
@@ -6229,8 +6229,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.15.2",
-      "project_version": "0.15.2",
+      "version": "v0.16.0",
+      "project_version": "0.16.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -6499,7 +6499,8 @@
           "type": "size",
           "bind": "derivation",
           "default": 20971520,
-          "help": "Largest file of the generic type, as 20M, 1G or a number of bytes. 0 means no limit."
+          "help": "Largest file of the generic type, as 20M, 1G or a number of bytes. 0 means no limit.",
+          "front": "request_size"
         },
         "HUBFILE_UNPACK_ARCHIVES": {
           "type": "bool",
@@ -6511,7 +6512,8 @@
           "type": "size",
           "bind": "derivation",
           "default": 104857600,
-          "help": "Largest ZIP an upload takes, before it unpacks. 0 means no limit."
+          "help": "Largest ZIP an upload takes, before it unpacks. 0 means no limit.",
+          "front": "request_size"
         },
         "HUBFILE_MAX_UNZIPPED_BYTES": {
           "type": "int",
@@ -6546,7 +6548,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.47.0",
+        "splent_framework>=1.48.0",
         "requests"
       ],
       "source": "forge",
@@ -6557,7 +6559,7 @@
       "pypi": {
         "published": true,
         "latest": "0.15.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_hubfile",
@@ -8358,8 +8360,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_media",
       "short": "media",
-      "version": "v0.17.1",
-      "project_version": "0.17.1",
+      "version": "v0.18.0",
+      "project_version": "0.18.0",
       "description": "Media library to upload and manage files (the WordPress Media Library analogue)",
       "archetype": "full",
       "category": null,
@@ -8568,7 +8570,8 @@
           "type": "size",
           "bind": "deploy",
           "default": 104857600,
-          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit."
+          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit.",
+          "front": "request_size"
         },
         "PROTECTED_UPLOADS_DIR": {
           "type": "str",
@@ -8590,7 +8593,7 @@
       "requires_python": ">=3.13",
       "dependencies": [
         "Pillow>=10",
-        "splent_framework>=1.47.0"
+        "splent_framework>=1.48.0"
       ],
       "source": "forge",
       "used_by": [
@@ -8603,7 +8606,7 @@
       "pypi": {
         "published": true,
         "latest": "0.17.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -8691,8 +8694,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_nginx",
       "short": "nginx",
-      "version": "v1.7.2",
-      "project_version": "1.7.2",
+      "version": "v1.8.0",
+      "project_version": "1.8.0",
       "description": "Nginx reverse proxy — routes traffic to the product web service",
       "archetype": "config",
       "category": null,
@@ -8719,9 +8722,19 @@
       "requires": {
         "features": [],
         "env_vars": [
+          "NGINX_AUTH_RATE_BURST",
+          "NGINX_AUTH_RATE_LIMIT",
+          "NGINX_BIND_HOST",
+          "NGINX_EXPOSURE",
+          "NGINX_GUARDED_PATHS",
+          "NGINX_GUARD_FORMS",
           "NGINX_HTTPS_HOST_PORT",
           "NGINX_HTTP_HOST_PORT",
+          "NGINX_LONG_REQUEST_PATHS",
+          "NGINX_LONG_REQUEST_TIMEOUT",
+          "NGINX_MAX_BODY_SIZE",
           "NGINX_SERVER_NAME",
+          "NGINX_TRUSTED_PROXY_CIDRS",
           "SPLENT_TRUSTED_PROXIES"
         ],
         "signals": []
@@ -8741,6 +8754,48 @@
           "default": "1",
           "required": false,
           "help": ""
+        },
+        {
+          "key": "NGINX_EXPOSURE",
+          "default": "edge",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_TRUSTED_PROXY_CIDRS",
+          "default": "",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_BIND_HOST",
+          "default": "0.0.0.0",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_GUARD_FORMS",
+          "default": "true",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_AUTH_RATE_LIMIT",
+          "default": "60r/m",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_AUTH_RATE_BURST",
+          "default": "30",
+          "required": false,
+          "help": ""
+        },
+        {
+          "key": "NGINX_LONG_REQUEST_TIMEOUT",
+          "default": "600s",
+          "required": false,
+          "help": ""
         }
       ],
       "schema": {
@@ -8750,6 +8805,75 @@
           "default": 1,
           "min": 0,
           "help": "The proxies the app trusts for X-Forwarded-*: 1, nginx, whether nginx is the edge or sits behind a TLS terminator."
+        },
+        "NGINX_EXPOSURE": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "edge",
+          "help": "Where nginx stands: edge takes the visitors itself, behind_proxy gets them from a TLS terminator, which NGINX_TRUSTED_PROXY_CIDRS then has to name.",
+          "choices": [
+            "edge",
+            "behind_proxy"
+          ],
+          "uvl": true
+        },
+        "NGINX_TRUSTED_PROXY_CIDRS": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The proxies allowed to set X-Forwarded-Proto, X-Request-ID and the client, separated by spaces. Empty trusts none, right at the edge. Behind a TLS terminator on the host it is the docker range it arrives from, usually 172.16.0.0/12."
+        },
+        "NGINX_BIND_HOST": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "0.0.0.0",
+          "help": "Host interface the ports are published on: 127.0.0.1 behind a TLS terminator on the host, so it is the only way in."
+        },
+        "NGINX_MAX_BODY_SIZE": {
+          "type": "size",
+          "bind": "derivation",
+          "help": "Largest request nginx takes, as 256M or 2G. Left out, it is the largest size a feature of the product accepts.",
+          "front": "request_limit"
+        },
+        "NGINX_GUARD_FORMS": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the forms the features mark as guarded are limited per client address, at NGINX_AUTH_RATE_LIMIT.",
+          "uvl": true
+        },
+        "NGINX_GUARDED_PATHS": {
+          "type": "list",
+          "bind": "derivation",
+          "help": "Paths of the guarded forms, as regular expressions without the first slash. The ones of the features are added.",
+          "front": "guarded_form"
+        },
+        "NGINX_LONG_REQUEST_PATHS": {
+          "type": "list",
+          "bind": "derivation",
+          "help": "Paths that get NGINX_LONG_REQUEST_TIMEOUT instead of 120 s, as regular expressions without the first slash. The ones of the features are added.",
+          "front": "long_request"
+        },
+        "NGINX_AUTH_RATE_LIMIT": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "60r/m",
+          "pattern": "[1-9][0-9]*r/[sm]",
+          "help": "Sustained rate per client address on the guarded forms, as 60r/m or 2r/s."
+        },
+        "NGINX_AUTH_RATE_BURST": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 30,
+          "min": 0,
+          "help": "Requests above that rate served at once before the 429s."
+        },
+        "NGINX_LONG_REQUEST_TIMEOUT": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "600s",
+          "pattern": "[1-9][0-9]*s",
+          "help": "Read timeout of the long requests. Keep GUNICORN_TIMEOUT a little above it."
         }
       },
       "docker": {
@@ -8757,8 +8881,8 @@
           "splent_feature_nginx"
         ],
         "ports": [
-          "${NGINX_BIND_HOST:-0.0.0.0}:${NGINX_HTTPS_HOST_PORT}:443",
-          "${NGINX_BIND_HOST:-0.0.0.0}:${NGINX_HTTP_HOST_PORT}:80"
+          "${NGINX_BIND_HOST}:${NGINX_HTTPS_HOST_PORT}:443",
+          "${NGINX_BIND_HOST}:${NGINX_HTTP_HOST_PORT}:80"
         ],
         "volumes": [
           "certbot_webroot",
@@ -8777,14 +8901,14 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.47.0"
+        "splent_framework>=1.48.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.7.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
@@ -10876,8 +11000,8 @@
       "used_by": [],
       "pypi": {
         "published": true,
-        "latest": "2.6.1",
-        "has_current": false
+        "latest": "2.7.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
