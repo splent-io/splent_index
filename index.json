@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:05:51+00:00",
+  "generated_at": "2026-12-30T16:09:00+00:00",
   "generator": "splent_cli/1.97.0",
   "sources": {
     "orgs": [
@@ -4028,8 +4028,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_dataset",
       "short": "dataset",
-      "version": "v0.20.2",
-      "project_version": "0.20.2",
+      "version": "v0.21.0",
+      "project_version": "0.21.0",
       "description": "Datasets: metadata, authors, versions, DOI landing pages (with FAIR metadata), BibTeX, QR and downloads. Their files come from hubfile, stacked on top",
       "archetype": "full",
       "category": null,
@@ -4523,7 +4523,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.47.0",
+        "splent_framework>=1.48.0",
         "qrcode[pil]==7.4.2",
         "markdown-it-py[linkify]>=3.0",
         "nh3>=0.3"
@@ -4545,7 +4545,7 @@
       "pypi": {
         "published": true,
         "latest": "0.20.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_dataset",
@@ -8605,8 +8605,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.17.1",
-        "has_current": false
+        "latest": "0.18.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -11538,8 +11538,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.7.1",
-        "has_current": false
+        "latest": "0.8.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_signup",
