@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T16:46:00+00:00",
+  "generated_at": "2026-12-30T16:50:00+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -6229,8 +6229,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_hubfile",
       "short": "hubfile",
-      "version": "v0.16.0",
-      "project_version": "0.16.0",
+      "version": "v0.17.0",
+      "project_version": "0.17.0",
       "description": "The files of a dataset, of any type a hub takes: their registry of file types, storage by key, upload staging, view, raw and download, and the file workbench of the dataset page",
       "archetype": "full",
       "category": null,
@@ -6500,6 +6500,7 @@
           "bind": "derivation",
           "default": 20971520,
           "help": "Largest file of the generic type, as 20M, 1G or a number of bytes. 0 means no limit.",
+          "uvl": true,
           "front": "request_size"
         },
         "HUBFILE_UNPACK_ARCHIVES": {
@@ -6513,6 +6514,7 @@
           "bind": "derivation",
           "default": 104857600,
           "help": "Largest ZIP an upload takes, before it unpacks. 0 means no limit.",
+          "uvl": true,
           "front": "request_size"
         },
         "HUBFILE_MAX_UNZIPPED_BYTES": {
@@ -6548,7 +6550,7 @@
       "cli_version": "1.25.1",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.48.0",
+        "splent_framework>=1.49.0",
         "requests"
       ],
       "source": "forge",
@@ -6558,7 +6560,7 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.16.0",
+        "latest": "0.17.0",
         "has_current": true
       },
       "repository": {
@@ -6567,7 +6569,8 @@
         "pushed_at": null,
         "stars": 0,
         "private": false
-      }
+      },
+      "uvl": "// What a product chooses about the files of a hub. Every node stands for\n// a value of [tool.splent.config], with uvl = true in config_schema.\nfeatures\n\thubfile {org 'splent-io', package 'splent_feature_hubfile'}\n\t\tmandatory\n\t\t\tInteger hubfile_file_max_mb {param 'HUBFILE_FILE_MAX_SIZE'}\n\t\t\tInteger hubfile_zip_max_mb {param 'HUBFILE_ZIP_MAX_SIZE'}\n\t\toptional\n\t\t\thubfile_generic_files {param 'HUBFILE_FILE_EXTENSIONS'}\n"
     },
     {
       "id": "splent-io/splent_feature_icons",
@@ -8606,8 +8609,8 @@
       ],
       "pypi": {
         "published": true,
-        "latest": "0.18.0",
-        "has_current": false
+        "latest": "0.19.0",
+        "has_current": true
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_media",
@@ -8696,8 +8699,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_nginx",
       "short": "nginx",
-      "version": "v1.8.0",
-      "project_version": "1.8.0",
+      "version": "v1.9.0",
+      "project_version": "1.9.0",
       "description": "Nginx reverse proxy — routes traffic to the product web service",
       "archetype": "config",
       "category": null,
@@ -8835,6 +8838,7 @@
           "type": "size",
           "bind": "derivation",
           "help": "Largest request nginx takes, as 256M or 2G. Left out, it is the largest size a feature of the product accepts.",
+          "uvl": true,
           "front": "request_limit"
         },
         "NGINX_GUARD_FORMS": {
@@ -8903,14 +8907,14 @@
       "cli_version": "1.4.5",
       "requires_python": ">=3.13",
       "dependencies": [
-        "splent_framework>=1.48.0"
+        "splent_framework>=1.49.0"
       ],
       "source": "forge",
       "used_by": [],
       "pypi": {
         "published": true,
         "latest": "1.8.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_nginx",
@@ -8919,7 +8923,7 @@
         "stars": 0,
         "private": false
       },
-      "uvl": "// What a product chooses about nginx. Every node stands for a value of\n// [tool.splent.config], the ones with uvl = true in config_schema.\nfeatures\n\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\tmandatory\n\t\t\tnginx_exposure {param 'NGINX_EXPOSURE'}\n\t\t\t\talternative\n\t\t\t\t\tnginx_edge {value 'edge'}\n\t\t\t\t\tnginx_behind_proxy {value 'behind_proxy'}\n\t\toptional\n\t\t\tnginx_guard_forms {param 'NGINX_GUARD_FORMS'}\n"
+      "uvl": "// What a product chooses about nginx. Every node stands for a value of\n// [tool.splent.config], the ones with uvl = true in config_schema.\nfeatures\n\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\tmandatory\n\t\t\tnginx_exposure {param 'NGINX_EXPOSURE'}\n\t\t\t\talternative\n\t\t\t\t\tnginx_edge {value 'edge'}\n\t\t\t\t\tnginx_behind_proxy {value 'behind_proxy'}\n\t\t\tInteger nginx_max_body_mb {param 'NGINX_MAX_BODY_SIZE'}\n\t\toptional\n\t\t\tnginx_guard_forms {param 'NGINX_GUARD_FORMS'}\n"
     },
     {
       "id": "splent-io/splent_feature_node_monitor",
@@ -18211,6 +18215,172 @@
         "parameters": []
       },
       "releases": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-30",
+          "framework": "1.49.0",
+          "cli": "1.98.0",
+          "features": [
+            {
+              "short": "admin",
+              "package": "splent_feature_admin",
+              "version": "v1.11.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "apikeys",
+              "package": "splent_feature_apikeys",
+              "version": "v0.15.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "auth",
+              "package": "splent_feature_auth",
+              "version": "v1.31.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "autodeploy",
+              "package": "splent_feature_autodeploy",
+              "version": "v0.6.1",
+              "always": false,
+              "needs": [
+                "admin"
+              ],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "configurator",
+              "package": "splent_feature_configurator",
+              "version": "v0.6.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "mail",
+              "package": "splent_feature_mail",
+              "version": "v1.10.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "marketplace",
+              "package": "splent_feature_marketplace",
+              "version": "v0.10.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "redis",
+              "package": "splent_feature_redis",
+              "version": "v1.7.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "session_filesystem",
+              "package": "splent_feature_session_filesystem",
+              "version": "v1.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "session_redis",
+              "package": "splent_feature_session_redis",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [
+                "redis"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "settings",
+              "package": "splent_feature_settings",
+              "version": "v0.9.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "signup",
+              "package": "splent_feature_signup",
+              "version": "v0.8.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "skin_store",
+              "package": "splent_feature_skin_store",
+              "version": "v0.6.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "spl_registry",
+              "package": "splent_feature_spl_registry",
+              "version": "v0.11.2",
+              "always": false,
+              "needs": [
+                "apikeys"
+              ],
+              "env": null,
+              "since": "1.1.0"
+            },
+            {
+              "short": "theme",
+              "package": "splent_feature_theme",
+              "version": "v0.20.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.0"
+            }
+          ],
+          "changes": {
+            "bump": "minor",
+            "added": [],
+            "removed": [],
+            "upgrades": [
+              {
+                "short": "auth",
+                "from": "v1.30.2",
+                "to": "v1.31.0"
+              },
+              {
+                "short": "signup",
+                "from": "v0.7.1",
+                "to": "v0.8.0"
+              }
+            ]
+          }
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-30",
