@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:00:51+00:00",
+  "generated_at": "2026-12-31T14:04:19+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -8129,8 +8129,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.13.0",
-      "project_version": "0.13.0",
+      "version": "v0.14.0",
+      "project_version": "0.14.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
