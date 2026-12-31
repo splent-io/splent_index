@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:32:43+00:00",
+  "generated_at": "2026-12-31T14:45:07+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -19888,9 +19888,9 @@
       "description": "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from",
       "uvl": {
         "mirror": "uvlhub.io",
-        "doi": "10.5281/zenodo.23859989",
+        "doi": "10.5281/zenodo.25837152",
         "concept_doi": "",
-        "version": "11",
+        "version": "12",
         "file": "openhubs_spl.uvl"
       },
       "model": {
@@ -20581,9 +20581,21 @@
           [
             "team",
             "media"
+          ],
+          [
+            "(nginx & hubfile)",
+            "(nginx_max_body_mb >= hubfile_file_max_mb)"
+          ],
+          [
+            "(nginx & hubfile)",
+            "(nginx_max_body_mb >= hubfile_zip_max_mb)"
+          ],
+          [
+            "(nginx & media)",
+            "(nginx_max_body_mb >= media_max_upload_mb)"
           ]
         ],
-        "uvl": "// OpenHubs: a generic repository core with pluggable artifact types. uvlhub is one product of the line.\n// Version 3 is still a transition model: it holds the packages that exist today, so every product of the line\n// validates now, and it moves towards the target model as the core becomes generic.\n//   - uvl is the UVL artifact type, one package since featuremodel and flamapy merged into it (H4).\n//   - publicacion is mandatory and an or-group of the publication providers (dataset's DepositionProvider, H6):\n//     zenodo deposits on Zenodo with a DOI, local_publication publishes on the hub with an identifier of its own.\n//     A product installs one or both, and each dataset is published through one of them.\n//   - dataset_api (H7) is the REST API of the datasets, out of dataset: dataset_api => apikeys, and dataset no\n//     longer requires apikeys. A hub without an API leaves both out. dataset 0.11.0 still serves the API itself\n//     in a product with apikeys and without dataset_api, for one minor.\n//   - explore and statistics name no artifact type and no rating (H8): uvl, factlabel and rating fill their\n//     registries of facets, orders and dashboard slots when the product has them, so neither requires them.\n//   - explore is the page of the search: the search feature browses the public sources dataset and hubfile\n//     register, with elasticsearch or, on a light hub, in memory (search 0.5.0, explore 0.10.0). So explore\n//     requires search and no longer dataset or hubfile, and search no longer requires elasticsearch.\n//   - citation (H9) cites and describes dataset's records: optional, and nothing requires it.\n//   - hub_shell (H12) is the shell every hub shares, extracted from the products' own layouts: the application and\n//     public layouts, the sidebar from the menu registry, the header, the footer and the error pages, on theme's\n//     site object and tokens. It is mandatory: a hub is drawn in it, and a product names its brand in parameters.\n//   - icons brings the icon sets the framework's icon() draws, from npm (Lucide, simple-icons). Mandatory: the\n//     shell and the features draw their icons with it.\n// The children of the concrete parents (profile, identities, captcha) import their parent. Their constraints\n// repeat what the tree says because the load order and the import check read the constraints alone.\n// A node with a param attribute and no package stands for a value of a feature's parameter (uvl = true in its\n// [tool.splent.config_schema]); the CLI selects it from the product's value before solving, which needs\n// splent_cli 1.40.0 or later. captcha_on_* are the forms of CAPTCHA_PROTECTED_FORMS this line has; contact,\n// comment and careers have no feature here. home_* are the choices of DATASET_HOME_ORDER (dataset 0.6.0).\n// publish_* are the choices of DATASET_PUBLISH_POLICY (dataset 0.8.0, PB-8): curated sends what an account the\n// hub does not trust publishes to review, so it needs a reviewer, curation (GV-2, an optional feature by D10).\n// errors_* are the choices of OBSERVABILITY_BACKEND and alerts_* those of OBSERVABILITY_ALERT_CHANNELS\n// (observability 0.1.0): where a product's errors go and who its alerts reach (D20).\n// legacy_urls keeps the addresses a hub used to answer answering: a 301 or 308 to where they went, or 410\n// (CO-2, an optional feature by D10).\n// dataset_transfer offers a dataset and its versions to another account (DL-17, an optional feature by D10): an\n// inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that\n// lapse and a daily limit. dataset moves the lineage once an offer is accepted, and keeps no offers since 0.14.0,\n// so a hub without dataset_transfer has no transfers; with dataset_api too, API v1 serves their routes.\n// tipo_artefacto is the or-group of the kinds of file a hub takes (H11): uvl, the UVL layer, and generic_files,\n// hubfile's generic file type, which takes the extensions HUBFILE_FILE_EXTENSIONS names ([\"*\"] for any file).\n// generic_files has no package: it stands for that parameter when its list is not empty, so a hub of files of\n// any kind (filehub_splent) selects it from its value and leaves uvl out. A hub may take both; neither is a hub\n// that takes no file at all, which the group refuses.\nfeatures\n\topenhubs_spl\n\t\tmandatory\n\t\t\tplataforma\n\t\t\t\tmandatory\n\t\t\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\t\t\thub_shell {org 'splent-io', package 'splent_feature_hub_shell'}\n\t\t\t\t\ticons {org 'splent-io', package 'splent_feature_icons'}\n\t\t\t\t\tsession\n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\t\toptional\n\t\t\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\t\t\telasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}\n\t\t\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\n\t\t\t\t\tbackup {org 'splent-io', package 'splent_feature_backup'}\n\t\t\t\t\tobservability {org 'splent-io', package 'splent_feature_observability'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tobservability_backend {param 'OBSERVABILITY_BACKEND'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\terrors_glitchtip {value 'glitchtip'}\n\t\t\t\t\t\t\t\t\terrors_sentry {value 'sentry'}\n\t\t\t\t\t\t\t\t\terrors_email {value 'email'}\n\t\t\t\t\t\t\t\t\terrors_none {value 'none'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tobservability_alerts {param 'OBSERVABILITY_ALERT_CHANNELS'}\n\t\t\t\t\t\t\t\tor\n\t\t\t\t\t\t\t\t\talerts_email {value 'email'}\n\t\t\t\t\t\t\t\t\talerts_matrix {value 'matrix'}\n\t\t\t\t\t\t\t\t\talerts_telegram {value 'telegram'}\n\t\t\t\t\taudit {org 'splent-io', package 'splent_feature_audit'}\n\t\t\t\t\tanalytics {org 'splent-io', package 'splent_feature_analytics'}\n\t\t\t\t\tmailhog {org 'splent-io', package 'splent_feature_mailhog'}\n\t\t\t\t\tphpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}\n\t\t\tidentidad\n\t\t\t\tmandatory\n\t\t\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\t\toptional\n\t\t\t\t\tprofile {org 'splent-io', package 'splent_feature_profile'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tacademic_profile {org 'splent-io', package 'splent_feature_academic_profile'}\n\t\t\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\t\t\tidentities {org 'splent-io', package 'splent_feature_identities'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\torcid {org 'splent-io', package 'splent_feature_orcid'}\n\t\t\t\t\t\t\tgithub {org 'splent-io', package 'splent_feature_github'}\n\t\t\t\t\tcaptcha {org 'splent-io', package 'splent_feature_captcha'}\n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\t\t\tcaptcha_image {org 'splent-io', package 'splent_feature_captcha_image'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tcaptcha_on_signup {param 'CAPTCHA_PROTECTED_FORMS', value 'signup'}\n\t\t\t\t\t\t\tcaptcha_on_login {param 'CAPTCHA_PROTECTED_FORMS', value 'login'}\n\t\t\t\t\t\t\tcaptcha_on_reset {param 'CAPTCHA_PROTECTED_FORMS', value 'reset'}\n\t\t\t\t\tapikeys {org 'splent-io', package 'splent_feature_apikeys'}\n\t\t\trepositorio\n\t\t\t\tmandatory\n\t\t\t\t\tdataset {org 'splent-io', package 'splent_feature_dataset'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tdataset_home_order {param 'DATASET_HOME_ORDER'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\thome_newest {value 'newest'}\n\t\t\t\t\t\t\t\t\thome_most_items {value 'items'}\n\t\t\t\t\t\t\t\t\thome_most_rated {value 'rating'}\n\t\t\t\t\t\t\tdataset_publish_policy {param 'DATASET_PUBLISH_POLICY'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\tpublish_open {value 'open'}\n\t\t\t\t\t\t\t\t\tpublish_verified {value 'verified'}\n\t\t\t\t\t\t\t\t\tpublish_curated {value 'curated'}\n\t\t\t\t\thubfile {org 'splent-io', package 'splent_feature_hubfile'}\n\t\t\t\t\tpublicacion\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tzenodo {org 'splent-io', package 'splent_feature_zenodo'}\n\t\t\t\t\t\t\tlocal_publication {org 'splent-io', package 'splent_feature_local_publication'}\n\t\t\t\t\ttipo_artefacto\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tuvl {org 'splent-io', package 'splent_feature_uvl'}\n\t\t\t\t\t\t\t\toptional\n\t\t\t\t\t\t\t\t\tfactlabel {org 'splent-io', package 'splent_feature_factlabel'}\n\t\t\t\t\t\t\t\t\tgenerator {org 'splent-io', package 'splent_feature_generator'}\n\t\t\t\t\t\t\tgeneric_files {param 'HUBFILE_FILE_EXTENSIONS'}\n\t\t\t\toptional\n\t\t\t\t\tcuration {org 'splent-io', package 'splent_feature_curation'}\n\t\t\t\t\tlegacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}\n\t\t\t\t\tdataset_transfer {org 'splent-io', package 'splent_feature_dataset_transfer'}\n\t\t\t\t\tdataset_api {org 'splent-io', package 'splent_feature_dataset_api'}\n\t\t\t\t\tapidocs {org 'splent-io', package 'splent_feature_apidocs'}\n\t\t\t\t\trating {org 'splent-io', package 'splent_feature_rating'}\n\t\t\t\t\texplore {org 'splent-io', package 'splent_feature_explore'}\n\t\t\t\t\tsearch {org 'splent-io', package 'splent_feature_search'}\n\t\t\t\t\tstatistics {org 'splent-io', package 'splent_feature_statistics'}\n\t\t\t\t\tcitation {org 'splent-io', package 'splent_feature_citation'}\n\t\toptional\n\t\t\tsitio\n\t\t\t\toptional\n\t\t\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\n\nconstraints\n\ttheme => settings\n\t// The shell draws theme's site object and tokens, and the account signed in, so it loads after both.\n\thub_shell => theme\n\thub_shell => auth\n\thub_shell => icons\n\tsession_redis => redis\n\tadmin => auth\n\tautodeploy => admin\n\tautodeploy => auth\n\t// mailhog overrides the SMTP settings mail injects, so it loads after mail.\n\tmailhog => mail\n\t// The email backend and the email channel of observability send through mail's MailService.\n\terrors_email => mail\n\talerts_email => mail\n\t// audit's screen is for administrators, and the account events it keeps are auth's.\n\taudit => auth\n\tprofile => auth\n\tacademic_profile => profile\n\tsignup => auth\n\treset => auth\n\treset => mail\n\tconfirmemail => auth\n\tconfirmemail => mail\n\tidentities => auth\n\tidentities => profile\n\torcid => auth\n\torcid => identities\n\torcid => profile\n\tgithub => auth\n\tgithub => identities\n\tgithub => profile\n\trecaptcha => captcha\n\trecaptcha => settings\n\tcloudflare => captcha\n\tcloudflare => settings\n\tcaptcha_image => captcha\n\t// A protected form is one the product has.\n\tcaptcha_on_signup => signup\n\tcaptcha_on_reset => reset\n\tapikeys => auth\n\tdataset => auth\n\t// The REST API of the datasets takes apikeys' tokens, and serves what dataset holds, so it loads after both.\n\tdataset_api => apikeys\n\tdataset_api => auth\n\tdataset_api => dataset\n\t// The best rated first is rating's order of the home page.\n\thome_most_rated => rating\n\t// A curated hub reviews what the accounts it does not trust publish: curation is its reviewer\n\t// (dataset's PublicationReviewer), and dataset refuses to start curated without it.\n\tpublish_curated => curation\n\thubfile => auth\n\thubfile => dataset\n\t// uvl extends hubfile's Hubfile and asks dataset who may read a model\n\t// (its access policy), so it loads after both.\n\tuvl => auth\n\tuvl => dataset\n\tuvl => hubfile\n\tfactlabel => hubfile\n\t// factlabel fills statistics' corpus panels from the datasets it reads.\n\tfactlabel => dataset\n\t// The providers implement dataset's DepositionProvider (dataset 0.7.0), so they load after it.\n\tzenodo => auth\n\tzenodo => dataset\n\tlocal_publication => dataset\n\t// curation reviews dataset's publications and withdraws through its services, so it loads after it.\n\tcuration => auth\n\tcuration => dataset\n\t// The screen of the old addresses is for administrators.\n\tlegacy_urls => auth\n\t// dataset_transfer offers dataset's lineages and asks dataset to move one once it is accepted, mails the offer\n\t// through mail's MailService, and its pages are for signed-in accounts, so it loads after the three.\n\tdataset_transfer => dataset\n\tdataset_transfer => auth\n\tdataset_transfer => mail\n\trating => auth\n\trating => dataset\n\texplore => search\n\tstatistics => dataset\n\t// citation describes dataset's records and fills the slots of its dataset page, so it loads after it.\n\tcitation => dataset\n\t// Its limit on the costly answers counts in auth's shared throttle (citation 0.2.0, CT-3).\n\tcitation => auth\n\tmedia => auth\n\tteam => media\n",
+        "uvl": "features\n\topenhubs_spl \n\t\tmandatory\n\t\t\tplataforma \n\t\t\t\tmandatory\n\t\t\t\t\ttheme {org 'splent-io', package 'splent_feature_theme'}\n\t\t\t\tmandatory\n\t\t\t\t\tsettings {org 'splent-io', package 'splent_feature_settings'}\n\t\t\t\tmandatory\n\t\t\t\t\tpublic {org 'splent-io', package 'splent_feature_public'}\n\t\t\t\tmandatory\n\t\t\t\t\thub_shell {org 'splent-io', package 'splent_feature_hub_shell'}\n\t\t\t\tmandatory\n\t\t\t\t\ticons {org 'splent-io', package 'splent_feature_icons'}\n\t\t\t\tmandatory\n\t\t\t\t\tsession \n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\tsession_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}\n\t\t\t\t\t\t\tsession_redis {org 'splent-io', package 'splent_feature_session_redis'}\n\t\t\t\toptional\n\t\t\t\t\tadmin {org 'splent-io', package 'splent_feature_admin'}\n\t\t\t\toptional\n\t\t\t\t\tmail {org 'splent-io', package 'splent_feature_mail'}\n\t\t\t\toptional\n\t\t\t\t\tredis {org 'splent-io', package 'splent_feature_redis'}\n\t\t\t\toptional\n\t\t\t\t\tnginx {org 'splent-io', package 'splent_feature_nginx'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tnginx_exposure {param 'NGINX_EXPOSURE'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\tnginx_edge {value 'edge'}\n\t\t\t\t\t\t\t\t\tnginx_behind_proxy {value 'behind_proxy'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tInteger nginx_max_body_mb {param 'NGINX_MAX_BODY_SIZE'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tnginx_guard_forms {param 'NGINX_GUARD_FORMS'}\n\t\t\t\toptional\n\t\t\t\t\telasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}\n\t\t\t\toptional\n\t\t\t\t\tautodeploy {org 'splent-io', package 'splent_feature_autodeploy'}\n\t\t\t\toptional\n\t\t\t\t\tbackup {org 'splent-io', package 'splent_feature_backup'}\n\t\t\t\toptional\n\t\t\t\t\tobservability {org 'splent-io', package 'splent_feature_observability'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tobservability_backend {param 'OBSERVABILITY_BACKEND'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\terrors_glitchtip {value 'glitchtip'}\n\t\t\t\t\t\t\t\t\terrors_sentry {value 'sentry'}\n\t\t\t\t\t\t\t\t\terrors_email {value 'email'}\n\t\t\t\t\t\t\t\t\terrors_none {value 'none'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tobservability_alerts {param 'OBSERVABILITY_ALERT_CHANNELS'}\n\t\t\t\t\t\t\t\tor\n\t\t\t\t\t\t\t\t\talerts_email {value 'email'}\n\t\t\t\t\t\t\t\t\talerts_matrix {value 'matrix'}\n\t\t\t\t\t\t\t\t\talerts_telegram {value 'telegram'}\n\t\t\t\toptional\n\t\t\t\t\taudit {org 'splent-io', package 'splent_feature_audit'}\n\t\t\t\toptional\n\t\t\t\t\tanalytics {org 'splent-io', package 'splent_feature_analytics'}\n\t\t\t\toptional\n\t\t\t\t\tmailhog {org 'splent-io', package 'splent_feature_mailhog'}\n\t\t\t\toptional\n\t\t\t\t\tphpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}\n\t\tmandatory\n\t\t\tidentidad \n\t\t\t\tmandatory\n\t\t\t\t\tauth {org 'splent-io', package 'splent_feature_auth'}\n\t\t\t\toptional\n\t\t\t\t\tprofile {org 'splent-io', package 'splent_feature_profile'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\tacademic_profile {org 'splent-io', package 'splent_feature_academic_profile'}\n\t\t\t\toptional\n\t\t\t\t\tsignup {org 'splent-io', package 'splent_feature_signup'}\n\t\t\t\toptional\n\t\t\t\t\treset {org 'splent-io', package 'splent_feature_reset'}\n\t\t\t\toptional\n\t\t\t\t\tconfirmemail {org 'splent-io', package 'splent_feature_confirmemail'}\n\t\t\t\toptional\n\t\t\t\t\tidentities {org 'splent-io', package 'splent_feature_identities'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\torcid {org 'splent-io', package 'splent_feature_orcid'}\n\t\t\t\t\t\t\tgithub {org 'splent-io', package 'splent_feature_github'}\n\t\t\t\toptional\n\t\t\t\t\tcaptcha {org 'splent-io', package 'splent_feature_captcha'}\n\t\t\t\t\t\talternative\n\t\t\t\t\t\t\trecaptcha {org 'splent-io', package 'splent_feature_recaptcha'}\n\t\t\t\t\t\t\tcloudflare {org 'splent-io', package 'splent_feature_cloudflare'}\n\t\t\t\t\t\t\tcaptcha_image {org 'splent-io', package 'splent_feature_captcha_image'}\n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tcaptcha_on_signup {param 'CAPTCHA_PROTECTED_FORMS', value 'signup'}\n\t\t\t\t\t\t\tcaptcha_on_login {param 'CAPTCHA_PROTECTED_FORMS', value 'login'}\n\t\t\t\t\t\t\tcaptcha_on_reset {param 'CAPTCHA_PROTECTED_FORMS', value 'reset'}\n\t\t\t\toptional\n\t\t\t\t\tapikeys {org 'splent-io', package 'splent_feature_apikeys'}\n\t\tmandatory\n\t\t\trepositorio \n\t\t\t\tmandatory\n\t\t\t\t\tdataset {org 'splent-io', package 'splent_feature_dataset'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tdataset_home_order {param 'DATASET_HOME_ORDER'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\thome_newest {value 'newest'}\n\t\t\t\t\t\t\t\t\thome_most_items {value 'items'}\n\t\t\t\t\t\t\t\t\thome_most_rated {value 'rating'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tdataset_publish_policy {param 'DATASET_PUBLISH_POLICY'}\n\t\t\t\t\t\t\t\talternative\n\t\t\t\t\t\t\t\t\tpublish_open {value 'open'}\n\t\t\t\t\t\t\t\t\tpublish_verified {value 'verified'}\n\t\t\t\t\t\t\t\t\tpublish_curated {value 'curated'}\n\t\t\t\tmandatory\n\t\t\t\t\thubfile {org 'splent-io', package 'splent_feature_hubfile'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tInteger hubfile_file_max_mb {param 'HUBFILE_FILE_MAX_SIZE'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tInteger hubfile_zip_max_mb {param 'HUBFILE_ZIP_MAX_SIZE'}\n\t\t\t\t\t\toptional\n\t\t\t\t\t\t\thubfile_generic_files {param 'HUBFILE_FILE_EXTENSIONS'}\n\t\t\t\tmandatory\n\t\t\t\t\tpublicacion \n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tzenodo {org 'splent-io', package 'splent_feature_zenodo'}\n\t\t\t\t\t\t\tlocal_publication {org 'splent-io', package 'splent_feature_local_publication'}\n\t\t\t\tmandatory\n\t\t\t\t\ttipo_artefacto \n\t\t\t\t\t\tor\n\t\t\t\t\t\t\tuvl {org 'splent-io', package 'splent_feature_uvl'}\n\t\t\t\t\t\t\t\toptional\n\t\t\t\t\t\t\t\t\tfactlabel {org 'splent-io', package 'splent_feature_factlabel'}\n\t\t\t\t\t\t\t\toptional\n\t\t\t\t\t\t\t\t\tgenerator {org 'splent-io', package 'splent_feature_generator'}\n\t\t\t\t\t\t\tgeneric_files {param 'HUBFILE_FILE_EXTENSIONS'}\n\t\t\t\toptional\n\t\t\t\t\tcuration {org 'splent-io', package 'splent_feature_curation'}\n\t\t\t\toptional\n\t\t\t\t\tlegacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}\n\t\t\t\toptional\n\t\t\t\t\tdataset_transfer {org 'splent-io', package 'splent_feature_dataset_transfer'}\n\t\t\t\toptional\n\t\t\t\t\tdataset_api {org 'splent-io', package 'splent_feature_dataset_api'}\n\t\t\t\toptional\n\t\t\t\t\tapidocs {org 'splent-io', package 'splent_feature_apidocs'}\n\t\t\t\toptional\n\t\t\t\t\trating {org 'splent-io', package 'splent_feature_rating'}\n\t\t\t\toptional\n\t\t\t\t\texplore {org 'splent-io', package 'splent_feature_explore'}\n\t\t\t\toptional\n\t\t\t\t\tsearch {org 'splent-io', package 'splent_feature_search'}\n\t\t\t\toptional\n\t\t\t\t\tstatistics {org 'splent-io', package 'splent_feature_statistics'}\n\t\t\t\toptional\n\t\t\t\t\tcitation {org 'splent-io', package 'splent_feature_citation'}\n\t\toptional\n\t\t\tsitio \n\t\t\t\toptional\n\t\t\t\t\tteam {org 'splent-io', package 'splent_feature_team'}\n\t\t\t\toptional\n\t\t\t\t\tmedia {org 'splent-io', package 'splent_feature_media'}\n\t\t\t\t\t\tmandatory\n\t\t\t\t\t\t\tInteger media_max_upload_mb {param 'MEDIA_MAX_UPLOAD_SIZE'}\n\t\t\t\toptional\n\t\t\t\t\tlegal {org 'splent-io', package 'splent_feature_legal'}\n\t\t\t\toptional\n\t\t\t\t\tabout {org 'splent-io', package 'splent_feature_about'}\nconstraints\n\ttheme => settings\n\thub_shell => theme\n\thub_shell => auth\n\thub_shell => icons\n\tsession_redis => redis\n\tadmin => auth\n\tautodeploy => admin\n\tautodeploy => auth\n\tmailhog => mail\n\terrors_email => mail\n\talerts_email => mail\n\taudit => auth\n\tprofile => auth\n\tacademic_profile => profile\n\tsignup => auth\n\treset => auth\n\treset => mail\n\tconfirmemail => auth\n\tconfirmemail => mail\n\tidentities => auth\n\tidentities => profile\n\torcid => auth\n\torcid => identities\n\torcid => profile\n\tgithub => auth\n\tgithub => identities\n\tgithub => profile\n\trecaptcha => captcha\n\trecaptcha => settings\n\tcloudflare => captcha\n\tcloudflare => settings\n\tcaptcha_image => captcha\n\tcaptcha_on_signup => signup\n\tcaptcha_on_reset => reset\n\tapikeys => auth\n\tdataset => auth\n\tdataset_api => apikeys\n\tdataset_api => auth\n\tdataset_api => dataset\n\thome_most_rated => rating\n\tpublish_curated => curation\n\thubfile => auth\n\thubfile => dataset\n\tuvl => auth\n\tuvl => dataset\n\tuvl => hubfile\n\tfactlabel => hubfile\n\tfactlabel => dataset\n\tzenodo => auth\n\tzenodo => dataset\n\tlocal_publication => dataset\n\tcuration => auth\n\tcuration => dataset\n\tlegacy_urls => auth\n\tdataset_transfer => dataset\n\tdataset_transfer => auth\n\tdataset_transfer => mail\n\trating => auth\n\trating => dataset\n\texplore => search\n\tstatistics => dataset\n\tcitation => dataset\n\tcitation => auth\n\tmedia => auth\n\tteam => media\n\t(nginx & hubfile) => (nginx_max_body_mb >= hubfile_file_max_mb)\n\t(nginx & hubfile) => (nginx_max_body_mb >= hubfile_zip_max_mb)\n\t(nginx & media) => (nginx_max_body_mb >= media_max_upload_mb)\n",
         "parameters": [
           {
             "node": "alerts_email",
@@ -20684,6 +20696,62 @@
             "says": "DATASET_HOME_ORDER = newest"
           },
           {
+            "node": "hubfile_file_max_mb",
+            "key": "HUBFILE_FILE_MAX_SIZE",
+            "feature": "hubfile",
+            "default": true,
+            "says": "HUBFILE_FILE_MAX_SIZE = 20M"
+          },
+          {
+            "node": "hubfile_generic_files",
+            "key": "HUBFILE_FILE_EXTENSIONS",
+            "feature": "hubfile",
+            "default": false,
+            "says": "HUBFILE_FILE_EXTENSIONS, not empty"
+          },
+          {
+            "node": "hubfile_zip_max_mb",
+            "key": "HUBFILE_ZIP_MAX_SIZE",
+            "feature": "hubfile",
+            "default": true,
+            "says": "HUBFILE_ZIP_MAX_SIZE = 100M"
+          },
+          {
+            "node": "media_max_upload_mb",
+            "key": "MEDIA_MAX_UPLOAD_SIZE",
+            "feature": "media",
+            "default": true,
+            "says": "MEDIA_MAX_UPLOAD_SIZE = 100M"
+          },
+          {
+            "node": "nginx_behind_proxy",
+            "key": "NGINX_EXPOSURE",
+            "feature": "nginx",
+            "default": false,
+            "says": "NGINX_EXPOSURE = behind_proxy"
+          },
+          {
+            "node": "nginx_edge",
+            "key": "NGINX_EXPOSURE",
+            "feature": "nginx",
+            "default": true,
+            "says": "NGINX_EXPOSURE = edge"
+          },
+          {
+            "node": "nginx_guard_forms",
+            "key": "NGINX_GUARD_FORMS",
+            "feature": "nginx",
+            "default": true,
+            "says": "NGINX_GUARD_FORMS = true"
+          },
+          {
+            "node": "nginx_max_body_mb",
+            "key": "NGINX_MAX_BODY_SIZE",
+            "feature": "nginx",
+            "default": true,
+            "says": "NGINX_MAX_BODY_SIZE, worked out from the features"
+          },
+          {
             "node": "publish_curated",
             "key": "DATASET_PUBLISH_POLICY",
             "feature": "dataset",
@@ -20707,6 +20775,544 @@
         ]
       },
       "releases": [
+        {
+          "version": "1.2.1",
+          "date": "2026-12-31",
+          "framework": "1.49.0",
+          "cli": "1.98.0",
+          "features": [
+            {
+              "short": "about",
+              "package": "splent_feature_about",
+              "version": "v0.6.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "academic_profile",
+              "package": "splent_feature_academic_profile",
+              "version": "v0.2.0",
+              "always": false,
+              "needs": [
+                "profile"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "admin",
+              "package": "splent_feature_admin",
+              "version": "v1.11.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "analytics",
+              "package": "splent_feature_analytics",
+              "version": "v0.2.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "apidocs",
+              "package": "splent_feature_apidocs",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "apikeys",
+              "package": "splent_feature_apikeys",
+              "version": "v0.15.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "audit",
+              "package": "splent_feature_audit",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "auth",
+              "package": "splent_feature_auth",
+              "version": "v1.31.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "autodeploy",
+              "package": "splent_feature_autodeploy",
+              "version": "v0.6.1",
+              "always": false,
+              "needs": [
+                "admin"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "backup",
+              "package": "splent_feature_backup",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "captcha",
+              "package": "splent_feature_captcha",
+              "version": "v0.3.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "captcha_image",
+              "package": "splent_feature_captcha_image",
+              "version": "v0.4.0",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "citation",
+              "package": "splent_feature_citation",
+              "version": "v0.3.5",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "cloudflare",
+              "package": "splent_feature_cloudflare",
+              "version": "v0.5.2",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "confirmemail",
+              "package": "splent_feature_confirmemail",
+              "version": "v2.5.1",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "curation",
+              "package": "splent_feature_curation",
+              "version": "v0.4.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "dataset",
+              "package": "splent_feature_dataset",
+              "version": "v0.21.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "dataset_api",
+              "package": "splent_feature_dataset_api",
+              "version": "v0.5.4",
+              "always": false,
+              "needs": [
+                "apikeys"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "dataset_transfer",
+              "package": "splent_feature_dataset_transfer",
+              "version": "v0.3.2",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "elasticsearch",
+              "package": "splent_feature_elasticsearch",
+              "version": "v0.3.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "explore",
+              "package": "splent_feature_explore",
+              "version": "v0.12.2",
+              "always": false,
+              "needs": [
+                "search"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "factlabel",
+              "package": "splent_feature_factlabel",
+              "version": "v0.8.7",
+              "always": false,
+              "needs": [
+                "uvl"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "generator",
+              "package": "splent_feature_generator",
+              "version": "v0.4.5",
+              "always": false,
+              "needs": [
+                "uvl"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "github",
+              "package": "splent_feature_github",
+              "version": "v0.5.3",
+              "always": false,
+              "needs": [
+                "identities",
+                "profile"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "hub_shell",
+              "package": "splent_feature_hub_shell",
+              "version": "v0.2.6",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "hubfile",
+              "package": "splent_feature_hubfile",
+              "version": "v0.17.0",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "icons",
+              "package": "splent_feature_icons",
+              "version": "v0.1.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "identities",
+              "package": "splent_feature_identities",
+              "version": "v0.8.3",
+              "always": false,
+              "needs": [
+                "profile"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "legacy_urls",
+              "package": "splent_feature_legacy_urls",
+              "version": "v0.2.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "legal",
+              "package": "splent_feature_legal",
+              "version": "v0.5.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "local_publication",
+              "package": "splent_feature_local_publication",
+              "version": "v0.2.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "mail",
+              "package": "splent_feature_mail",
+              "version": "v1.10.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "mailhog",
+              "package": "splent_feature_mailhog",
+              "version": "v1.3.3",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": "dev",
+              "since": "1.1.1"
+            },
+            {
+              "short": "media",
+              "package": "splent_feature_media",
+              "version": "v0.19.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "nginx",
+              "package": "splent_feature_nginx",
+              "version": "v1.9.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "observability",
+              "package": "splent_feature_observability",
+              "version": "v0.3.3",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "orcid",
+              "package": "splent_feature_orcid",
+              "version": "v0.5.4",
+              "always": false,
+              "needs": [
+                "identities",
+                "profile"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "phpmyadmin",
+              "package": "splent_feature_phpmyadmin",
+              "version": "v1.2.2",
+              "always": false,
+              "needs": [],
+              "env": "dev",
+              "since": "1.1.1"
+            },
+            {
+              "short": "profile",
+              "package": "splent_feature_profile",
+              "version": "v1.10.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "public",
+              "package": "splent_feature_public",
+              "version": "v1.13.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "rating",
+              "package": "splent_feature_rating",
+              "version": "v0.7.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "recaptcha",
+              "package": "splent_feature_recaptcha",
+              "version": "v0.7.3",
+              "always": false,
+              "needs": [
+                "captcha"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "redis",
+              "package": "splent_feature_redis",
+              "version": "v1.7.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "reset",
+              "package": "splent_feature_reset",
+              "version": "v2.7.0",
+              "always": false,
+              "needs": [
+                "mail"
+              ],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "search",
+              "package": "splent_feature_search",
+              "version": "v0.5.4",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "session_filesystem",
+              "package": "splent_feature_session_filesystem",
+              "version": "v1.3.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "session_redis",
+              "package": "splent_feature_session_redis",
+              "version": "v1.3.1",
+              "always": false,
+              "needs": [
+                "redis"
+              ],
+              "env": null,
+              "since": "1.0.0"
+            },
+            {
+              "short": "settings",
+              "package": "splent_feature_settings",
+              "version": "v0.9.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "signup",
+              "package": "splent_feature_signup",
+              "version": "v0.8.0",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.2.0"
+            },
+            {
+              "short": "statistics",
+              "package": "splent_feature_statistics",
+              "version": "v0.7.5",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "team",
+              "package": "splent_feature_team",
+              "version": "v0.13.3",
+              "always": false,
+              "needs": [
+                "media"
+              ],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "theme",
+              "package": "splent_feature_theme",
+              "version": "v0.20.1",
+              "always": true,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "uvl",
+              "package": "splent_feature_uvl",
+              "version": "v0.10.1",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            },
+            {
+              "short": "zenodo",
+              "package": "splent_feature_zenodo",
+              "version": "v0.7.2",
+              "always": false,
+              "needs": [],
+              "env": null,
+              "since": "1.1.1"
+            }
+          ],
+          "changes": {
+            "bump": "patch",
+            "added": [],
+            "removed": [],
+            "upgrades": []
+          }
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-30",
