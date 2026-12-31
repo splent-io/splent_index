@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:04:19+00:00",
+  "generated_at": "2026-12-31T14:25:16+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -3291,8 +3291,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_configurator",
       "short": "configurator",
-      "version": "v0.6.1",
-      "project_version": "0.6.1",
+      "version": "v0.6.2",
+      "project_version": "0.6.2",
       "description": "UVL configurator for the SPLENT marketplace. Pick an SPL and select features while a SAT solver says what each choice pulls in or rules out; a complete product comes with its splent commands and a download that starts with Docker alone",
       "archetype": "light",
       "category": null,
@@ -3374,7 +3374,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_configurator",
@@ -19710,7 +19710,28 @@
           "changes": null
         }
       ],
-      "held": {}
+      "held": {
+        "marketplace": {
+          "version": "v0.14.0",
+          "stays": "v0.11.0",
+          "tests": [
+            "configurator functional test_option_cards.py::test_a_card_links_to_the_feature_page_in_a_new_tab",
+            "spl_registry functional test_routes.py::test_the_404_page_leads_back_and_is_not_indexed",
+            "spl_registry functional test_routes.py::test_the_line_leads_to_its_releases",
+            "spl_registry functional test_routes.py::test_the_line_shows_the_products_built_from_it",
+            "spl_registry functional test_routes.py::test_the_page_shows_the_feature_model_from_the_marketplace_index",
+            "spl_registry functional test_routes.py::test_the_public_page_is_titled_page_then_site"
+          ]
+        },
+        "spl_registry": {
+          "version": "v0.12.0",
+          "stays": "v0.11.3",
+          "tests": [
+            "marketplace functional test_feature_sheet.py::test_product_lines_say_how_the_feature_is_included",
+            "marketplace functional test_routes.py::test_spl_names_link_to_their_page_when_the_registry_is_installed"
+          ]
+        }
+      }
     },
     {
       "name": "openhubs_spl",
