@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T13:30:52+00:00",
+  "generated_at": "2026-12-31T13:36:57+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -25710,13 +25710,13 @@
       "org": "splent-io",
       "host": "git.splent.io",
       "ref": "splent-io/splent_marketplace_app",
-      "version": "v0.10.0",
+      "version": "v0.11.0",
       "description": "The SPLENT marketplace, where features, product lines and products are browsed, configured and published.",
       "spl": {
         "name": "marketplace_spl",
         "doi": "10.5281/zenodo.23282644",
         "version": "2",
-        "release": "1.1.0"
+        "release": "1.3.0"
       },
       "features": [
         {
@@ -25737,7 +25737,7 @@
           "short": "auth",
           "org": "splent-io",
           "package": "splent_feature_auth",
-          "version": "v1.30.2",
+          "version": "v1.31.0",
           "env": null
         },
         {
@@ -25758,7 +25758,7 @@
           "short": "marketplace",
           "org": "splent-io",
           "package": "splent_feature_marketplace",
-          "version": "v0.10.1",
+          "version": "v0.11.0",
           "env": null
         },
         {
@@ -25779,14 +25779,14 @@
           "short": "signup",
           "org": "splent-io",
           "package": "splent_feature_signup",
-          "version": "v0.7.1",
+          "version": "v0.8.0",
           "env": null
         },
         {
           "short": "skin_store",
           "org": "splent-io",
           "package": "splent_feature_skin_store",
-          "version": "v0.6.2",
+          "version": "v0.7.0",
           "env": null
         },
         {
