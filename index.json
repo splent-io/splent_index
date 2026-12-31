@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T15:07:45+00:00",
+  "generated_at": "2026-12-31T15:11:10+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -10911,8 +10911,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_reset",
       "short": "reset",
-      "version": "v2.7.0",
-      "project_version": "2.7.0",
+      "version": "v2.7.1",
+      "project_version": "2.7.1",
       "description": "Password reset feature: forgot password and token-based reset flow",
       "archetype": "full",
       "category": null,
@@ -11010,7 +11010,7 @@
       "pypi": {
         "published": true,
         "latest": "2.7.0",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_reset",
