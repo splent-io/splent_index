@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T17:18:32+00:00",
+  "generated_at": "2026-12-31T13:27:02+00:00",
   "generator": "splent_cli/1.98.0",
   "sources": {
     "orgs": [
@@ -8129,8 +8129,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_marketplace",
       "short": "marketplace",
-      "version": "v0.10.1",
-      "project_version": "0.10.1",
+      "version": "v0.11.0",
+      "project_version": "0.11.0",
       "description": "Public SPLENT marketplace catalog. Browse features, their contracts and the SPLs from the shared index",
       "archetype": "light",
       "category": null,
@@ -8247,7 +8247,7 @@
       "pypi": {
         "published": true,
         "latest": "0.10.1",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_marketplace",
@@ -11833,8 +11833,8 @@
       "host": "git.splent.io",
       "ref": "splent-io/splent_feature_skin_store",
       "short": "skin_store",
-      "version": "v0.6.2",
-      "project_version": "0.6.2",
+      "version": "v0.7.0",
+      "project_version": "0.7.0",
       "description": "splent.io storefront look for the marketplace (design tokens + skin.css)",
       "archetype": "config",
       "category": null,
@@ -11894,7 +11894,7 @@
       "pypi": {
         "published": true,
         "latest": "0.6.2",
-        "has_current": true
+        "has_current": false
       },
       "repository": {
         "url": "https://git.splent.io/splent-io/splent_feature_skin_store",
